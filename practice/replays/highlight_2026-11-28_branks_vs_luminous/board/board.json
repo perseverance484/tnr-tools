@@ -1,0 +1,187 @@
+{
+ "fps": 20,
+ "frameWidth": 720,
+ "frameHeight": 467,
+ "start": "start.png",
+ "battleId": "LhD5LAcjVkuL06iQmyHO-",
+ "clips": [
+  {
+   "folder": "01_lightning_release",
+   "action": "Lightning Release",
+   "actor": "Branks",
+   "round": 2,
+   "targetTile": "H2",
+   "frames": 56,
+   "durationS": 2.8,
+   "actionStartsAtFrame": 6,
+   "hitFrame": 6,
+   "replayFrameIndex": 9,
+   "hitNumbers": [
+    {
+     "fighter": "Luminous",
+     "amount": -903.3
+    }
+   ],
+   "file": "01_lightning_release.mp4"
+  },
+  {
+   "folder": "02_voltari",
+   "action": "Voltari",
+   "actor": "Branks",
+   "round": 3,
+   "targetTile": "I2",
+   "frames": 56,
+   "durationS": 2.8,
+   "actionStartsAtFrame": 6,
+   "hitFrame": 16,
+   "replayFrameIndex": 12,
+   "hitNumbers": [
+    {
+     "fighter": "Luminous",
+     "amount": -611.61
+    },
+    {
+     "fighter": "Luminous",
+     "amount": -204
+    }
+   ],
+   "file": "02_voltari.mp4"
+  },
+  {
+   "folder": "03_great_fire_annihilation",
+   "action": "Great Fire Annihilation",
+   "actor": "Branks",
+   "round": 4,
+   "targetTile": "J1",
+   "frames": 56,
+   "durationS": 2.8,
+   "actionStartsAtFrame": 6,
+   "hitFrame": 6,
+   "replayFrameIndex": 16,
+   "hitNumbers": [
+    {
+     "fighter": "Luminous",
+     "amount": -799.42
+    },
+    {
+     "fighter": "Luminous",
+     "amount": -267
+    }
+   ],
+   "file": "03_great_fire_annihilation.mp4"
+  },
+  {
+   "folder": "04_element_divine",
+   "action": "Element Divine",
+   "actor": "Branks",
+   "round": 7,
+   "targetTile": "B7",
+   "frames": 56,
+   "durationS": 2.8,
+   "actionStartsAtFrame": 6,
+   "hitFrame": 6,
+   "replayFrameIndex": 31,
+   "hitNumbers": [
+    {
+     "fighter": "Luminous",
+     "amount": -585.47
+    },
+    {
+     "fighter": "Luminous",
+     "amount": -117
+    }
+   ],
+   "file": "04_element_divine.mp4"
+  },
+  {
+   "folder": "05_bloodthorn_kunai",
+   "action": "Bloodthorn Kunai",
+   "actor": "Branks",
+   "round": 7,
+   "targetTile": "B7",
+   "frames": 56,
+   "durationS": 2.8,
+   "actionStartsAtFrame": 6,
+   "hitFrame": 6,
+   "replayFrameIndex": 32,
+   "hitNumbers": [
+    {
+     "fighter": "Luminous",
+     "amount": -292.74
+    },
+    {
+     "fighter": "Luminous",
+     "amount": -58
+    }
+   ],
+   "file": "05_bloodthorn_kunai.mp4"
+  },
+  {
+   "folder": "06_shrapnel_clone_barrage",
+   "action": "Shrapnel Clone Barrage",
+   "actor": "Luminous",
+   "round": 8,
+   "targetTile": "D4",
+   "frames": 56,
+   "durationS": 2.8,
+   "actionStartsAtFrame": 6,
+   "hitFrame": 6,
+   "replayFrameIndex": 33,
+   "hitNumbers": [
+    {
+     "fighter": "Branks",
+     "amount": -1121.7
+    },
+    {
+     "fighter": "Luminous",
+     "amount": -43
+    }
+   ],
+   "file": "06_shrapnel_clone_barrage.mp4"
+  },
+  {
+   "folder": "07_night_s_testament",
+   "action": "Night's Testament",
+   "actor": "Luminous",
+   "round": 8,
+   "targetTile": "D4",
+   "frames": 56,
+   "durationS": 2.8,
+   "actionStartsAtFrame": 6,
+   "hitFrame": 6,
+   "replayFrameIndex": 34,
+   "hitNumbers": [
+    {
+     "fighter": "Branks",
+     "amount": -416.63
+    }
+   ],
+   "file": "07_night_s_testament.mp4"
+  },
+  {
+   "folder": "08_stormblade_arc",
+   "action": "Stormblade Arc",
+   "actor": "Branks",
+   "round": 8,
+   "targetTile": "B7",
+   "frames": 124,
+   "durationS": 6.2,
+   "actionStartsAtFrame": 6,
+   "hitFrame": 6,
+   "replayFrameIndex": 35,
+   "hitNumbers": [
+    {
+     "fighter": "Luminous",
+     "amount": -606
+    },
+    {
+     "fighter": "Branks",
+     "amount": -117
+    }
+   ],
+   "knockoutHoldFromFrame": 56,
+   "file": "08_stormblade_arc.mp4"
+  }
+ ],
+ "format": "One lossless MP4 per clip (libx264, crf 0, yuv444p, 20 fps). The PNGs together were 193 MB, over the 60 MB limit, so they were not committed. start.png stays a PNG. Frame numbers below count from 0 in each MP4."
+}
