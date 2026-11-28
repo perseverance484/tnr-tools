@@ -296,3 +296,67 @@ test("an ntfy refusal keeps ntfy's own reply text for the status page", async ()
     globalThis.setTimeout = realTimeout;
   }
 });
+
+test("war-post forwards the card and files to the stored webhook, never echoing it", async () => {
+  const { warPost, webhookUrl } = await import("../src/warpost.js");
+  const hook = "https://discord.com/api/webhooks/123/SECRETTOKEN";
+  assert.equal(webhookUrl(hook).toString(), "https://discord.com/api/webhooks/123/SECRETTOKEN?wait=true&with_components=true");
+  assert.equal(webhookUrl("https://evil.example/api/webhooks/1/x"), null);
+  const card = { flags: 32768, components: [{ type: 10, content: "hi" }] };
+  const req = (fields) => {
+    const fd = new FormData();
+    for (const [k, v] of fields) (v[1] === undefined ? fd.append(k, v[0]) : fd.append(k, v[0], v[1]));
+    return new Request("https://w/war/post", { method: "POST", body: fd });
+  };
+  const png = new Blob([new Uint8Array([137, 80, 78, 71])], { type: "image/png" });
+  const gif = new Blob([new Uint8Array([71, 73, 70])], { type: "image/gif" });
+  let sent;
+  const discord = async (url, init) => {
+    sent = { url, form: init.body };
+    return Response.json({ id: "999", channel_id: "1" });
+  };
+  const res = await warPost(
+    req([["payload_json", [JSON.stringify(card)]], ["a", [png, "war_hp_header.png"]], ["b", [gif, "highlight.gif"]]]),
+    { WAR_WEBHOOK: hook },
+    discord,
+  );
+  const out = await res.json();
+  assert.deepEqual(out, { ok: true, status: 200, id: "999", files: ["war_hp_header.png", "highlight.gif"] });
+  assert.equal(sent.url, "https://discord.com/api/webhooks/123/SECRETTOKEN?wait=true&with_components=true");
+  assert.deepEqual(JSON.parse(sent.form.get("payload_json")), card);
+  assert.equal(sent.form.get("files[0]").name, "war_hp_header.png");
+  assert.equal(sent.form.get("files[1]").name, "highlight.gif");
+
+  // Discord refuses: its error comes back, the webhook does not.
+  const refused = await warPost(
+    req([["payload_json", [JSON.stringify(card)]]]),
+    { WAR_WEBHOOK: hook },
+    async () => Response.json({ message: "Invalid Form Body", code: 50035, errors: { components: {} } }, { status: 400 }),
+  );
+  const r = await refused.json();
+  assert.equal(r.ok, false);
+  assert.equal(r.status, 400);
+  assert.match(r.error, /Invalid Form Body/);
+  assert.ok(!JSON.stringify(r).includes("SECRETTOKEN"));
+
+  // Bad requests never reach Discord.
+  const never = async () => assert.fail("should not call Discord");
+  const bad = async (fields, env = { WAR_WEBHOOK: hook }) => (await warPost(req(fields), env, never)).status;
+  assert.equal(await bad([["payload_json", [JSON.stringify({ content: "plain" })]]]), 400);
+  assert.equal(await bad([["payload_json", ["{nope"]]]), 400);
+  assert.equal(await bad([["payload_json", [JSON.stringify(card)]], ["a", [png, "x.png"]], ["b", [png, "y.png"]], ["c", [png, "z.png"]]]), 400);
+  assert.equal(await bad([["payload_json", [JSON.stringify(card)]], ["a", [png, "run.sh"]]]), 400);
+  assert.equal(await bad([["payload_json", [JSON.stringify(card)]]], {}), 503);
+  assert.equal(await bad([["payload_json", [JSON.stringify(card)]]], { WAR_WEBHOOK: "https://evil.example/x" }), 503);
+});
+
+test("war-post needs POST and the access key", async () => {
+  const worker = (await import("../src/index.js")).default;
+  const env = { NTFY_TOPIC: "k", WAR_WEBHOOK: "https://discord.com/api/webhooks/1/t" };
+  assert.equal((await worker.fetch(new Request("https://w/war/post"), env)).status, 405);
+  assert.equal((await worker.fetch(new Request("https://w/war/post", { method: "POST" }), env)).status, 403);
+  const wrong = new Request("https://w/war/post", { method: "POST", headers: { "x-access-key": "nope" } });
+  assert.equal((await worker.fetch(wrong, env)).status, 403);
+  const noKeySet = new Request("https://w/war/post", { method: "POST", headers: { "x-access-key": "" } });
+  assert.equal((await worker.fetch(noKeySet, { WAR_WEBHOOK: env.WAR_WEBHOOK })).status, 403);
+});

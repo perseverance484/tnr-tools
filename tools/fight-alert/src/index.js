@@ -10,6 +10,7 @@
 // changes the jutsu set in the 15-second lobby of a fight it alerted on.
 
 import { GameSession } from "./swap.js";
+import { warPost } from "./warpost.js";
 
 const DEFAULTS = {
   GAME_ORIGIN: "https://www.theninja-rpg.com",
@@ -558,6 +559,15 @@ export default {
     if (url.pathname === "/auth/callback") {
       // Protected by the one-time state value the sign-in started with.
       return callWatcher(env, `/auth/callback${url.search}`);
+    }
+    if (url.pathname === "/war/post") {
+      // Same access key as /test and the sign-in links (the NTFY_TOPIC secret), sent in the
+      // x-access-key header so it stays out of URLs.
+      if (request.method !== "POST") return new Response("Use POST", { status: 405 });
+      if (!env.NTFY_TOPIC || request.headers.get("x-access-key") !== env.NTFY_TOPIC) {
+        return new Response("Forbidden", { status: 403 });
+      }
+      return warPost(request, env);
     }
     if (url.pathname === "/") {
       return new Response("Fight alert is running. See /status.", {

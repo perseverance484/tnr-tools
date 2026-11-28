@@ -1,0 +1,54 @@
+name: war-post
+# Posts the war card in tools/war-post/outbox/ to the war channel, through the fight-alert
+# Worker's /war/post route (the Discord webhook lives only in the Worker secret WAR_WEBHOOK).
+#
+# A PUSH THAT ADDS OR CHANGES tools/war-post/outbox/payload.json POSTS PUBLICLY.
+# Push it only after the director says go. Pushes that only remove or change the media
+# files post nothing.
+#
+# Outbox: payload.json (Components V2, flags 32768) plus up to 2 of war_hp_header.png and
+# highlight.gif / highlight.mp4. Remove media from the last post that the new card doesn't use.
+on:
+  push:
+    branches: ["claude/**"]
+    paths:
+      - "tools/war-post/outbox/**"
+concurrency:
+  group: war-post
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Post only when payload.json changed in this push
+        id: changed
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BEFORE" 2>/dev/null; then
+            BEFORE=$(git rev-parse HEAD~1)
+          fi
+          if git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- tools/war-post/outbox/payload.json | grep -q .; then
+            echo "post=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "payload.json did not change in this push: nothing posted."
+          fi
+      - name: Post the card
+        if: steps.changed.outputs.post == 'true'
+        working-directory: tools/war-post/outbox
+        env:
+          KEY: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          args=(-F "payload_json=<payload.json;type=application/json")
+          i=0
+          for f in war_hp_header.png highlight.gif highlight.mp4; do
+            if [ -f "$f" ]; then args+=(-F "files[$i]=@$f"); i=$((i+1)); fi
+          done
+          echo "Files: $i"
+          OUT=$(curl -sS -w '\n%{http_code}' -H "x-access-key: $KEY" "${args[@]}" \
+            https://tnr-fight-alert.perseverance484.workers.dev/war/post)
+          echo "$OUT"
+          [ "$(echo "$OUT" | tail -1)" = "200" ]

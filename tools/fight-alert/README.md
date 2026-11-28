@@ -40,7 +40,7 @@ For every fight it alerts on (attacked or own), the Worker can load the right ju
   account. `/auth/signout?key=<NTFY_TOPIC>` forgets it.
 - Two game requests per fight count toward the game's 30-a-minute MCP limit for the account.
 
-Endpoints: `/status` (connection state, last event, swap state, deploy id), `/test?key=<NTFY_TOPIC>` (sends a
+Endpoints: `/war/post` (war card to Discord; see `tools/war-post/README.md`), `/status` (connection state, last event, swap state, deploy id), `/test?key=<NTFY_TOPIC>` (sends a
 sample alert).
 
 Cost: one always-on Durable Object is about 10,800 GB-s a day, inside the free plan's
