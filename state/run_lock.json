@@ -1,11 +1,10 @@
 {
- "holder": "player",
- "job": "war pilot: hunt Tsukimori 1490",
- "token": "5c4a67a1da1a456ebd0b4c1345423f16",
- "instance": null,
- "ttlMinutes": 45,
- "claimedAt": "2026-11-28T17:10:45.831Z",
- "heartbeatAt": "2026-11-28T17:10:45.831Z",
- "expiresAt": "2026-11-28T17:55:45.831Z",
- "note": "One game writer per account at a time (RUL-2026-11-07-133). Written only by forge/tools/run_lock.mjs or Forge; do not hand-edit."
+ "holder": null,
+ "token": null,
+ "job": null,
+ "releasedBy": "player",
+ "releasedInstance": null,
+ "releasedJob": "war pilot: hunt Tsukimori 1490",
+ "releasedAt": "2026-11-28T17:12:51.454Z",
+ "note": "Free. Claim with node forge/tools/run_lock.mjs claim --holder NAME --job TEXT (RUL-2026-11-07-133)."
 }
