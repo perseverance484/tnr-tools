@@ -1,10 +1,11 @@
 {
- "holder": null,
- "token": null,
- "job": null,
- "releasedBy": "player",
- "releasedInstance": null,
- "releasedJob": "war pilot: hunt Tsukimori 1490",
- "releasedAt": "2026-11-28T17:12:51.454Z",
- "note": "Free. Claim with node forge/tools/run_lock.mjs claim --holder NAME --job TEXT (RUL-2026-11-07-133)."
+ "holder": "player",
+ "job": "jutsu engine",
+ "token": "41bb6e9617304d7982d7d15289c46d40",
+ "instance": null,
+ "ttlMinutes": 15,
+ "claimedAt": "2026-11-28T17:22:39.634Z",
+ "heartbeatAt": "2026-11-28T17:22:39.634Z",
+ "expiresAt": "2026-11-28T17:37:39.634Z",
+ "note": "One game writer per account at a time (RUL-2026-11-07-133). Written only by forge/tools/run_lock.mjs or Forge; do not hand-edit."
 }
