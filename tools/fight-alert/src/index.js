@@ -3,7 +3,7 @@
 // Listens on the account's own live channel on the game's Soketi (Pusher protocol) server,
 // the same public channel the game's web page subscribes to. When the server announces a
 // battle the account is in (attacked, or started by it when ALERT_OWN_FIGHTS = "true"), it
-// sends a max-priority ntfy notification.
+// sends a message from the owner's Telegram bot.
 //
 // The alert itself makes no game API calls. The optional lobby swap (src/swap.js) is off
 // until SWAP_ENABLED = "true" and the owner has signed the Worker in to the game; it only
@@ -14,7 +14,6 @@ import { GameSession } from "./swap.js";
 const DEFAULTS = {
   GAME_ORIGIN: "https://www.theninja-rpg.com",
   SOKETI_URL: "wss://soketi.theninja-rpg.com",
-  NTFY_URL: "https://ntfy.sh",
   // Key name in the game's public soketi/config.json; used only if discovery fails.
   FALLBACK_KEY: "tnr_soketi_key",
 };
@@ -92,13 +91,12 @@ export function classify(data, alertOwnFights) {
   return alertOwnFights ? "own" : null;
 }
 
-// ntfy.sh refuses with 429 when the shared Cloudflare address is over its limit. Fight alerts
-// and swap notes keep retrying for up to 15 seconds in total (the lobby is 15 seconds), so a
-// short burst of refusals no longer drops the alert. Status notices try three times.
+// Fight alerts and swap notes retry a refused send (429 or a server error) for up to 15
+// seconds in total (the lobby is 15 seconds). Status notices try three times.
 const FIGHT_RETRY_WAITS = [0, 500, 1000, 1500, 2000, 2500, 3000, 4500]; // sums to 15 s
 const OTHER_RETRY_WAITS = [0, 1000, 3000];
 
-/** Waits before each ntfy try, in ms. */
+/** Waits before each send try, in ms. */
 export function retryWaits(kind) {
   return ["attacked", "own", "swapped", "swapFailed"].includes(kind) ? FIGHT_RETRY_WAITS : OTHER_RETRY_WAITS;
 }
@@ -181,6 +179,10 @@ export class FightWatcher4 {
         lastError: m.lastError,
         lastNotify: m.lastNotify || null,
         lastRefusal: m.lastRefusal || null,
+        telegram: {
+          token: !!this.env.TELEGRAM_BOT_TOKEN,
+          chatFound: !!(this.env.TELEGRAM_CHAT_ID || (await this.state.storage.get("tg_chat"))),
+        },
         swap: {
           enabled: this.swapOn(),
           signedIn: await this.game.signedIn(),
@@ -245,6 +247,12 @@ export class FightWatcher4 {
         await this.saveMeta();
         await this.notify("offline");
       }
+    }
+    // Find the owner's Telegram chat ahead of the first alert, so an alert never waits on it.
+    if (this.env.TELEGRAM_BOT_TOKEN && !this.env.TELEGRAM_CHAT_ID && !(await this.state.storage.get("tg_chat"))) {
+      try {
+        await this.telegramChat();
+      } catch {}
     }
     if (this.swapOn()) {
       try {
@@ -465,20 +473,25 @@ export class FightWatcher4 {
       },
     };
     const msg = { ...messages[kind], ...extra };
-    const headers = { Title: msg.title, Priority: msg.priority, Tags: msg.tags };
-    if (msg.click) headers.Click = msg.click;
-    // ntfy.sh limits anonymous senders per IP, and Workers share IPs. A token from a free
-    // ntfy account moves the limit to the account.
-    if (this.env.NTFY_TOKEN) headers.Authorization = `Bearer ${this.env.NTFY_TOKEN}`;
+    const token = this.env.TELEGRAM_BOT_TOKEN;
     let lastErr = null;
-    const waits = retryWaits(kind);
+    let chat = null;
+    if (!token) lastErr = "no TELEGRAM_BOT_TOKEN";
+    else {
+      try {
+        chat = await this.telegramChat();
+      } catch (err) {
+        lastErr = `telegram chat: ${err.message}`;
+      }
+    }
+    const waits = chat ? retryWaits(kind) : [];
     for (let i = 0; i < waits.length; i++) {
       if (waits[i]) await new Promise((r) => setTimeout(r, waits[i]));
       try {
-        const res = await fetch(`${cfg(this.env, "NTFY_URL")}/${this.env.NTFY_TOPIC}`, {
+        const res = await fetch(telegramUrl(this.env, "sendMessage"), {
           method: "POST",
-          headers,
-          body: msg.body,
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(telegramMessage(chat.id, msg)),
         });
         if (res.ok) {
           if (kind === "attacked" || kind === "own") {
@@ -489,12 +502,12 @@ export class FightWatcher4 {
           await this.saveMeta();
           return { ok: true };
         }
-        // Keep ntfy's own reply: it names the limit that refused it (e.g. code 42901).
+        // Keep Telegram's own reply: its description names why it refused.
         let body = "";
         try {
           body = (await res.text()).replace(/\s+/g, " ").trim().slice(0, 300);
         } catch {}
-        lastErr = `ntfy ${res.status}${body ? `: ${body}` : ""}`;
+        lastErr = `telegram ${res.status}${body ? `: ${body}` : ""}`;
         this.meta.lastRefusal = { kind, status: res.status, body, at: new Date().toISOString() };
         if (res.status !== 429 && res.status < 500) break;
       } catch (err) {
@@ -507,6 +520,60 @@ export class FightWatcher4 {
     await this.saveMeta();
     return { ok: false, error: lastErr };
   }
+
+  /** The owner's private chat with the bot: TELEGRAM_CHAT_ID, or found once and kept. */
+  async telegramChat() {
+    if (this.env.TELEGRAM_CHAT_ID) return { id: this.env.TELEGRAM_CHAT_ID, name: null };
+    const stored = await this.state.storage.get("tg_chat");
+    if (stored) return stored;
+    const res = await fetch(telegramUrl(this.env, "getUpdates"), {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ allowed_updates: ["message"] }),
+    });
+    if (!res.ok) throw new Error(`getUpdates ${res.status}`);
+    const chats = privateChats((await res.json()).result);
+    // Only a single private chat is taken, so a stranger who also messaged the bot can't
+    // end up receiving the alerts. More than one: set TELEGRAM_CHAT_ID instead.
+    if (chats.length === 0) throw new Error("nobody has messaged the bot yet; send it hi");
+    if (chats.length > 1) throw new Error(`${chats.length} people have messaged the bot; set TELEGRAM_CHAT_ID`);
+    await this.state.storage.put("tg_chat", chats[0]);
+    return chats[0];
+  }
+}
+
+const TELEGRAM_API = "https://api.telegram.org";
+
+function telegramUrl(env, method) {
+  return `${env.TELEGRAM_API || TELEGRAM_API}/bot${env.TELEGRAM_BOT_TOKEN}/${method}`;
+}
+
+/** Distinct private chats in a getUpdates result. */
+export function privateChats(updates) {
+  const seen = new Map();
+  for (const u of updates || []) {
+    const c = u?.message?.chat;
+    if (c && c.type === "private" && !seen.has(c.id)) {
+      seen.set(c.id, { id: c.id, name: c.first_name || c.username || null });
+    }
+  }
+  return [...seen.values()];
+}
+
+const esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+
+/** One Telegram message. Priority 4-5 rings; lower ones arrive silently. */
+export function telegramMessage(chatId, msg) {
+  const lines = [`<b>${esc(msg.title)}</b>`];
+  if (msg.body) lines.push(esc(msg.body));
+  if (msg.click) lines.push(`<a href="${esc(msg.click)}">Open the game</a>`);
+  return {
+    chat_id: chatId,
+    text: lines.join("\n"),
+    parse_mode: "HTML",
+    disable_web_page_preview: true,
+    disable_notification: Number(msg.priority) < 4,
+  };
 }
 
 /** Call the watcher, retrying once if it reset itself for a newer deploy. */
@@ -539,8 +606,8 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/status") return callWatcher(env, "/status");
     if (url.pathname === "/test") {
-      // The topic doubles as the test secret: only someone who already receives the
-      // alerts can trigger a test one.
+      // NTFY_TOPIC (the old ntfy topic name, kept as is) is now only the access key for
+      // /test and the sign-in links.
       if (url.searchParams.get("key") !== env.NTFY_TOPIC) {
         return new Response("Forbidden", { status: 403 });
       }
