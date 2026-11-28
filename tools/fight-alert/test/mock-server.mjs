@@ -1,4 +1,4 @@
-// Local stand-in for the game site, its Soketi server and the Telegram bot API, for an end-to-end run
+// Local stand-in for the game site, its Soketi server and ntfy, for an end-to-end run
 // with `wrangler dev`. Usage: node test/mock-server.mjs <port>
 import http from "node:http";
 import { WebSocketServer } from "ws";
@@ -25,17 +25,13 @@ const server = http.createServer((req, res) => {
     res.end('<script src="/_next/static/chunks/layout.js"></script>');
   } else if (url.pathname === "/_next/static/chunks/layout.js") {
     res.end(`n=new P("${GOOD_KEY}",{wsHost:"soketi.theninja-rpg.com",forceTLS:!0})`);
-  } else if (req.method === "POST" && /^\/bot[^/]+\/getUpdates$/.test(url.pathname)) {
-    res.end(JSON.stringify({ ok: true, result: [
-      { update_id: 1, message: { chat: { id: 4242, type: "private", first_name: "Owner" }, text: "hi" } },
-    ] }));
-  } else if (req.method === "POST" && /^\/bot[^/]+\/sendMessage$/.test(url.pathname)) {
+  } else if (req.method === "POST" && url.pathname.startsWith("/ntfy/")) {
     let body = "";
     req.on("data", (c) => (body += c));
     req.on("end", () => {
-      const m = JSON.parse(body);
-      notifications.push({ chat: m.chat_id, text: m.text, silent: m.disable_notification, at: Date.now() });
-      res.end(JSON.stringify({ ok: true, result: {} }));
+      notifications.push({ topic: url.pathname.slice(6), title: req.headers.title,
+        priority: req.headers.priority, click: req.headers.click, body, at: Date.now() });
+      res.end("{}");
     });
   } else if (url.pathname === "/.well-known/oauth-authorization-server") {
     const o = `http://127.0.0.1:${port}`;

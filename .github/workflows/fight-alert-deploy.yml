@@ -1,8 +1,7 @@
 name: fight-alert-deploy
 # Deploys tools/fight-alert to the owner's Cloudflare account and checks it is connected.
 # It sends no test alert; the owner asked for real fights only (use /test?key=... by hand).
-# Needs repository secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, NTFY_TOPIC (now only the
-# access key for /test and the sign-in links) and TELEGRAM_BOT_TOKEN (alerts go to the owner's bot).
+# Needs repository secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and NTFY_TOPIC.
 on:
   workflow_dispatch:
   push:
@@ -20,19 +19,32 @@ jobs:
       run:
         working-directory: tools/fight-alert
     env:
-      HAS_SECRETS: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' && secrets.NTFY_TOPIC != '' && secrets.TELEGRAM_BOT_TOKEN != '' }}
+      HAS_SECRETS: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' && secrets.NTFY_TOPIC != '' }}
     steps:
       - uses: actions/checkout@v4
       - name: Secrets present
         run: |
           if [ "$HAS_SECRETS" != "true" ]; then
-            echo "::warning::Add CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, NTFY_TOPIC and TELEGRAM_BOT_TOKEN as repository secrets, then re-run. Nothing was deployed."
+            echo "::warning::Add CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and NTFY_TOPIC as repository secrets, then re-run."
           fi
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm ci
       - run: npm test
+      # Before the deploy, so the new version carries it.
+      - name: Optional ntfy access token
+        if: env.HAS_SECRETS == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+        run: |
+          if [ -n "$NTFY_TOKEN" ]; then
+            printf '%s' "$NTFY_TOKEN" | npx wrangler secret put NTFY_TOKEN
+          else
+            echo "No NTFY_TOKEN secret; sending to ntfy.sh anonymously."
+          fi
       - name: Deploy id
         run: echo "DEPLOY_ID=$(( ${{ github.run_number }} * 100 + ${{ github.run_attempt }} ))" >> "$GITHUB_ENV"
       - name: Deploy
@@ -43,13 +55,10 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: tools/fight-alert
-          secrets: |
-            NTFY_TOPIC
-            TELEGRAM_BOT_TOKEN
+          secrets: NTFY_TOPIC
           command: deploy --var DEPLOY_ID:${{ env.DEPLOY_ID }}
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       - name: Check the new version is running and connected
         if: env.HAS_SECRETS == 'true'
         env:

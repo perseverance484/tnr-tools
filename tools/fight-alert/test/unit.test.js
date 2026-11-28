@@ -221,7 +221,7 @@ test("wrangler.toml turns own-fight alerts on", async () => {
   assert.match(toml, /^SWAP_ENABLED = "true"$/m);
 });
 
-test("fight alerts and swap notes retry refused sends for up to 15 seconds", async () => {
+test("fight alerts and swap notes retry ntfy refusals for up to 15 seconds", async () => {
   const { FightWatcher4, retryWaits } = await import("../src/index.js");
   for (const kind of ["attacked", "own", "swapped", "swapFailed"]) {
     const w = retryWaits(kind);
@@ -241,7 +241,7 @@ test("fight alerts and swap notes retry refused sends for up to 15 seconds", asy
     // Refused 5 times, then accepted: the alert still goes out.
     let n = 0;
     globalThis.fetch = async () => new Response("", { status: ++n <= 5 ? 429 : 200 });
-    const w = new FightWatcher4({ storage: memStorage() }, { WATCH_USER_ID: "me", TELEGRAM_BOT_TOKEN: "x", TELEGRAM_CHAT_ID: "42" });
+    const w = new FightWatcher4({ storage: memStorage() }, { WATCH_USER_ID: "me", NTFY_TOPIC: "t" });
     await w.loadMeta();
     assert.deepEqual(await w.notify("own"), { ok: true });
     assert.equal(n, 6);
@@ -255,7 +255,7 @@ test("fight alerts and swap notes retry refused sends for up to 15 seconds", asy
     assert.equal(r.ok, false);
     assert.equal(n, retryWaits("attacked").length);
     assert.equal(waited.reduce((a, b) => a + b, 0), 15000);
-    assert.match(r.error, /telegram 429; gave up after 8 tries/);
+    assert.match(r.error, /ntfy 429; gave up after 8 tries/);
 
     // A non-retryable refusal stops at once.
     n = 0;
@@ -268,21 +268,21 @@ test("fight alerts and swap notes retry refused sends for up to 15 seconds", asy
   }
 });
 
-test("a refused send keeps Telegram's own reply text for the status page", async () => {
+test("an ntfy refusal keeps ntfy's own reply text for the status page", async () => {
   const { FightWatcher4 } = await import("../src/index.js");
   const realFetch = globalThis.fetch;
   const realTimeout = globalThis.setTimeout;
   globalThis.setTimeout = (fn) => realTimeout(fn, 0);
-  const reply = '{"ok":false,"error_code":429,"description":"Too Many Requests: retry after 5","parameters":{"retry_after":5}}';
+  const reply = '{"code":42901,"http":429,"error":"limit reached: too many requests","link":"https://ntfy.sh/docs/publish/#limitations"}';
   try {
     globalThis.fetch = async () => new Response(reply + "\n", { status: 429 });
-    const w = new FightWatcher4({ storage: memStorage() }, { WATCH_USER_ID: "me", TELEGRAM_BOT_TOKEN: "x", TELEGRAM_CHAT_ID: "42" });
+    const w = new FightWatcher4({ storage: memStorage() }, { WATCH_USER_ID: "me", NTFY_TOPIC: "t" });
     await w.loadMeta();
     const r = await w.notify("attacked");
     assert.equal(r.ok, false);
-    assert.ok(r.error.startsWith(`telegram 429: ${reply}`));
-    assert.ok(w.meta.lastNotify.error.includes("retry after 5"));
-    assert.ok(w.meta.lastError.includes("Too Many Requests"));
+    assert.ok(r.error.startsWith(`ntfy 429: ${reply}`));
+    assert.ok(w.meta.lastNotify.error.includes("42901"));
+    assert.ok(w.meta.lastError.includes("too many requests"));
     assert.deepEqual(
       { kind: w.meta.lastRefusal.kind, status: w.meta.lastRefusal.status, body: w.meta.lastRefusal.body },
       { kind: "attacked", status: 429, body: reply },
@@ -294,70 +294,5 @@ test("a refused send keeps Telegram's own reply text for the status page", async
   } finally {
     globalThis.fetch = realFetch;
     globalThis.setTimeout = realTimeout;
-  }
-});
-
-test("telegramMessage: title, body and game link; only priority 4-5 rings", async () => {
-  const { telegramMessage } = await import("../src/index.js");
-  const loud = telegramMessage(42, { title: "dauntless is <under> attack", body: "Open & go", priority: "5", click: "https://g/combat" });
-  assert.equal(loud.chat_id, 42);
-  assert.equal(loud.parse_mode, "HTML");
-  assert.equal(loud.disable_notification, false);
-  assert.equal(loud.text, '<b>dauntless is &lt;under&gt; attack</b>\nOpen &amp; go\n<a href="https://g/combat">Open the game</a>');
-  assert.equal(telegramMessage(42, { title: "Jutsu set loaded", body: "P1", priority: "3" }).disable_notification, true);
-  assert.equal(telegramMessage(42, { title: "Jutsu swap failed", priority: "4" }).disable_notification, false);
-});
-
-test("privateChats keeps distinct private chats only", async () => {
-  const { privateChats } = await import("../src/index.js");
-  const updates = [
-    { message: { chat: { id: 7, type: "private", first_name: "B" }, text: "hi" } },
-    { message: { chat: { id: 7, type: "private", first_name: "B" }, text: "again" } },
-    { message: { chat: { id: -100, type: "group", title: "g" } } },
-    { edited_message: {} },
-  ];
-  assert.deepEqual(privateChats(updates), [{ id: 7, name: "B" }]);
-});
-
-test("every alert goes to the owner's Telegram chat, found once from the bot's updates", async () => {
-  const { FightWatcher4 } = await import("../src/index.js");
-  const realFetch = globalThis.fetch;
-  const calls = [];
-  let updates = [{ message: { chat: { id: 7, type: "private", first_name: "B" }, text: "hi" } }];
-  globalThis.fetch = async (url, init) => {
-    calls.push({ url, body: JSON.parse(init.body) });
-    if (url.endsWith("/getUpdates")) return Response.json({ ok: true, result: updates });
-    return Response.json({ ok: true });
-  };
-  try {
-    const storage = memStorage();
-    const w = new FightWatcher4({ storage }, { WATCH_USER_ID: "me", WATCH_NAME: "dauntless", TELEGRAM_BOT_TOKEN: "TOK" });
-    await w.loadMeta();
-    for (const kind of ["own", "attacked", "swapped", "test"]) assert.equal((await w.notify(kind)).ok, true);
-    assert.equal(calls.filter((c) => c.url.endsWith("/getUpdates")).length, 1);
-    const sends = calls.filter((c) => c.url === "https://api.telegram.org/botTOK/sendMessage");
-    assert.equal(sends.length, 4);
-    assert.ok(sends.every((c) => c.body.chat_id === 7));
-    assert.match(sends[0].body.text, /dauntless started a fight/);
-    assert.equal(sends[0].body.disable_notification, false);
-    assert.equal(sends[2].body.disable_notification, true);
-    assert.equal(w.meta.alerts, 2);
-
-    // Two different people messaged the bot: no chat is chosen and nothing is sent.
-    calls.length = 0;
-    updates = [...updates, { message: { chat: { id: 9, type: "private" } } }];
-    const w2 = new FightWatcher4({ storage: memStorage() }, { WATCH_USER_ID: "me", TELEGRAM_BOT_TOKEN: "TOK" });
-    await w2.loadMeta();
-    const r = await w2.notify("attacked");
-    assert.equal(r.ok, false);
-    assert.match(r.error, /2 people have messaged the bot/);
-    assert.equal(calls.filter((c) => c.url.endsWith("/sendMessage")).length, 0);
-
-    // No token: nothing is sent.
-    const w3 = new FightWatcher4({ storage: memStorage() }, { WATCH_USER_ID: "me" });
-    await w3.loadMeta();
-    assert.match((await w3.notify("attacked")).error, /no TELEGRAM_BOT_TOKEN/);
-  } finally {
-    globalThis.fetch = realFetch;
   }
 });
