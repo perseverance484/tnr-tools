@@ -1,0 +1,185 @@
+{
+ "_note": "Game visuals for the 8 actions shown in the highlight. Read 2026-11-28 with jutsu.get / item.get and gameAsset.getSceneAssets. Animation sheets are vertical strips, 128 px per frame. Paths are relative to practice/images/highlight_2026-11-28/.",
+ "actions": {
+  "XLrUa_lnAbiYPBwNjTufc": {
+   "name": "Lightning Release",
+   "kind": "jutsu",
+   "icon": "icons/lightning_release.webp",
+   "fx": [
+    {
+     "effect": "damage",
+     "appear": "fx/fanfx2_lightning_spell_tileable_start_large_yellow.webp",
+     "frames": 2,
+     "speed": 50,
+     "scale": 1.75,
+     "offsetY": 0.3
+    },
+    {
+     "effect": "stun",
+     "static": "fx/fanfx2_lightning_spell_tileable_loop_large_yellow.webp",
+     "staticFrames": 8,
+     "disappear": "fx/fanfx2_lightning_spell_tileable_end_large_yellow.webp",
+     "disappearFrames": 2,
+     "speed": 50,
+     "scale": 1.1,
+     "offsetY": 0.3
+    }
+   ]
+  },
+  "uVRjiBKSVATMYxEqPZuFw": {
+   "name": "Voltari",
+   "kind": "jutsu",
+   "icon": "icons/voltari.webp",
+   "fx": [
+    {
+     "effect": "damage",
+     "appear": "fx/scifx1_electricity_large_blue.webp",
+     "frames": 26,
+     "speed": 50,
+     "scale": 1,
+     "offsetY": 0.1
+    },
+    {
+     "effect": "increasedamagegiven",
+     "appear": "fx/fanfx1_power_up_large_blue.webp",
+     "frames": 16,
+     "static": "fx/fanfx2_absorb_small_blue.webp",
+     "staticFrames": 31,
+     "speed": 50,
+     "scale": 1.2,
+     "offsetY": 0.3
+    }
+   ]
+  },
+  "e2aXCoMWr08f-FX98lnzT": {
+   "name": "Great Fire Annihilation",
+   "kind": "jutsu",
+   "icon": "icons/great_fire_annihilation.webp",
+   "fx": [
+    {
+     "effect": "damage",
+     "appear": "fx/fx2_fire_burst_large_orange.webp",
+     "frames": 16,
+     "speed": 50,
+     "scale": 1.75,
+     "offsetY": 0.3
+    }
+   ]
+  },
+  "c9UXLegKtqilQlFcM2Jby": {
+   "name": "Element Divine",
+   "kind": "jutsu",
+   "icon": "icons/element_divine.webp",
+   "fx": [
+    {
+     "effect": "damage",
+     "appear": "fx/fanfx2_wind_spell_large_white.webp",
+     "frames": 31,
+     "speed": 50,
+     "scale": 2,
+     "offsetY": 0.3
+    },
+    {
+     "effect": "afterburn",
+     "static": "fx/burn_loop.webp",
+     "staticFrames": 12,
+     "speed": 50,
+     "scale": 1.5,
+     "offsetY": 0.05
+    }
+   ]
+  },
+  "yVNeLzxHSFkNpTPnlm7yQ": {
+   "name": "Bloodthorn Kunai",
+   "kind": "item",
+   "icon": "icons/bloodthorn_kunai.png",
+   "fx": [
+    {
+     "effect": "elementaldamage",
+     "appear": "fx/fx2_slash_large_red.webp",
+     "frames": 9,
+     "speed": 50,
+     "scale": 2,
+     "offsetY": 0.3
+    },
+    {
+     "effect": "wound",
+     "static": "fx/fanfx2_absorb_small_red.webp",
+     "staticFrames": 31,
+     "speed": 50,
+     "scale": 1.2,
+     "offsetY": 0.3
+    }
+   ]
+  },
+  "GiKpip6NxsC8QWlZi6l_R": {
+   "name": "Shrapnel Clone Barrage",
+   "kind": "jutsu",
+   "icon": "icons/shrapnel_clone_barrage.webp",
+   "fx": [
+    {
+     "effect": "damage",
+     "appear": "fx/fx2_explosion_large_orange.webp",
+     "frames": 13,
+     "speed": 50,
+     "scale": 1.5,
+     "offsetY": 0.3
+    },
+    {
+     "effect": "afterburn",
+     "static": "fx/fanfx2_absorb_small_orange.webp",
+     "staticFrames": 31,
+     "speed": 50,
+     "scale": 1.2,
+     "offsetY": 0.3
+    }
+   ]
+  },
+  "osJq3k77YPGoFWgof12FQ": {
+   "name": "Night's Testament",
+   "kind": "item",
+   "icon": "icons/nights_testament.webp",
+   "fx": [
+    {
+     "effect": "pierce",
+     "appear": "fx/fx2_slash_large_black.webp",
+     "frames": 9,
+     "speed": 50,
+     "scale": 1
+    }
+   ]
+  },
+  "G6MRbppaDZ2a5Wr0GIjH8": {
+   "name": "Stormblade Arc",
+   "kind": "jutsu",
+   "icon": "icons/stormblade_arc.webp",
+   "fx": [
+    {
+     "effect": "pierce",
+     "appear": "fx/fx2_slash_large_blue.webp",
+     "frames": 9,
+     "speed": 50,
+     "scale": 2,
+     "offsetY": 0.3
+    },
+    {
+     "effect": "reflect",
+     "appear": "fx/fx2_bubble_large_blue_appear.webp",
+     "frames": 9,
+     "static": "fx/fanfx2_lightning_spell_tileable_loop_large_blue.webp",
+     "staticFrames": 8,
+     "disappear": "fx/fanfx2_lightning_spell_tileable_end_large_blue.webp",
+     "disappearFrames": 2,
+     "speed": 50,
+     "scale": 2,
+     "offsetY": 0.5
+    }
+   ]
+  }
+ },
+ "avatars": {
+  "Branks": "avatars/Branks.gif",
+  "Luminous": "avatars/Luminous.png"
+ },
+ "unavailable": "Dressed character sprites: built from each fighter's looks and gear at battle start, which the public profile does not show. Battle biome was not recorded."
+}

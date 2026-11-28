@@ -1,0 +1,79 @@
+{
+ "_note": "Frame index refers to build/frames.json (0 = start state, then one per logged action in battleVersion order). Board state for each action is the state AFTER it resolves; the state before is frames[index-1].",
+ "bestPlays": [
+  {
+   "frameIndex": 9,
+   "battleVersion": 11,
+   "round": 2,
+   "actor": "Branks",
+   "action": "Lightning Release",
+   "actionId": "XLrUa_lnAbiYPBwNjTufc",
+   "targetTile": "H2"
+  },
+  {
+   "frameIndex": 12,
+   "battleVersion": 14,
+   "round": 3,
+   "actor": "Branks",
+   "action": "Voltari",
+   "actionId": "uVRjiBKSVATMYxEqPZuFw",
+   "targetTile": "I2"
+  },
+  {
+   "frameIndex": 16,
+   "battleVersion": 18,
+   "round": 4,
+   "actor": "Branks",
+   "action": "Great Fire Annihilation",
+   "actionId": "e2aXCoMWr08f-FX98lnzT",
+   "targetTile": "J1"
+  }
+ ],
+ "killcam": [
+  {
+   "frameIndex": 31,
+   "battleVersion": 33,
+   "round": 7,
+   "actor": "Branks",
+   "action": "Element Divine",
+   "actionId": "c9UXLegKtqilQlFcM2Jby",
+   "targetTile": "B7"
+  },
+  {
+   "frameIndex": 32,
+   "battleVersion": 34,
+   "round": 7,
+   "actor": "Branks",
+   "action": "Bloodthorn Kunai",
+   "actionId": "yVNeLzxHSFkNpTPnlm7yQ",
+   "targetTile": "B7"
+  },
+  {
+   "frameIndex": 33,
+   "battleVersion": 35,
+   "round": 8,
+   "actor": "Luminous",
+   "action": "Shrapnel Clone Barrage",
+   "actionId": "GiKpip6NxsC8QWlZi6l_R",
+   "targetTile": "D4"
+  },
+  {
+   "frameIndex": 34,
+   "battleVersion": 36,
+   "round": 8,
+   "actor": "Luminous",
+   "action": "Night's Testament",
+   "actionId": "osJq3k77YPGoFWgof12FQ",
+   "targetTile": "D4"
+  },
+  {
+   "frameIndex": 35,
+   "battleVersion": 37,
+   "round": 8,
+   "actor": "Branks",
+   "action": "Stormblade Arc",
+   "actionId": "G6MRbppaDZ2a5Wr0GIjH8",
+   "targetTile": "B7"
+  }
+ ]
+}
