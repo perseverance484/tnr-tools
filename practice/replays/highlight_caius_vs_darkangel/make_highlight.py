@@ -1,8 +1,30 @@
 # War highlight GIF: Caius vs DarkAngel (Hyorin vs Tsukimori), battle hPk5YH6TrO3YpJ98osp-A, 2026-11-28 20:24-20:25 UTC.
 # Needs only Python 3 + Pillow. Numbers are the game's logged numbers; HP is the running total of logged damage and heals.
 import os, re, sys, math, glob
-from PIL import Image, ImageDraw, ImageFont, ImageSequence
+from PIL import Image, ImageDraw, ImageFont, ImageSequence, ImageChops, ImageFilter, ImageEnhance
 
+if len(sys.argv) > 1 and sys.argv[1] == "--vs":
+    # --vs DEST FILE...: sort the attached Vs art into DEST as vs_backdrop.png, frame_blue.png, frame_red.png.
+    # A card frame is 2:3 with green corners (blue or red border); the backdrop is 2:3 without green. Newest file wins.
+    import shutil
+    dest, found = sys.argv[2], {}
+    for f in sorted(sys.argv[3:], key=lambda f: os.path.getmtime(f)):
+        try: im = Image.open(f); im.seek(0); im = im.convert("RGB")
+        except Exception: continue
+        w, h = im.size
+        if w < 400 or abs(h / w - 1.5) > .03: continue
+        corners = [im.getpixel(c) for c in ((2, 2), (w - 3, 2), (2, h - 3), (w - 3, h - 3))]
+        if all(g > 180 and r < 110 and b < 110 for r, g, b in corners):
+            px = [im.getpixel((x, y)) for x in range(int(w * .02), int(w * .07)) for y in range(int(h * .3), int(h * .7), 7)]
+            px = [q for q in px if not (q[1] > 180 and q[0] < 110 and q[2] < 110)]
+            role = "frame_blue" if sum(q[2] for q in px) > sum(q[0] for q in px) else "frame_red"
+        else: role = "vs_backdrop"
+        found[role] = f
+    os.makedirs(dest, exist_ok=True)
+    for role in ("vs_backdrop", "frame_blue", "frame_red"):
+        if role in found: shutil.copy(found[role], os.path.join(dest, role + os.path.splitext(found[role])[1].lower()))
+        print(role + ":", found.get(role, "NOT FOUND"))
+    sys.exit(0)
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "practice/images"
 OUT = sys.argv[2] if len(sys.argv) > 2 else "highlight_caius_vs_darkangel.gif"
 LIMIT = 7.8 * 1024 * 1024
@@ -43,6 +65,8 @@ for p in glob.glob(os.path.join(ROOT, "**", "*"), recursive=True):
         if st not in FILES or "caius_vs_darkangel" in p: FILES[st] = p
 missing = [s for s in ["Caius", "DarkAngel"] + [p[4] for p in PLAYS] + [f[0] for p in PLAYS for f in p[8]] if s not in FILES]
 print("art found:", len(FILES), "| missing:", ", ".join(missing) or "none")
+VS_ART = [s for s in ("vs_backdrop", "frame_blue", "frame_red") if s in FILES]
+print("painted Vs art:", "using " + ", ".join(FILES[s] for s in VS_ART) if len(VS_ART) == 3 else "not all found (" + (", ".join(VS_ART) or "none") + "), using the drawn Vs intro")
 
 FONTS = [f for f in glob.glob("/usr/share/fonts/**/*.ttf", recursive=True) + glob.glob("/usr/share/fonts/**/*.otf", recursive=True)]
 def pick_font(words):
@@ -143,6 +167,103 @@ def vs_frame(t):
         d.text((W / 2 + shake[0], 262 + shake[1]), "VS", font=f, fill=(255, 255, 255), anchor="mm", stroke_width=4, stroke_fill=(0, 0, 0))
     return im
 
+# ---------------------------------------------------------------- painted Vs intro (used when vs_backdrop, frame_blue and frame_red are all found)
+WIN_REL = (91 / 1024, 153 / 1536, 931 / 1024, 988 / 1536)       # portrait window in the card frame
+PLATE_REL = (78 / 1024, 1092 / 1536, 946 / 1024, 1398 / 1536)    # nameplate panel
+_art = {}
+def key_green(im):
+    im = im.convert("RGB"); r, g, b = im.split(); m = ImageChops.lighter(r, b)
+    a = ImageChops.subtract(g, m).point(lambda v: 255 if v <= 30 else 0 if v >= 140 else int(255 * (1 - (v - 30) / 110)))
+    out = Image.merge("RGB", (r, ImageChops.darker(g, m), b)).convert("RGBA"); out.putalpha(a); return out
+def runs(vals):  # transparent runs (start, end) along a line
+    out, st = [], None
+    for i, v in enumerate(vals + [255]):
+        if v < 128 and st is None: st = i
+        if v >= 128 and st is not None: out.append((st, i)); st = None
+    return out
+def frame_art(name):
+    if name not in _art:
+        fr = key_green(Image.open(FILES[name])); w, h = fr.size; al = fr.split()[3]
+        win = [int(WIN_REL[0] * w), int(WIN_REL[1] * h), int(WIN_REL[2] * w), int(WIN_REL[3] * h)]
+        rx = [r_ for r_ in runs([al.getpixel((x, int(h * .35))) for x in range(w)]) if r_[0] > 0 and r_[1] < w]
+        ry = [r_ for r_ in runs([al.getpixel((w // 2, y)) for y in range(h)]) if r_[0] > 0 and r_[1] < h]
+        if rx and ry:
+            bx, by = max(rx, key=lambda r_: r_[1] - r_[0]), max(ry, key=lambda r_: r_[1] - r_[0])
+            if bx[1] - bx[0] > w * .5 and by[1] - by[0] > h * .3: win = [bx[0], by[0], bx[1], by[1]]
+        _art[name] = (fr, win)
+    return _art[name]
+def glow_of(im, rad, col, strength):
+    a = im.split()[3].filter(ImageFilter.GaussianBlur(rad))
+    g = Image.new("RGBA", im.size, col + (0,)); g.putalpha(a.point(lambda v: int(min(255, v * strength)))); return g
+def back(t): t = max(0, min(1, t)); s = 1.7; return 1 + (s + 1) * (t - 1) ** 3 + s * (t - 1) ** 2
+_cards = {}
+def art_card(who, cw, text_a):
+    fr, win = frame_art("frame_blue" if who is A else "frame_red"); k = cw / fr.width; ch = int(fr.height * k)
+    key = (who["name"], cw)
+    if key not in _cards:
+        base = Image.new("RGBA", (cw, ch), (0, 0, 0, 0)); x0, y0, x1, y1 = [int(v * k) for v in win]
+        s = max(x1 - x0, y1 - y0) + 2; av = avatar(who, s).convert("RGBA")
+        base.paste(av, (x0 + (x1 - x0 - s) // 2, y0 + (y1 - y0 - s) // 2))
+        vg = Image.new("L", (cw, ch), 0); ImageDraw.Draw(vg).rectangle([x0, y0, x1, y1], outline=150, width=max(2, int(30 * k)))
+        base.paste((0, 0, 0, 255), (0, 0), vg.filter(ImageFilter.GaussianBlur(max(1, 30 * k))))
+        base.alpha_composite(fr.resize((cw, ch), Image.LANCZOS)); _cards[key] = base
+    out = _cards[key].copy()
+    if text_a > 0:
+        px0, py0, px1, py1 = [v * s_ for v, s_ in zip(PLATE_REL, (cw, ch, cw, ch))]; pw = px1 - px0; cx = (px0 + px1) / 2
+        tl = Image.new("RGBA", (cw, ch), (0, 0, 0, 0)); d = ImageDraw.Draw(tl); al = int(255 * text_a); col = who["col"]
+        ph = py1 - py0; nm = who["name"].upper(); fn = fit(d, nm, "black", max(12, ph * .34), pw - 24); y = py0 + ph * .12
+        d.text((cx + 2, y + 3), nm, font=fn, fill=(0, 0, 0, al), anchor="ma"); d.text((cx, y), nm, font=fn, fill=(255, 255, 255, al), anchor="ma")
+        y += fn.size * 1.22; sub = f"Level {who['level']} · {who['village']}"; fs = fit(d, sub, "bold", max(10, ph * .17), pw - 24)
+        d.text((cx, y), sub, font=fs, fill=(225, 228, 236, int(al * .92)), anchor="ma"); y += fs.size * 1.6
+        fb = fit(d, who["bloodline"], "bold", max(10, ph * .16), pw - 60); fk = font("black", fb.size)
+        rw = d.textlength(who["rank"], font=fk) + 14; tw = rw + 7 + d.textlength(who["bloodline"], font=fb); bx = cx - tw / 2
+        d.rounded_rectangle([bx, y - 2, bx + rw, y + fb.size + 6], 4, fill=col + (al,))
+        d.text((bx + 7, y), who["rank"], font=fk, fill=(13, 15, 20, al))
+        d.text((bx + rw + 7, y), who["bloodline"], font=fb, fill=col + (al,), stroke_width=1, stroke_fill=(0, 0, 0, al))
+        out.alpha_composite(tl)
+    return out
+def vs_art_frame(t):
+    flash = max(0, 1 - abs(t - .62) / .16) * .5 if t > .46 else 0
+    bgi = Image.open(FILES["vs_backdrop"]).convert("RGB") if "bgi" not in _art else _art["bgi"]; _art["bgi"] = bgi
+    z = 1.0 + .035 * min(1, t / 2.6); sc = max(W / bgi.width, H / bgi.height) * z
+    im = bgi.resize((int(bgi.width * sc) + 1, int(bgi.height * sc) + 1), Image.LANCZOS)
+    x0, y0 = (im.width - W) // 2, (im.height - H) // 2
+    im = ImageEnhance.Brightness(im.crop((x0, y0, x0 + W, y0 + H))).enhance(.62 + .55 * flash).convert("RGBA")
+    shake = (0, 0)
+    if .62 < t < .82:
+        q = (t - .62) / .2; amp = (1 - q) * 6; shake = (int(amp * math.sin(q * 40)), int(amp * .7 * math.cos(q * 33)))
+    cw = int(W * .49); ch = int(cw * 1.5); gap = W - 2 * cw; top = int(H * .15); cy = (top + H - 30) / 2
+    stag = int(min(215, max(0, (H - 30 - top - ch) / 2))); ta = ease((t - .55) / .3)
+    for i, who in enumerate((A, B)):
+        c = art_card(who, cw, ta); p = back((t - (0 if i == 0 else .07)) / .42)
+        x = (gap // 3 if i == 0 else W - cw - gap // 3) + int((-1 if i == 0 else 1) * (1 - p) * (cw + 60))
+        y = int(cy - ch / 2 + (-stag if i == 0 else stag))
+        c = c.rotate((-2.2 if i == 0 else 2.2) * min(1, p), resample=Image.BICUBIC, expand=True)
+        P = 50; cp = Image.new("RGBA", (c.width + 2 * P, c.height + 2 * P), (0, 0, 0, 0)); cp.paste(c, (P, P)); c = cp
+        pos = (x - (c.width - cw) // 2 + shake[0], y - (c.height - ch) // 2 + shake[1])
+        im.alpha_composite(glow_of(c, 26, who["col"], .55), pos)
+        im.alpha_composite(glow_of(c, 14, (0, 0, 0), .9), (pos[0] + 6, pos[1] + 10)); im.alpha_composite(c, pos)
+    hd = ease((t - .15) / .35)
+    if hd > 0:
+        tl = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(tl); al = int(255 * hd); y1 = int(H * .045) - int((1 - hd) * 14)
+        d.text((W / 2 + 2, y1 + 3), "WAR HIGHLIGHT", font=font("black", 30), fill=(0, 0, 0, al), anchor="ma")
+        d.text((W / 2, y1), "WAR HIGHLIGHT", font=font("black", 30), fill=GOLD + (al,), anchor="ma")
+        f2 = font("bold", 20); parts = [("HYORIN", BLUE), ("  VS  ", (235, 235, 240)), ("TSUKIMORI", RED)]
+        x2 = W / 2 - sum(d.textlength(p_, font=f2) for p_, _ in parts) / 2; y2 = y1 + 42
+        for txt, col in parts:
+            d.text((x2 + 2, y2 + 2), txt, font=f2, fill=(0, 0, 0, al)); d.text((x2, y2), txt, font=f2, fill=col + (al,)); x2 += d.textlength(txt, font=f2)
+        im.alpha_composite(tl)
+    slam = (t - .38) / .34
+    if slam > 0:
+        sc = 3 - 2.1 * ease(slam / .6) if slam < .6 else .9 + .1 * ease((slam - .6) / .4); al = int(255 * min(1, slam / .5))
+        f = font("black", int(W * .25)); tw = int(f.getlength("VS")) + 80; th = int(f.size * 1.35)
+        tl = Image.new("RGBA", (tw, th), (0, 0, 0, 0)); ImageDraw.Draw(tl).text((40, 10), "VS", font=f, fill=(255, 255, 255, al), stroke_width=5, stroke_fill=(0, 0, 0, al))
+        sh = Image.new("RGBA", tl.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).text((48, 20), "VS", font=f, fill=(0, 0, 0, int(al * .8)))
+        L = Image.new("RGBA", tl.size, (0, 0, 0, 0)); L.alpha_composite(glow_of(tl, 16, (255, 236, 190), 1.6)); L.alpha_composite(sh); L.alpha_composite(tl)
+        L = L.resize((max(1, int(tw * sc)), max(1, int(th * sc))), Image.LANCZOS).rotate(10, expand=True, resample=Image.BICUBIC)
+        im.alpha_composite(L, (int(W / 2 - L.width / 2) + shake[0], int(cy - stag * .55 - L.height / 2) + shake[1]))
+    return im.convert("RGB")
+
 def banner(t, txt):
     im = bg(True); d = ImageDraw.Draw(im); p = ease(t / .3)
     d.rectangle([0, H / 2 - 44, W, H / 2 + 44], fill=(10, 12, 16))
@@ -240,7 +361,7 @@ def ko_frame(t):
 def frames(fps):
     out = []
     def seg(fn, secs): out.extend(fn(i / fps) for i in range(int(secs * fps)))
-    seg(vs_frame, 2.6)
+    seg(vs_art_frame if len(VS_ART) == 3 else vs_frame, 2.6)
     for p in PLAYS:
         if p[0]: seg(lambda t, s=p[0]: banner(t, s), .9)
         seg(lambda t, p=p: icon_frame(p, t), .7)
