@@ -1,6 +1,6 @@
-# DRIFT.md - upstream contract drift (2026-11-27)
+# DRIFT.md - upstream contract drift (2026-11-30)
 
-Upstream: studie-tech/TheNinjaRPG@6f8b58f4d8090f577b723304daa867f5094d50a1
+Upstream: studie-tech/TheNinjaRPG@3d61360c06c2dff5a66f85a8a779775bb0e8ffcb
 
 Signal only. Nothing below is adopted until the structural diff gate passes.
 
@@ -68,6 +68,8 @@ REMOVALS
   enum-member  AllTags.afterburn.elements  Sand
   enum-member  AllTags.afterburn.elements  Scorch
   ... 4434 more
+CHANGES
+  type-changed  ZodAllAiConditions.specific_round  value  number -> union
 ADDITIONS
   enum-member  AllObjectives.tag_usage_win.tagType  curse
   enum-member  AllObjectives.tag_usage_win.tagType  parry
@@ -129,10 +131,21 @@ ADDITIONS
   enum-member  AllObjectives.win_kessen_challenge.reward_mastery_rank  LEGENDARY
   enum-member  AllObjectives.win_kessen_challenge.reward_mastery_rank  MASTER
   enum-member  AllObjectives.win_kessen_challenge.reward_mastery_rank  NONE
-  ... 646 more
+  ... 759 more
 
-BREAKING: 4494 change(s) - DO NOT ADOPT (exit 1)
+BREAKING: 4495 change(s) - DO NOT ADOPT (exit 1)
 == 45d_DATA_entity_schemas ==
+REMOVALS
+  field  gameAsset  folder
+  field  gameAsset  frames
+  field  gameAsset  hidden
+  field  gameAsset  image
+  field  gameAsset  licenseDetails
+  field  gameAsset  name
+  field  gameAsset  onInitialBattleField
+  field  gameAsset  speed
+  field  gameAsset  type
+  field  gameAsset  url
 CHANGES
   now-required  item  parentItemId  optional -> required
   now-required  item  requiredSkillId  optional -> required
@@ -147,18 +160,17 @@ CHANGES
   type-changed  jutsu  reskinParentJutsuId  string -> (none)
   type-changed  quest  petTaskMinutes  preprocess -> ref
 ADDITIONS
-  field  gameAsset  lpcConfig
   field  item  canBeEnhanced
   field  item  cardData
+  field  item  characterColor
+  field  item  characterMaterialColors
+  field  item  characterProfile
   field  item  craftingOutputQuantity
-  field  item  lpcColor
-  field  item  lpcMaterialColors
-  field  item  lpcProfile
   field  item  villageId
   field  item  warehouseItem
-  field  itemVariant  lpcColor
-  field  itemVariant  lpcMaterialColors
-  field  itemVariant  lpcProfile
+  field  itemVariant  characterColor
+  field  itemVariant  characterMaterialColors
+  field  itemVariant  characterProfile
   field  petSpecies  potentialMax
   field  petSpecies  potentialMin
   field  petSpecies  potentialMode
@@ -167,7 +179,7 @@ ADDITIONS
   field  quest  raidMaxPlayers
   field  quest  teamMaxPlayers
 
-BREAKING: 12 change(s) - DO NOT ADOPT (exit 1)
+BREAKING: 22 change(s) - DO NOT ADOPT (exit 1)
 == 45e_DATA_constants ==
 REMOVALS
   const-member  AvailableEffectTypes  absorb
@@ -292,7 +304,7 @@ ADDITIONS
   const-member  CARAVAN_ENCOUNTER_TYPES  INTERCEPTION
   const-member  CARAVAN_ENCOUNTER_TYPES  INTERVENTION
   const-member  CARAVAN_ENCOUNTER_TYPES  MARKER_ASSAULT
-  ... 252 more
+  ... 260 more
 
 BREAKING: 257 change(s) - DO NOT ADOPT (exit 1)
 ~~~
