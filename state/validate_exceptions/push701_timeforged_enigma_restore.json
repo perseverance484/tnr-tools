@@ -1,0 +1,26 @@
+{
+ "manifest": "push/701_timeforged_enigma_restore.json",
+ "sha256": "8ffbf0067f6014513d9491b993004de6a544d268e19facadebef37275ce71327",
+ "ruling": "Director 2026-12-01 'Give time forged the tags we just overwrote' and 'Make new jutsu with new names I guess' (go for this job). The records are the exact pre-push-700 live records, so the gate failures are the same class the director approved at 09:16Z for push 700 and for push 699: pre-existing live fields animationOffsetY/groundStyle/groundOpacity/groundFeather (accepted by upstream validators) and law 4 statTypes (removed upstream)",
+ "accepted": [
+  "ERROR  [jutsu:Chains of the Lost Hour].effects[0]: damage: unknown field 'animationOffsetY'. Valid: allowBloodlineDamageDecrease, allowBloodlineDamageIncrease, appearAnimation, appearSfx, calculation, coordinateTargeting, description, direction, disappearAnimation, disappearSfx, dmgModifier, elements, friendlyFire, generalTypes, power, powerPerLevel, residualModifier, rounds, statTypes, staticAnimation, staticAssetPath, target, timeTracker, type",
+  "ERROR  [jutsu:Chains of the Lost Hour].effects[1]: stun: unknown field 'animationOffsetY'. Valid: apReduction, appearAnimation, appearSfx, calculation, coordinateTargeting, description, direction, disappearAnimation, disappearSfx, friendlyFire, power, powerPerLevel, rounds, staticAnimation, staticAssetPath, target, timeTracker, type",
+  "ERROR  [jutsu:Chains of the Lost Hour]: law 4: formula effect 'damage' requires BOTH statTypes AND generalTypes; an empty one silently zeroes the damage",
+  "ERROR  [jutsu:Echo of Tomorrow]: law 4: formula effect 'damage' requires BOTH statTypes AND generalTypes; an empty one silently zeroes the damage",
+  "ERROR  [jutsu:Event Horizon Grip]: law 4: formula effect 'damage' requires BOTH statTypes AND generalTypes; an empty one silently zeroes the damage",
+  "ERROR  [jutsu:Paradox Veil].effects[0]: decreasedamagetaken: unknown field 'animationOffsetY'. Valid: appearAnimation, appearSfx, calculation, coordinateTargeting, description, direction, disappearAnimation, disappearSfx, elements, friendlyFire, power, powerPerLevel, rounds, staticAnimation, staticAssetPath, target, timeTracker, type",
+  "ERROR  [jutsu:Paradox Veil].effects[0]: decreasedamagetaken: unknown field 'groundFeather'. Valid: appearAnimation, appearSfx, calculation, coordinateTargeting, description, direction, disappearAnimation, disappearSfx, elements, friendlyFire, power, powerPerLevel, rounds, staticAnimation, staticAssetPath, target, timeTracker, type",
+  "ERROR  [jutsu:Paradox Veil].effects[0]: decreasedamagetaken: unknown field 'groundOpacity'. Valid: appearAnimation, appearSfx, calculation, coordinateTargeting, description, direction, disappearAnimation, disappearSfx, elements, friendlyFire, power, powerPerLevel, rounds, staticAnimation, staticAssetPath, target, timeTracker, type",
+  "ERROR  [jutsu:Paradox Veil].effects[0]: decreasedamagetaken: unknown field 'groundStyle'. Valid: appearAnimation, appearSfx, calculation, coordinateTargeting, description, direction, disappearAnimation, disappearSfx, elements, friendlyFire, power, powerPerLevel, rounds, staticAnimation, staticAssetPath, target, timeTracker, type",
+  "ERROR  lint Chains of the Lost Hour: L06 damage missing statTypes/generalTypes (generalTypes gap can explode damage)",
+  "ERROR  lint Chains of the Lost Hour: L09 damage illegal field \"animationOffsetY\"",
+  "ERROR  lint Chains of the Lost Hour: L09 stun illegal field \"animationOffsetY\"",
+  "ERROR  lint Echo of Tomorrow: L06 damage missing statTypes/generalTypes (generalTypes gap can explode damage)",
+  "ERROR  lint Event Horizon Grip: L06 damage missing statTypes/generalTypes (generalTypes gap can explode damage)",
+  "ERROR  lint Event Horizon Grip: L06 wound missing statTypes/generalTypes (generalTypes gap can explode damage)",
+  "ERROR  lint Paradox Veil: L09 decreasedamagetaken illegal field \"animationOffsetY\"",
+  "ERROR  lint Paradox Veil: L09 decreasedamagetaken illegal field \"groundFeather\"",
+  "ERROR  lint Paradox Veil: L09 decreasedamagetaken illegal field \"groundOpacity\"",
+  "ERROR  lint Paradox Veil: L09 decreasedamagetaken illegal field \"groundStyle\""
+ ]
+}
