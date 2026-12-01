@@ -56,3 +56,11 @@ authored order only), so reordering changes nothing. Damage still lands on the m
 caster and target at cast still cuts the instant hit by its absorbPercentage (`actions.ts` getBarriersBetween on the
 cast-time shortest path, before the pull); the caster's own barriers don't count. Source: studie-tech/TheNinjaRPG
 @ 29cd91b5 (engine map pin).
+
+### Follow-up: can the hit skip the wall? (checked 2026-12-01, no write)
+No tag setup makes the cast-round hit skip an enemy wall. `actions.ts` ~1079 computes `totalAbsorb` per tile at cast
+and stamps it on every effect (`realizeTag`, ~1146). `tags.ts` damageUser ~1452 cuts only instant damage
+(`castThisRound && rounds 0`); pierce resolves through the same path (`BARRIER_DAMAGE_TAG_TYPES` = damage, pierce).
+Wound (~1783) sizes its ticks from this action's post-absorb damage, so it shrinks too. Every pull-and-hit jutsu
+shares this path. Only uncut option: damage with rounds > 0 (residual, not cut, `tags.ts` ~1451), which ticks on the
+target's later actions, not on the cast. That is a balance change and the director's call.
