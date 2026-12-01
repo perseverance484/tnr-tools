@@ -1447,6 +1447,16 @@
       "status": "done",
       "result": "harvests/inbox/2026-11-17_push627_skyglass_charts_event_items.json: 14/14 VERIFIED (2026-11-17)",
       "note": " [Harvested 2026-11-28 from ccr-8d5810e2-036hwx, repo review W1.] Id 627 collides with main 627 (White Tiger); suffixed."
+    },
+    {
+      "id": "700",
+      "manifest": "push/700_kings_time_dial_tags.json",
+      "what": "Eyes of the Forsaken King keystone path (King's Time Dial): overwrite the 5 jutsu's old Timeforged Enigma tags with the director's approved list; Time Shackle stun 20 AP for 2 rounds",
+      "runner": "connector",
+      "status": "building",
+      "waitsFor": [],
+      "thread": "King's Time Dial tags (cmsg_01HemWcQ2jhMimRupeBNzcGRRQa5TuF8EpiYxAzj4FwuUj)",
+      "note": "Number 699 is claimed on branch claude/project-thread-qdr6nc (not yet on main)."
     }
   ]
 }
