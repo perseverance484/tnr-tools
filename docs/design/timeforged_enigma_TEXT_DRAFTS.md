@@ -24,9 +24,9 @@
 ## Echo of Tomorrow (`bAfTdgpxBym6Xz_xspifY`), OPPONENT, range 4
 *Live:* 40 Light damage; afterburn 30%, 2 rounds; target's Earth/Fire/Lightning/Water/Wind jutsu cost 10 more AP, 1 round.
 
-**Description:** A bolt of light strikes the target before it is ever thrown. The wound sears again with every hit over the next few rounds, and their earth, fire, lightning, water and wind techniques grow harder to cast for a moment.
+**Description:** The user sets off a blast of light on the target that folds back into itself. The wound sears again with every hit over the next few rounds, and their earth, fire, lightning, water and wind techniques grow harder to cast for a moment.
 
-**Battle line:** %user draws back a spear of teal light, and %target is struck before it is ever thrown. A heartbeat later the echo of that blow lands in the same wound, leaving it to sear again with every hit, while time tightens around %target like a cooling iron band.
+**Battle line:** Light bursts against %target before %user has even moved, a molten blast that folds back into itself as time runs in reverse. The wound it leaves sears again with every hit that follows, while time tightens around %target like a cooling iron band.
 
 ## Event Horizon Grip (`Q8fSfLu4f1FzJ1CqKrgp1`), OPPONENT, range 4
 *Live:* 50 Light damage; pull 3 tiles toward the user; wound 25%, 2 rounds.
