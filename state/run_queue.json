@@ -1458,6 +1458,17 @@
       "thread": "Timeforged Enigma art (cmsg_01HemWcQ2jhMimRupeBNzcGRPhTex96TXyXPtHkts1jdGa)",
       "result": "harvests/inbox/2026-12-01_timeforged_enigma_art_text.json: 6/6 VERIFIED (2026-12-01)",
       "note": "No push number; text/art edits only, mechanics untouched. Bloodline and jutsu remain hidden: going live is a separate go."
+    },
+    {
+      "id": "tf-1201b",
+      "manifest": "(by hand) live A-rank bloodline convention",
+      "what": "Costs/ranks/training costs: 5 Timeforged Enigma jutsu (hidden) and the Forsaken King's 5 time-path jutsu (visible; ranks and training costs only)",
+      "runner": "connector",
+      "status": "done",
+      "waitsFor": [],
+      "thread": "Timeforged Enigma art (cmsg_01HemWcQ2jhMimRupeBNzcGRPhTex96TXyXPtHkts1jdGa)",
+      "result": "harvests/inbox/2026-12-01_timeforged_forsaken_king_costs_ranks.json: 10/10 VERIFIED (2026-12-01)",
+      "note": "Forsaken King time jutsu now gate by rank (Jonin/Chunin/Genin); owners below the rank can't use them in battle."
     }
   ]
 }

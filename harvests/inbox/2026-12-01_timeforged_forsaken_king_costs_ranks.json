@@ -1,0 +1,217 @@
+{
+ "job": "timeforged + forsaken king costs/ranks 2026-12-01",
+ "runner": "connector, full records read first, run lock claimed/released per job",
+ "convention": "live A-rank bloodline kits (Vaporia, Arashima, Aerathiel, Taiyo Kami, Shakunetsu Sakura, Tenohira Musei, Dai Kenja): 350 CP/SP, -10/level, rank A=Jonin B=Chunin D=Genin, extraBaseCost A 2000 B 1500 D 250-500. Source: rank gates learning and battle use (jutsuRequirements.ts, rank.ts @29cd91b5)",
+ "reEquips": "0 (getJutsuRelations: no AI/quest uses any of the 10)",
+ "go": [
+  "director 10:15:02Z 'Yes, check kings too' (Timeforged costs/ranks)",
+  "director 10:16:48Z 'Yes' (Forsaken King time path ranks)"
+ ],
+ "records": [
+  {
+   "bloodline": "Timeforged Enigma (hidden)",
+   "id": "Q8fSfLu4f1FzJ1CqKrgp1",
+   "name": "Event Horizon Grip",
+   "before": {
+    "jutsuRank": "D",
+    "requiredRank": "STUDENT",
+    "chakraCost": 50,
+    "staminaCost": 50,
+    "reducePerLvl": 0,
+    "extraBaseCost": 0
+   },
+   "after": {
+    "jutsuRank": "A",
+    "requiredRank": "JONIN",
+    "chakraCost": 350,
+    "staminaCost": 350,
+    "reducePerLvl": 10,
+    "extraBaseCost": 2000
+   },
+   "hidden": true,
+   "readBack": "VERIFIED"
+  },
+  {
+   "bloodline": "Timeforged Enigma (hidden)",
+   "id": "EtGuJMgfsYp_YmQad6BQC",
+   "name": "Chronolock",
+   "before": {
+    "jutsuRank": "D",
+    "requiredRank": "STUDENT",
+    "chakraCost": 0.05,
+    "staminaCost": 0.05,
+    "reducePerLvl": 0,
+    "extraBaseCost": 0
+   },
+   "after": {
+    "jutsuRank": "A",
+    "requiredRank": "JONIN",
+    "chakraCost": 350,
+    "staminaCost": 350,
+    "reducePerLvl": 10,
+    "extraBaseCost": 2000
+   },
+   "hidden": true,
+   "readBack": "VERIFIED"
+  },
+  {
+   "bloodline": "Timeforged Enigma (hidden)",
+   "id": "IYv3EwVsJ5xj64vIBXBjj",
+   "name": "Temporal Overclock",
+   "before": {
+    "jutsuRank": "D",
+    "requiredRank": "STUDENT",
+    "chakraCost": 150,
+    "staminaCost": 150,
+    "reducePerLvl": 0,
+    "extraBaseCost": 0
+   },
+   "after": {
+    "jutsuRank": "B",
+    "requiredRank": "CHUNIN",
+    "chakraCost": 350,
+    "staminaCost": 350,
+    "reducePerLvl": 10,
+    "extraBaseCost": 1500
+   },
+   "hidden": true,
+   "readBack": "VERIFIED"
+  },
+  {
+   "bloodline": "Timeforged Enigma (hidden)",
+   "id": "bAfTdgpxBym6Xz_xspifY",
+   "name": "Echo of Tomorrow",
+   "before": {
+    "jutsuRank": "D",
+    "requiredRank": "STUDENT",
+    "chakraCost": 50,
+    "staminaCost": 50,
+    "reducePerLvl": 0,
+    "extraBaseCost": 0
+   },
+   "after": {
+    "jutsuRank": "B",
+    "requiredRank": "CHUNIN",
+    "chakraCost": 350,
+    "staminaCost": 350,
+    "reducePerLvl": 10,
+    "extraBaseCost": 1500
+   },
+   "hidden": true,
+   "readBack": "VERIFIED"
+  },
+  {
+   "bloodline": "Timeforged Enigma (hidden)",
+   "id": "STLSKJOxjUl6eAPIxtY-Z",
+   "name": "Paradox Veil",
+   "before": {
+    "jutsuRank": "D",
+    "requiredRank": "STUDENT",
+    "chakraCost": 150,
+    "staminaCost": 150,
+    "reducePerLvl": 0,
+    "extraBaseCost": 0
+   },
+   "after": {
+    "jutsuRank": "D",
+    "requiredRank": "GENIN",
+    "chakraCost": 350,
+    "staminaCost": 350,
+    "reducePerLvl": 10,
+    "extraBaseCost": 500
+   },
+   "hidden": true,
+   "readBack": "VERIFIED"
+  },
+  {
+   "bloodline": "Eyes of the Forsaken King (VISIBLE)",
+   "id": "wHuNOr_TvalRNAI6fKG2F",
+   "name": "Singularity Grasp",
+   "before": {
+    "jutsuRank": "D",
+    "requiredRank": "STUDENT",
+    "extraBaseCost": 0
+   },
+   "after": {
+    "jutsuRank": "A",
+    "requiredRank": "JONIN",
+    "extraBaseCost": 2000
+   },
+   "unchanged": "costs 350/350 -10, effects, text",
+   "hidden": false,
+   "readBack": "VERIFIED"
+  },
+  {
+   "bloodline": "Eyes of the Forsaken King (VISIBLE)",
+   "id": "-ysG8KZ2Or1Xmbnx6kmNI",
+   "name": "Time Shackle",
+   "before": {
+    "jutsuRank": "D",
+    "requiredRank": "STUDENT",
+    "extraBaseCost": 0
+   },
+   "after": {
+    "jutsuRank": "A",
+    "requiredRank": "JONIN",
+    "extraBaseCost": 2000
+   },
+   "unchanged": "costs 350/350 -10, effects, text",
+   "hidden": false,
+   "readBack": "VERIFIED"
+  },
+  {
+   "bloodline": "Eyes of the Forsaken King (VISIBLE)",
+   "id": "U4AG3pUy8f9wA4__nHeS8",
+   "name": "Quantum Overdrive",
+   "before": {
+    "jutsuRank": "D",
+    "requiredRank": "STUDENT",
+    "extraBaseCost": 0
+   },
+   "after": {
+    "jutsuRank": "B",
+    "requiredRank": "CHUNIN",
+    "extraBaseCost": 1500
+   },
+   "unchanged": "costs 350/350 -10, effects, text",
+   "hidden": false,
+   "readBack": "VERIFIED"
+  },
+  {
+   "bloodline": "Eyes of the Forsaken King (VISIBLE)",
+   "id": "BfVKLSctKLv92HXky3TQ8",
+   "name": "Retrocausal Blast",
+   "before": {
+    "jutsuRank": "D",
+    "requiredRank": "STUDENT",
+    "extraBaseCost": 0
+   },
+   "after": {
+    "jutsuRank": "B",
+    "requiredRank": "CHUNIN",
+    "extraBaseCost": 1500
+   },
+   "unchanged": "costs 350/350 -10, effects, text",
+   "hidden": false,
+   "readBack": "VERIFIED"
+  },
+  {
+   "bloodline": "Eyes of the Forsaken King (VISIBLE)",
+   "id": "X3KyINRqkCQ50B1fS1mgE",
+   "name": "Chrono Static Abyss",
+   "before": {
+    "jutsuRank": "D",
+    "requiredRank": "STUDENT",
+    "extraBaseCost": 0
+   },
+   "after": {
+    "jutsuRank": "D",
+    "requiredRank": "GENIN",
+    "extraBaseCost": 250
+   },
+   "unchanged": "costs 350/350 -10, effects, text",
+   "hidden": false,
+   "readBack": "VERIFIED"
+  }
+ ]
+}
