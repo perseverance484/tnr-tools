@@ -1447,6 +1447,17 @@
       "status": "done",
       "result": "harvests/inbox/2026-11-17_push627_skyglass_charts_event_items.json: 14/14 VERIFIED (2026-11-17)",
       "note": " [Harvested 2026-11-28 from ccr-8d5810e2-036hwx, repo review W1.] Id 627 collides with main 627 (White Tiger); suffixed."
+    },
+    {
+      "id": "tf-1201",
+      "manifest": "(by hand) docs/design/timeforged_enigma_TEXT_DRAFTS.md + art/timeforged_enigma/exports/",
+      "what": "Timeforged Enigma bloodline + 5 jutsu: new images, descriptions, battle lines; Chains of the Lost Hour renamed Chronolock. All stay hidden.",
+      "runner": "connector",
+      "status": "done",
+      "waitsFor": [],
+      "thread": "Timeforged Enigma art (cmsg_01HemWcQ2jhMimRupeBNzcGRPhTex96TXyXPtHkts1jdGa)",
+      "result": "harvests/inbox/2026-12-01_timeforged_enigma_art_text.json: 6/6 VERIFIED (2026-12-01)",
+      "note": "No push number; text/art edits only, mechanics untouched. Bloodline and jutsu remain hidden: going live is a separate go."
     }
   ]
 }

@@ -1,0 +1,94 @@
+{
+ "job": "timeforged-enigma-art-text-20261201",
+ "runner": "connector (jutsu.update / bloodline.update, full records read first)",
+ "go": "director, 2026-12-01T10:07:17Z: all 6 images, new descriptions and battle lines, Chronolock rename; everything stays hidden; Event Horizon Grip tags unchanged",
+ "images": "UploadThing via one-off workflow timeforged-uploadthing (archived archive/upload_workflows/project-thread-c8fq4m/), sha256 match to art/timeforged_enigma/exports/",
+ "reEquips": "0 (no AI or quest uses any of the 5 jutsu; getJutsuRelations read 2026-12-01)",
+ "records": [
+  {
+   "kind": "bloodline",
+   "id": "mOBVl90uPlid84d4p2Ovg",
+   "name": "Timeforged Enigma",
+   "image": {
+    "old": "https://utfs.io/f/630cf6e7-c152-4dea-a3ff-821de76d7f5a_default.webp",
+    "new": "https://bbenpyo9uu.ufs.sh/f/0tzd8oDeiVIzIpDlmVWapNFT9HeqgUu06JYilDnsxAOzKyMP",
+    "sha256": "748dc49e3aa708ff89c456e3faed1e12933652ae3989e39ce09f136ef5dd6dce"
+   },
+   "description": "The Timeforged carry a heart like a cracked iron pocket watch, forged in fire and wound with stolen time. Their strikes land heavier and flame struggles to take hold of them, but a sharp wind cuts straight through their iron.",
+   "hidden": true,
+   "readBack": "VERIFIED 2026-12-01 ~10:10Z: image/name/description/battleDescription match; effects unchanged",
+   "note": "server added animationScale 1 to each effect (schema default); no mechanical change"
+  },
+  {
+   "kind": "jutsu",
+   "id": "STLSKJOxjUl6eAPIxtY-Z",
+   "name": "Paradox Veil",
+   "image": {
+    "old": "https://ui0arpl8sm.ufs.sh/f/p9R7PPxICY78NUP5cafP-.png",
+    "new": "https://bbenpyo9uu.ufs.sh/f/0tzd8oDeiVIzzJNgm4zqGCwEMtdvPNhSpnWyFZT4jsBmHgYI",
+    "sha256": "4d4e8e8f507fae374d6e11793b07a21cbb16804b6dcc56a75771daa53f04cfc4"
+   },
+   "description": "The user winds time into an endless loop around themselves, blunting the blows that reach them and giving their own strikes the weight of a moment landed twice.",
+   "hidden": true,
+   "readBack": "VERIFIED 2026-12-01 ~10:10Z: image/name/description/battleDescription match; effects unchanged",
+   "battleDescription": "%user bends a band of iron time into an endless loop, and every second around them circles back on itself. Blows aimed at %user arrive late and blunted, while every strike they throw lands twice over."
+  },
+  {
+   "kind": "jutsu",
+   "id": "IYv3EwVsJ5xj64vIBXBjj",
+   "name": "Temporal Overclock",
+   "image": {
+    "old": "https://ui0arpl8sm.ufs.sh/f/03aEno4q9qBmLJ6D1wynI.png",
+    "new": "https://bbenpyo9uu.ufs.sh/f/0tzd8oDeiVIzKN5VACPdxlm27wVYqXE031TvLSizrojpnsHd",
+    "sha256": "5cd459e463ca2f7cf795a4fc021dbb4b2432b1d416854f3cadab180cd6a05a9f"
+   },
+   "description": "The user drives the gears of their own time until they run white-hot, hitting harder, shrugging off blows and casting their next technique a beat sooner.",
+   "hidden": true,
+   "readBack": "VERIFIED 2026-12-01 ~10:10Z: image/name/description/battleDescription match; effects unchanged",
+   "battleDescription": "%user forces the gears of their own time past their limit until they glow white-hot. Teal sparks trail every movement as %user slips between seconds, each strike landing heavier and each incoming blow arriving a moment too late."
+  },
+  {
+   "kind": "jutsu",
+   "id": "bAfTdgpxBym6Xz_xspifY",
+   "name": "Echo of Tomorrow",
+   "image": {
+    "old": "https://ui0arpl8sm.ufs.sh/f/kvmnk880vwIlkH7Frg8QI.png",
+    "new": "https://bbenpyo9uu.ufs.sh/f/0tzd8oDeiVIz79BUwb0ivnRDbMUlAPWoqmx2jFYIkBO1Sypr",
+    "sha256": "50d9e6631303899b890f1b106698ed0fc3fe0613178a9013c877873a7b13c420"
+   },
+   "description": "The user's forge hammer lands before it is swung, leaving a burn that flares with every blow and a weight of time that slows the target's next technique.",
+   "hidden": true,
+   "readBack": "VERIFIED 2026-12-01 ~10:10Z: image/name/description/battleDescription match; effects unchanged",
+   "battleDescription": "%user raises a forge hammer, and %target is already reeling from its echo before the blow is struck. The burn flares again with every hit that follows, while time hardens around %target like cooling iron."
+  },
+  {
+   "kind": "jutsu",
+   "id": "Q8fSfLu4f1FzJ1CqKrgp1",
+   "name": "Event Horizon Grip",
+   "image": {
+    "old": "https://ui0arpl8sm.ufs.sh/f/vY9DOXQw6i6pDLvzH8aHo.png",
+    "new": "https://bbenpyo9uu.ufs.sh/f/0tzd8oDeiVIzGofUlGj9EeMrVS2zw5TCB37dJOK1myokpsUa",
+    "sha256": "3cd4f7faad242faf543c470dd938478f37de38937393cb4bfa8eab604c649215"
+   },
+   "description": "A black singularity hooks the target and drags them to the user, its crushing grip leaving a wound that keeps tearing at them.",
+   "hidden": true,
+   "readBack": "VERIFIED 2026-12-01 ~10:10Z: image/name/description/battleDescription match; effects unchanged",
+   "battleDescription": "%user closes a fist, and the teal hooks of a black singularity clamp onto %target and drag them toward %user. When the grip lets go, the warped gravity stays lodged in the wound, tearing at %target as time refuses to heal it."
+  },
+  {
+   "kind": "jutsu",
+   "id": "EtGuJMgfsYp_YmQad6BQC",
+   "name": "Chronolock",
+   "image": {
+    "old": "https://ui0arpl8sm.ufs.sh/f/B0t45CmI5UKDA9tgs6Xmq.png",
+    "new": "https://bbenpyo9uu.ufs.sh/f/0tzd8oDeiVIzOBlMu2XzoIuGqYDf1svPE609d34JeMUQBS8i",
+    "sha256": "99343af79cf21749d4ffc1901ea57be70cc5bb346b00799e88bea8b5eb788f2e"
+   },
+   "description": "The user locks the target inside frozen time, stunning them until the lock bursts and hurls them back across the field.",
+   "hidden": true,
+   "readBack": "VERIFIED 2026-12-01 ~10:10Z: image/name/description/battleDescription match; effects unchanged",
+   "battleDescription": "%user snaps a molten iron lock shut around %target, and the clock stops dead inside it. When the lock breaks open, time rushes back all at once and hurls %target across the field, still dazed by the moment they lost.",
+   "renamedFrom": "Chains of the Lost Hour"
+  }
+ ]
+}
