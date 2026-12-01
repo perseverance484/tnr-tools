@@ -1,0 +1,25 @@
+{
+ "manifest": "push/700_kings_time_dial_tags.json",
+ "sha256": "e693e2d90b62aa55e3b921293fd7b00fe6e330d887cea5a1649c69df10c90bc8",
+ "ruling": "Director 2026-12-01 09:16Z 'Yes' to the push 700 go card naming the gate failures (pre-existing live fields animationOffsetY/groundStyle/groundOpacity/groundFeather, accepted by upstream validators; law 4 statTypes removed upstream), same class as push 699",
+ "accepted": [
+  "ERROR  [jutsu:Chrono Static Abyss: approved King's Time Dial tags].effects[0]: increasedamagetaken: unknown field 'animationOffsetY'. Valid: appearAnimation, appearSfx, calculation, coordinateTargeting, description, direction, disappearAnimation, disappearSfx, elements, friendlyFire, power, powerPerLevel, rounds, staticAnimation, staticAssetPath, target, timeTracker, type",
+  "ERROR  [jutsu:Chrono Static Abyss: approved King's Time Dial tags].effects[0]: increasedamagetaken: unknown field 'groundFeather'. Valid: appearAnimation, appearSfx, calculation, coordinateTargeting, description, direction, disappearAnimation, disappearSfx, elements, friendlyFire, power, powerPerLevel, rounds, staticAnimation, staticAssetPath, target, timeTracker, type",
+  "ERROR  [jutsu:Chrono Static Abyss: approved King's Time Dial tags].effects[0]: increasedamagetaken: unknown field 'groundOpacity'. Valid: appearAnimation, appearSfx, calculation, coordinateTargeting, description, direction, disappearAnimation, disappearSfx, elements, friendlyFire, power, powerPerLevel, rounds, staticAnimation, staticAssetPath, target, timeTracker, type",
+  "ERROR  [jutsu:Chrono Static Abyss: approved King's Time Dial tags].effects[0]: increasedamagetaken: unknown field 'groundStyle'. Valid: appearAnimation, appearSfx, calculation, coordinateTargeting, description, direction, disappearAnimation, disappearSfx, elements, friendlyFire, power, powerPerLevel, rounds, staticAnimation, staticAssetPath, target, timeTracker, type",
+  "ERROR  [jutsu:Retrocausal Blast: approved King's Time Dial tags]: law 4: formula effect 'damage' requires BOTH statTypes AND generalTypes; an empty one silently zeroes the damage",
+  "ERROR  [jutsu:Singularity Grasp: approved King's Time Dial tags]: law 4: formula effect 'damage' requires BOTH statTypes AND generalTypes; an empty one silently zeroes the damage",
+  "ERROR  [jutsu:Time Shackle: approved King's Time Dial tags].effects[0]: damage: unknown field 'animationOffsetY'. Valid: allowBloodlineDamageDecrease, allowBloodlineDamageIncrease, appearAnimation, appearSfx, calculation, coordinateTargeting, description, direction, disappearAnimation, disappearSfx, dmgModifier, elements, friendlyFire, generalTypes, power, powerPerLevel, residualModifier, rounds, statTypes, staticAnimation, staticAssetPath, target, timeTracker, type",
+  "ERROR  [jutsu:Time Shackle: approved King's Time Dial tags].effects[1]: stun: unknown field 'animationOffsetY'. Valid: apReduction, appearAnimation, appearSfx, calculation, coordinateTargeting, description, direction, disappearAnimation, disappearSfx, friendlyFire, power, powerPerLevel, rounds, staticAnimation, staticAssetPath, target, timeTracker, type",
+  "ERROR  [jutsu:Time Shackle: approved King's Time Dial tags]: law 4: formula effect 'damage' requires BOTH statTypes AND generalTypes; an empty one silently zeroes the damage",
+  "ERROR  lint Chrono Static Abyss: approved King's Time Dial tags: L09 increasedamagetaken illegal field \"animationOffsetY\"",
+  "ERROR  lint Chrono Static Abyss: approved King's Time Dial tags: L09 increasedamagetaken illegal field \"groundFeather\"",
+  "ERROR  lint Chrono Static Abyss: approved King's Time Dial tags: L09 increasedamagetaken illegal field \"groundOpacity\"",
+  "ERROR  lint Chrono Static Abyss: approved King's Time Dial tags: L09 increasedamagetaken illegal field \"groundStyle\"",
+  "ERROR  lint Retrocausal Blast: approved King's Time Dial tags: L06 damage missing statTypes/generalTypes (generalTypes gap can explode damage)",
+  "ERROR  lint Singularity Grasp: approved King's Time Dial tags: L06 damage missing statTypes/generalTypes (generalTypes gap can explode damage)",
+  "ERROR  lint Time Shackle: approved King's Time Dial tags: L06 damage missing statTypes/generalTypes (generalTypes gap can explode damage)",
+  "ERROR  lint Time Shackle: approved King's Time Dial tags: L09 damage illegal field \"animationOffsetY\"",
+  "ERROR  lint Time Shackle: approved King's Time Dial tags: L09 stun illegal field \"animationOffsetY\""
+ ]
+}
