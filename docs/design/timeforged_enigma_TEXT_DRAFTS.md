@@ -35,13 +35,13 @@
 
 **Battle line:** %user closes a fist, and space collapses into a black singularity that clamps around %target and drags them helplessly toward %user. When the grip lets go, the warped gravity stays lodged in the wound, tearing at %target again and again as time refuses to heal it.
 
-## Chains of the Lost Hour (`EtGuJMgfsYp_YmQad6BQC`), OPPONENT, range 4
+## Lock of the Lost Hour (working name; record still "Chains of the Lost Hour", rename waits on go) (`EtGuJMgfsYp_YmQad6BQC`), OPPONENT, range 4
 *Live:* 40 Light damage; stun 1 round (40 AP); push 4 tiles.
 *Old text claimed the target is "weakened and vulnerable" (no such debuff) and left out the push.*
 
-**Description:** Iron shackles forged from a stolen hour lock around the target and hurl them back across the battlefield. Bound in that lost hour, the target is left stunned for a moment.
+**Description:** The user seals the target inside a forged iron lock that holds a single stolen hour. The target is stunned for a moment, then hurled back across the battlefield when the lock bursts open.
 
-**Battle line:** %user snaps a hand shut, and black iron shackles burst from a broken hour to lock around %target, their links glowing like metal fresh from the forge. Time stops inside the chains, then snaps back all at once, hurling %target far across the field, still dazed and dragging the weight of the lost hour.
+**Battle line:** %user snaps a molten iron padlock shut around %target, freezing them inside an hour that never ends. When the shackle bursts open, time snaps back all at once and hurls %target far across the field, still dazed by the lost hour.
 
 ## Bloodline description (extra; the record still says "New bloodline description")
 *Live:* +25% fire/light/lightning/non-elemental damage; +10% wind damage taken; -15% fire damage taken.
