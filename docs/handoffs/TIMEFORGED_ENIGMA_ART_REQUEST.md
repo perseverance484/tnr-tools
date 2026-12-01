@@ -2,7 +2,7 @@
 
 - **For:** the director's image-generation sessions (ChatGPT), one asset per new conversation
 - **From:** Claude, at the director's request (2026-12-01: "Lets make art for the time forged enigma bloodline and its jutsu")
-- **Status:** PROPOSAL. 2026-12-01: all 6 images received and exported (0 preflight errors): bloodline, Temporal Overclock, Paradox Veil, Echo of Tomorrow, Event Horizon Grip, and the padlock for Chains of the Lost Hour (renamed "Chronolock", the director's pick). Awaiting the director's go. Nothing uploaded.
+- **Status:** LIVE on the hidden records 2026-12-01 (director's go 10:07Z). All 6 images, descriptions and battle lines written and read back 6/6; Chains of the Lost Hour renamed Chronolock. Everything stays hidden.
 - **Protocol:** `docs/workflows/ISOLATED_ART_GENERATION.md`. Spec: `skills/producing-tnr-art/data/25x_DATA_art_spec.json`
   (bloodline image = `ICON`, transparent; jutsu icons = `JUTSU_ICON`, designed opaque background allowed).
 - **Live-game requests/writes:** read-only (records read 2026-12-01 ~09:35Z). Nothing uploads until the director says go.
