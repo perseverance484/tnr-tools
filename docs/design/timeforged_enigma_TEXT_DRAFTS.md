@@ -39,9 +39,9 @@
 *Live:* 40 Light damage; stun 1 round (40 AP); push 4 tiles.
 *Old text claimed the target is "weakened and vulnerable" (no such debuff) and left out the push.*
 
-**Description:** The user seals the target inside a forged iron lock that holds a single stolen hour. The target is stunned for a moment, then hurled back across the battlefield when the lock bursts open.
+**Description:** The user locks the target inside a seal of frozen time, stopping their clock in place. The target is stunned for a moment, then hurled back across the battlefield when the lock snaps open.
 
-**Battle line:** %user snaps a molten iron padlock shut around %target, freezing them inside an hour that never ends. When the shackle bursts open, time snaps back all at once and hurls %target far across the field, still dazed by the lost hour.
+**Battle line:** %user snaps a molten iron lock shut around %target, and the clock stops dead inside it, every second held fast. When the lock breaks open, time rushes back all at once and hurls %target far across the field, still dazed by the moment they lost.
 
 ## Bloodline description (extra; the record still says "New bloodline description")
 *Live:* +25% fire/light/lightning/non-elemental damage; +10% wind damage taken; -15% fire damage taken.
