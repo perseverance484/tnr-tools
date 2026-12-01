@@ -1469,6 +1469,17 @@
       "thread": "Timeforged Enigma art (cmsg_01HemWcQ2jhMimRupeBNzcGRPhTex96TXyXPtHkts1jdGa)",
       "result": "harvests/inbox/2026-12-01_timeforged_forsaken_king_costs_ranks.json: 10/10 VERIFIED (2026-12-01)",
       "note": "Forsaken King time jutsu now gate by rank (Jonin/Chunin/Genin); owners below the rank can't use them in battle."
+    },
+    {
+      "id": "tf-1201c",
+      "manifest": "(by hand) single field edit",
+      "what": "Chrono Static Abyss jutsuRank D -> C so it can transfer levels with Demonic Vitae",
+      "runner": "connector",
+      "status": "done",
+      "waitsFor": [],
+      "thread": "Timeforged Enigma art (cmsg_01HemWcQ2jhMimRupeBNzcGRPhTex96TXyXPtHkts1jdGa)",
+      "result": "harvests/inbox/2026-12-01_chrono_static_abyss_rank_c.json: 1/1 VERIFIED (2026-12-01)",
+      "note": "extraBaseCost left at 250; C convention is 500 (open question to the director)."
     }
   ]
 }

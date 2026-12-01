@@ -1,0 +1,43 @@
+{
+  "job": "Chrono Static Abyss rank D -> C (level transfer with Demonic Vitae)",
+  "date": "2026-12-01",
+  "runner": "connector",
+  "go": "Brandon 'Yes' 2026-12-01T10:56:44Z (cmsg_01HemWcQ2jhMimRupeBNzcGRAwPxMWx1XsyLvzds9NLVfL)",
+  "records": [
+    {
+      "type": "jutsu",
+      "id": "X3KyINRqkCQ50B1fS1mgE",
+      "name": "Chrono Static Abyss",
+      "change": {
+        "jutsuRank": [
+          "D",
+          "C"
+        ]
+      },
+      "server_reply": "Updated: {\"jutsuRank\":\"C\"}",
+      "readback": {
+        "jutsuRank": "C",
+        "jutsuType": "BLOODLINE",
+        "parentJutsuId": null,
+        "requiredRank": "GENIN",
+        "extraBaseCost": 250,
+        "hidden": false,
+        "effects": "unchanged (3)"
+      },
+      "status": "VERIFIED"
+    }
+  ],
+  "transfer_check": {
+    "partner": {
+      "id": "j9cu7m4hAipmrdROt7mFs",
+      "name": "Demonic Vitae",
+      "jutsuRank": "C",
+      "jutsuType": "BLOODLINE",
+      "parentJutsuId": null
+    },
+    "source_rule": "jrouter.ts transferLevel @29cd91b5: same jutsuType, same jutsuRank, no parentJutsuId, both owned, source>=10, target<=25",
+    "result": "type and rank now match"
+  },
+  "left_unchanged": "extraBaseCost 250 (C-rank convention is 500; Demonic Vitae has 500). requiredRank GENIN already fits C.",
+  "summary": "1/1 VERIFIED"
+}
