@@ -1447,6 +1447,15 @@
       "status": "done",
       "result": "harvests/inbox/2026-11-17_push627_skyglass_charts_event_items.json: 14/14 VERIFIED (2026-11-17)",
       "note": " [Harvested 2026-11-28 from ccr-8d5810e2-036hwx, repo review W1.] Id 627 collides with main 627 (White Tiger); suffixed."
+    },
+    {
+      "id": "699",
+      "manifest": "(by hand) state/forsaken_king_scaling/plan_699.json",
+      "what": "Eyes of the Forsaken King new path (bloodline item __WuXCjT5M5a1Bsfs_fUA): per-level scaling on 5 jutsu, power = current - 10 with +0.4/level so level 25 equals today's values; redirection and time shifts unchanged",
+      "runner": "connector",
+      "status": "building",
+      "waitsFor": [],
+      "thread": "Forsaken King path scaling (cmsg_01HemWcQ2jhMimRupeBNzcGRT1vXUmt3cZoBW2EqUBtufu)"
     }
   ]
 }
