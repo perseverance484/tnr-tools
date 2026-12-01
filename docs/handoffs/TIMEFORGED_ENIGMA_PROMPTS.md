@@ -27,7 +27,7 @@ Subject: one heavy blackened-iron gear spinning so fast its teeth glow molten fo
 
 Palette: blackened iron (#1c1f24, #3a3f47), forge orange (#ff6a1a) with white-hot cores, cold teal light (#2ee6d6). No gold.
 
-Avoid: pocket watch, watch case, clock face, numbers, Mobius loop, falling meteor, crater, horizontal space tear, hooked tendril, chains or shackles, multiple gears, gear trains, gold, yellow glow, hourglass, sand, diamond shapes, filigree, eyes, text, letters, kanji, runes, frame, border, people, faces, hands.
+Avoid: pocket watch, watch case, clock face, numbers, Mobius loop, hammer, anvil, black hole or sphere, padlock, chains or shackles, multiple gears, gear trains, gold, yellow glow, hourglass, sand, diamond shapes, filigree, eyes, text, letters, kanji, runes, frame, border, people, faces, hands.
 ```
 
 ## Prompt 3: Paradox Veil (attach: bloodline image, approved Temporal Overclock icon)
@@ -39,26 +39,26 @@ Subject: one Mobius loop: a wide ribbon of translucent teal time-light that twis
 
 Palette: blackened iron (#1c1f24, #3a3f47), forge orange (#ff6a1a), cold teal light (#2ee6d6). No gold.
 
-Avoid: gear, pocket watch, clock face, numbers, falling meteor, crater, horizontal space tear, hooked tendril, chains or shackles, spiral vortex, shield, gold, yellow glow, hourglass, sand, diamond shapes, filigree, eyes, text, letters, kanji, runes, frame, border, people, faces, hands.
+Avoid: gear, pocket watch, clock face, numbers, hammer, anvil, black hole or sphere, padlock, chains or shackles, spiral vortex, shield, gold, yellow glow, hourglass, sand, diamond shapes, filigree, eyes, text, letters, kanji, runes, frame, border, people, faces, hands.
 ```
 
 ## Prompt 4: Echo of Tomorrow (attach: bloodline image, approved Temporal Overclock icon)
 
-Revised twice on 2026-12-01: two spears flying apart read as two weapons; a rewinding blast in a teal arc looked identical to Temporal Overclock. Echo gets the set's only vertical shape.
+Used 2026-12-01; result approved by the director. Earlier tries (two spears; a rewind arc that matched Temporal Overclock; a falling meteor concept) were rejected.
 
 ```
 Square 1:1 game ability icon, 1024x1024. Match the rendering of the attached Temporal Overclock icon exactly: detailed pixel art, crisp pixel-sharp edges, strong rim light, luminous core, high contrast, full-bleed dark designed background of deep teal-black (#0b1a1e) with faint drifting embers. The attached bloodline image is for palette and materials only. Do not copy either image's object or composition.
 
-Subject: a tall vertical composition. In the upper half, one jagged chunk of blackened iron falls straight down, its cracks glowing molten forge-orange, trailing a narrow streak of cold teal light straight up behind it. In the lower part, on a short flat ledge of cracked dark stone, a burning impact crater already glows molten orange with white-hot cracks radiating outward, even though the iron has not landed yet. A thin, faint teal outline of the falling chunk hovers inside the crater, like an echo of the hit that hasn't happened. The falling iron and the crater line up on one vertical axis, with clear dark space between them. One bold vertical shape, readable at 32 pixels.
+Subject: a heavy blackened-iron smith's hammer raised high in the upper left, frozen at the top of its swing, its head edged in cold teal light. Below it in the lower right sits a blackened-iron anvil whose face is already glowing molten forge-orange and white-hot, with a fan of bright sparks bursting up from it, as if the hammer has already struck. A faint ghost outline of the hammer in teal light rests on the glowing anvil face, showing the blow that hasn't happened yet. The raised hammer and the anvil form one clear diagonal composition with dark space between them. Bold shapes, readable at 32 pixels.
 
 Palette: blackened iron (#1c1f24, #3a3f47), forge orange (#ff6a1a) with white-hot cores, cold teal light (#2ee6d6). No gold.
 
-Avoid: circles, rings, arcs, spirals, swirls, round explosions, rewind arrows, gear, pocket watch, clock face, numbers, Mobius loop, horizontal space tear, hooked tendril, chains or shackles, spears, weapons, lightning zigzag, gold, yellow glow, hourglass, sand, diamond shapes, filigree, eyes, text, letters, kanji, runes, frame, border, people, faces, hands.
+Avoid: circles, rings, spirals, swirls, round explosions, rewind arrows, gear, pocket watch, clock face, numbers, Mobius loop, black hole or sphere, chains or shackles, swords, spears, lightning zigzag, gold, yellow glow, hourglass, sand, diamond shapes, filigree, eyes, text, letters, kanji, runes, frame, border, people, faces, hands, arms.
 ```
 
 ## Prompt 5: Event Horizon Grip (attach: bloodline image, approved Temporal Overclock icon)
 
-Revised 2026-12-01 before generation: the first version (a round black sphere in a molten ring) would have read like Temporal Overclock. Grip gets the set's only horizontal shape.
+The director's image (2026-12-01) came from the earlier round-singularity prompt. At 32 px it reads apart from Temporal Overclock (black centre with a thin molten rim and teal hooks, against Overclock's bright orange gear), so it is kept. The sideways-tear prompt below is the fallback if he wants a non-round silhouette.
 
 ```
 Square 1:1 game ability icon, 1024x1024. Match the rendering of the attached Temporal Overclock icon exactly: detailed pixel art, crisp pixel-sharp edges, strong rim light, high contrast, full-bleed dark designed background of deep teal-black (#0b1a1e) with faint drifting embers. The attached bloodline image is for palette and materials only. Do not copy either image's object or composition.
@@ -67,17 +67,19 @@ Subject: a wide horizontal composition. On the left, a narrow tear in space, pit
 
 Palette: blackened iron (#1c1f24, #3a3f47), forge orange (#ff6a1a) with white-hot cores, cold teal light (#2ee6d6). No gold.
 
-Avoid: circles, rings, spheres, black holes, orbs, spirals, swirls, round explosions, rewind arrows, gear, pocket watch, clock face, numbers, Mobius loop, falling meteor, crater, chains or shackles, spears, weapons, purple, gold, yellow glow, hourglass, sand, diamond shapes, filigree, eyes, text, letters, kanji, runes, frame, border, people, faces, hands, claws.
+Avoid: circles, rings, spheres, black holes, orbs, spirals, swirls, round explosions, rewind arrows, gear, pocket watch, clock face, numbers, Mobius loop, hammer, anvil, padlock, chains or shackles, spears, weapons, purple, gold, yellow glow, hourglass, sand, diamond shapes, filigree, eyes, text, letters, kanji, runes, frame, border, people, faces, hands, claws.
 ```
 
-## Prompt 6: Chains of the Lost Hour (attach: bloodline image, approved Temporal Overclock icon)
+## Prompt 6: Chains of the Lost Hour, padlock redo (attach: bloodline image, approved Temporal Overclock icon)
+
+The first try (manacle, snapping chain, flung sideways) came out a jumble with no clear silhouette and was rejected 2026-12-01. A rename such as "Lock of the Lost Hour" is offered and waits on the director.
 
 ```
 Square 1:1 game ability icon, 1024x1024. Match the rendering of the attached Temporal Overclock icon exactly: detailed pixel art, crisp pixel-sharp edges, strong rim light, high contrast, full-bleed dark designed background of deep teal-black (#0b1a1e) with faint drifting embers. The attached bloodline image is for palette and materials only. Do not copy either image's object or composition.
 
-Subject: one heavy blackened-iron manacle locked shut around a broken iron clock hand. A short length of thick chain trails from the manacle, its links glowing molten orange as if fresh from the forge. Thin cracks of frozen teal light run across the clock hand. The whole object is being flung hard to the right, with sharp teal speed streaks trailing behind it. One bold shape, readable at 32 pixels.
+Subject: one heavy blackened-iron padlock, seen straight-on and perfectly upright and symmetrical, centered and filling about 75% of the frame. Its thick U-shaped shackle arches over the top, snapped shut. The lock body is a solid squared block of forged iron with glowing molten forge-orange cracks running across it. In place of a keyhole, a single short iron clock hand is frozen in the center of the lock body, sealed in a small square of cold teal light, as if the hour itself is locked inside. One clean, bold silhouette with clear dark space all around it, readable at 32 pixels.
 
-Palette: blackened iron (#1c1f24, #3a3f47), forge orange (#ff6a1a), cold teal light (#2ee6d6). No gold.
+Palette: blackened iron (#1c1f24, #3a3f47), forge orange (#ff6a1a) with white-hot cracks, cold teal light (#2ee6d6). No gold.
 
-Avoid: ghostly or spectral chains, gear, pocket watch, clock face, numbers, Mobius loop, falling meteor, crater, horizontal space tear, hooked tendril, shock rings, gold, yellow glow, hourglass, sand, diamond shapes, filigree, eyes, text, letters, kanji, runes, frame, border, people, faces, hands, wrists, limbs.
+Avoid: chains, chain links, manacles, cuffs, keys, keyholes, motion blur, speed streaks, debris, shards, tilted or diagonal angle, more than one object, gear, pocket watch, clock face, numbers, Mobius loop, black hole or sphere, hammer, anvil, gold, yellow glow, hourglass, sand, diamond shapes, filigree, eyes, text, letters, kanji, runes, frame, border, people, faces, hands.
 ```
