@@ -1450,12 +1450,14 @@
     },
     {
       "id": "699",
-      "manifest": "(by hand) state/forsaken_king_scaling/plan_699.json",
+      "manifest": "push/699_forsaken_king_path_scaling.json",
       "what": "Eyes of the Forsaken King new path (bloodline item __WuXCjT5M5a1Bsfs_fUA): per-level scaling on 5 jutsu, power = current - 10 with +0.4/level so level 25 equals today's values; redirection and time shifts unchanged",
       "runner": "connector",
-      "status": "building",
+      "status": "done",
       "waitsFor": [],
-      "thread": "Forsaken King path scaling (cmsg_01HemWcQ2jhMimRupeBNzcGRT1vXUmt3cZoBW2EqUBtufu)"
+      "thread": "Forsaken King path scaling (cmsg_01HemWcQ2jhMimRupeBNzcGRT1vXUmt3cZoBW2EqUBtufu)",
+      "result": "harvests/inbox/2026-12-01_push699_forsaken_king_path_scaling.json: 5/5 VERIFIED (2026-12-01)",
+      "note": "Director 2026-12-01: 'Reach today's values. They were at max value for testing, need scaling now', then 'Yes' to the go card that named the gate failures. validate --strict / check_manifest failed only on pre-existing live fields: animationOffsetY/groundStyle/groundOpacity/groundFeather (accepted by upstream 3d61360 validators/combat.ts:139-142; repo contract older) and law 4 statTypes (removed upstream). Sent by hand over the connector as full records under the run lock 07:02-07:06Z; server diff showed only power/powerPerLevel; read back 5/5, no other bloodline jutsu changed. 0 re-equips (no AI/quest/item uses)."
     }
   ]
 }
