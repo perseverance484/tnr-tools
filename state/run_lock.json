@@ -1,11 +1,10 @@
 {
- "holder": "claude",
- "job": "chrono-static-abyss rank C",
- "token": "7d617cb5b0ec4cbda91f10dfb56f6209",
- "instance": null,
- "ttlMinutes": 60,
- "claimedAt": "2026-12-01T10:57:49.121Z",
- "heartbeatAt": "2026-12-01T10:57:49.121Z",
- "expiresAt": "2026-12-01T11:57:49.121Z",
- "note": "One game writer per account at a time (RUL-2026-11-07-133). Written only by forge/tools/run_lock.mjs or Forge; do not hand-edit."
+ "holder": null,
+ "token": null,
+ "job": null,
+ "releasedBy": "claude",
+ "releasedInstance": null,
+ "releasedJob": "chrono-static-abyss rank C",
+ "releasedAt": "2026-12-01T10:58:07.073Z",
+ "note": "Free. Claim with node forge/tools/run_lock.mjs claim --holder NAME --job TEXT (RUL-2026-11-07-133)."
 }
