@@ -72,7 +72,7 @@ Avoid: circles, rings, spheres, black holes, orbs, spirals, swirls, round explos
 
 ## Prompt 6: Chains of the Lost Hour, padlock redo (attach: bloodline image, approved Temporal Overclock icon)
 
-The first try (manacle, snapping chain, flung sideways) came out a jumble with no clear silhouette and was rejected 2026-12-01. A rename such as "Lock of the Lost Hour" is offered and waits on the director.
+The first try (manacle, snapping chain, flung sideways) came out a jumble with no clear silhouette and was rejected 2026-12-01. The director picked the name "Chronolock" for this icon (2026-12-01).
 
 ```
 Square 1:1 game ability icon, 1024x1024. Match the rendering of the attached Temporal Overclock icon exactly: detailed pixel art, crisp pixel-sharp edges, strong rim light, high contrast, full-bleed dark designed background of deep teal-black (#0b1a1e) with faint drifting embers. The attached bloodline image is for palette and materials only. Do not copy either image's object or composition.

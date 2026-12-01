@@ -35,7 +35,7 @@
 
 **Battle line:** %user closes a fist, and space collapses into a black singularity that clamps around %target and drags them helplessly toward %user. When the grip lets go, the warped gravity stays lodged in the wound, tearing at %target again and again as time refuses to heal it.
 
-## Lock of the Lost Hour (working name; record still "Chains of the Lost Hour", rename waits on go) (`EtGuJMgfsYp_YmQad6BQC`), OPPONENT, range 4
+## Chronolock (the director's pick 2026-12-01; record still "Chains of the Lost Hour", rename waits on go) (`EtGuJMgfsYp_YmQad6BQC`), OPPONENT, range 4
 *Live:* 40 Light damage; stun 1 round (40 AP); push 4 tiles.
 *Old text claimed the target is "weakened and vulnerable" (no such debuff) and left out the push.*
 

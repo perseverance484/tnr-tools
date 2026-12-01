@@ -2,7 +2,7 @@
 
 - **For:** the director's image-generation sessions (ChatGPT), one asset per new conversation
 - **From:** Claude, at the director's request (2026-12-01: "Lets make art for the time forged enigma bloodline and its jutsu")
-- **Status:** PROPOSAL. 2026-12-01: all 6 images received and exported (0 preflight errors): bloodline, Temporal Overclock, Paradox Veil, Echo of Tomorrow, Event Horizon Grip, and the padlock for Chains of the Lost Hour (working rename "Lock of the Lost Hour", the director's call to use a Lock name). Awaiting the director's go. Nothing uploaded.
+- **Status:** PROPOSAL. 2026-12-01: all 6 images received and exported (0 preflight errors): bloodline, Temporal Overclock, Paradox Veil, Echo of Tomorrow, Event Horizon Grip, and the padlock for Chains of the Lost Hour (renamed "Chronolock", the director's pick). Awaiting the director's go. Nothing uploaded.
 - **Protocol:** `docs/workflows/ISOLATED_ART_GENERATION.md`. Spec: `skills/producing-tnr-art/data/25x_DATA_art_spec.json`
   (bloodline image = `ICON`, transparent; jutsu icons = `JUTSU_ICON`, designed opaque background allowed).
 - **Live-game requests/writes:** read-only (records read 2026-12-01 ~09:35Z). Nothing uploads until the director says go.
@@ -34,7 +34,7 @@ lightning, resists fire, and every jutsu deals Light damage.
 | 2 | Temporal Overclock (`IYv3EwVsJ5xj64vIBXBjj`) | self: 30% more damage given, 20% less damage taken, 2 rounds; Light jutsu cost 10 less AP, 1 round | one overheated iron gear, teeth glowing molten, ghosted teal clock hands | `timeforged_temporal_overclock_jutsu_icon_v1.webp` |
 | 3 | Echo of Tomorrow (`bAfTdgpxBym6Xz_xspifY`) | target: 40 Light damage, afterburn 30% 2 rounds, their Earth/Fire/Lightning/Water/Wind jutsu cost 10 more AP, 1 round | diagonal: a raised forge hammer over an anvil already glowing and throwing sparks, a teal ghost of the hammer resting on it (hammer-and-anvil chosen 2026-12-01 after two spears, a rewind arc and a meteor concept were rejected) | `timeforged_echo_of_tomorrow_jutsu_icon_v1.webp` |
 | 4 | Event Horizon Grip (`Q8fSfLu4f1FzJ1CqKrgp1`) | target: 50 Light damage, pulled 3 tiles toward the user, wound 25% 2 rounds | round: a black singularity with a thin molten rim and teal hooks (kept 2026-12-01: reads apart from Temporal Overclock at 32 px by its black centre; sideways-tear prompt is the fallback) | `timeforged_event_horizon_grip_jutsu_icon_v1.webp` |
-| 5 | Chains of the Lost Hour (`EtGuJMgfsYp_YmQad6BQC`) | target: 40 Light damage, stunned 1 round (40 AP), pushed 4 tiles | front-on symmetrical iron padlock with molten cracks, a frozen clock hand sealed in teal light where the keyhole would be (redo 2026-12-01; first try rejected as a jumble; rename "Lock of the Lost Hour" offered) | `timeforged_lock_of_the_lost_hour_jutsu_icon_v1.webp` |
+| 5 | Chains of the Lost Hour (`EtGuJMgfsYp_YmQad6BQC`) | target: 40 Light damage, stunned 1 round (40 AP), pushed 4 tiles | front-on symmetrical iron padlock with molten cracks, a frozen clock hand sealed in teal light where the keyhole would be (redo 2026-12-01; first try rejected as a jumble; renamed "Chronolock" by the director) | `timeforged_chronolock_jutsu_icon_v1.webp` |
 
 Every prompt carries the other five silhouettes as text exclusions. Never attach the King's Time Dial icons or any
 Forsaken King art to a generation.
