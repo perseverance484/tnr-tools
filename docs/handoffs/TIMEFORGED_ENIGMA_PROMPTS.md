@@ -27,7 +27,7 @@ Subject: one heavy blackened-iron gear spinning so fast its teeth glow molten fo
 
 Palette: blackened iron (#1c1f24, #3a3f47), forge orange (#ff6a1a) with white-hot cores, cold teal light (#2ee6d6). No gold.
 
-Avoid: pocket watch, watch case, clock face, numbers, Mobius loop, rewinding explosion, rewind arrow, black hole or sphere, chains or shackles, multiple gears, gear trains, gold, yellow glow, hourglass, sand, diamond shapes, filigree, eyes, text, letters, kanji, runes, frame, border, people, faces, hands.
+Avoid: pocket watch, watch case, clock face, numbers, Mobius loop, falling meteor, crater, horizontal space tear, hooked tendril, chains or shackles, multiple gears, gear trains, gold, yellow glow, hourglass, sand, diamond shapes, filigree, eyes, text, letters, kanji, runes, frame, border, people, faces, hands.
 ```
 
 ## Prompt 3: Paradox Veil (attach: bloodline image, approved Temporal Overclock icon)
@@ -39,33 +39,35 @@ Subject: one Mobius loop: a wide ribbon of translucent teal time-light that twis
 
 Palette: blackened iron (#1c1f24, #3a3f47), forge orange (#ff6a1a), cold teal light (#2ee6d6). No gold.
 
-Avoid: gear, pocket watch, clock face, numbers, rewinding explosion, rewind arrow, black hole or sphere, chains or shackles, spiral vortex, shield, gold, yellow glow, hourglass, sand, diamond shapes, filigree, eyes, text, letters, kanji, runes, frame, border, people, faces, hands.
+Avoid: gear, pocket watch, clock face, numbers, falling meteor, crater, horizontal space tear, hooked tendril, chains or shackles, spiral vortex, shield, gold, yellow glow, hourglass, sand, diamond shapes, filigree, eyes, text, letters, kanji, runes, frame, border, people, faces, hands.
 ```
 
 ## Prompt 4: Echo of Tomorrow (attach: bloodline image, approved Temporal Overclock icon)
 
-Revised 2026-12-01: the first prompt gave two spears flying apart, which read as two weapons at icon size.
+Revised twice on 2026-12-01: two spears flying apart read as two weapons; a rewinding blast in a teal arc looked identical to Temporal Overclock. Echo gets the set's only vertical shape.
 
 ```
 Square 1:1 game ability icon, 1024x1024. Match the rendering of the attached Temporal Overclock icon exactly: detailed pixel art, crisp pixel-sharp edges, strong rim light, luminous core, high contrast, full-bleed dark designed background of deep teal-black (#0b1a1e) with faint drifting embers. The attached bloodline image is for palette and materials only. Do not copy either image's object or composition.
 
-Subject: one compact explosion of molten forge-orange fire at the center, with a white-hot core and jagged blackened-iron shards frozen mid-burst. The explosion is caught in the moment it starts collapsing back into itself, as if time is rewinding it: its outer flames curl inward instead of out. Around it runs one thick arc of cold teal light, almost a full circle, flowing counterclockwise and ending in a sharp arrowhead, like a rewind symbol. One bold, centered shape with clear empty space around it, readable at 32 pixels.
+Subject: a tall vertical composition. In the upper half, one jagged chunk of blackened iron falls straight down, its cracks glowing molten forge-orange, trailing a narrow streak of cold teal light straight up behind it. In the lower part, on a short flat ledge of cracked dark stone, a burning impact crater already glows molten orange with white-hot cracks radiating outward, even though the iron has not landed yet. A thin, faint teal outline of the falling chunk hovers inside the crater, like an echo of the hit that hasn't happened. The falling iron and the crater line up on one vertical axis, with clear dark space between them. One bold vertical shape, readable at 32 pixels.
 
 Palette: blackened iron (#1c1f24, #3a3f47), forge orange (#ff6a1a) with white-hot cores, cold teal light (#2ee6d6). No gold.
 
-Avoid: spears, arrows other than the single rewind arrowhead, bolts, weapons, more than one object, gear, pocket watch, clock face, numbers, Mobius loop, black hole or sphere, chains or shackles, lightning zigzag, shock rings, gold, yellow glow, hourglass, sand, diamond shapes, filigree, eyes, text, letters, kanji, runes, frame, border, people, faces, hands, fists.
+Avoid: circles, rings, arcs, spirals, swirls, round explosions, rewind arrows, gear, pocket watch, clock face, numbers, Mobius loop, horizontal space tear, hooked tendril, chains or shackles, spears, weapons, lightning zigzag, gold, yellow glow, hourglass, sand, diamond shapes, filigree, eyes, text, letters, kanji, runes, frame, border, people, faces, hands.
 ```
 
 ## Prompt 5: Event Horizon Grip (attach: bloodline image, approved Temporal Overclock icon)
 
+Revised 2026-12-01 before generation: the first version (a round black sphere in a molten ring) would have read like Temporal Overclock. Grip gets the set's only horizontal shape.
+
 ```
 Square 1:1 game ability icon, 1024x1024. Match the rendering of the attached Temporal Overclock icon exactly: detailed pixel art, crisp pixel-sharp edges, strong rim light, high contrast, full-bleed dark designed background of deep teal-black (#0b1a1e) with faint drifting embers. The attached bloodline image is for palette and materials only. Do not copy either image's object or composition.
 
-Subject: one pitch-black sphere of collapsed space at the center, ringed by a thin band of molten forge-orange like glowing metal fresh from the forge, with a sharp teal rim of light along its edge. Three hooked tendrils of teal light reach out from the sphere and curl back toward it, as if grabbing and dragging something in. Small shards of blackened iron are being pulled toward the sphere. One bold shape, readable at 32 pixels.
+Subject: a wide horizontal composition. On the left, a narrow tear in space, pitch black inside, its jagged edges glowing molten forge-orange like metal fresh from the forge. One long hooked tendril of cold teal light reaches out of the tear across to the right side of the frame, hooks around a jagged chunk of blackened iron, and drags it back toward the tear, with short teal speed lines showing the pull to the left. The chunk has a fresh crack glowing molten orange where the hook bites in. The tear and the dragged chunk sit on one horizontal line across the middle, with clear dark space above and below. One bold horizontal shape, readable at 32 pixels.
 
-Palette: blackened iron (#1c1f24, #3a3f47), forge orange (#ff6a1a), cold teal light (#2ee6d6). No gold.
+Palette: blackened iron (#1c1f24, #3a3f47), forge orange (#ff6a1a) with white-hot cores, cold teal light (#2ee6d6). No gold.
 
-Avoid: gear, pocket watch, clock face, numbers, Mobius loop, rewinding explosion, rewind arrow, chains or shackles, spiral galaxy, purple, gold, yellow glow, hourglass, sand, diamond shapes, filigree, eyes, text, letters, kanji, runes, frame, border, people, faces, hands, claws.
+Avoid: circles, rings, spheres, black holes, orbs, spirals, swirls, round explosions, rewind arrows, gear, pocket watch, clock face, numbers, Mobius loop, falling meteor, crater, chains or shackles, spears, weapons, purple, gold, yellow glow, hourglass, sand, diamond shapes, filigree, eyes, text, letters, kanji, runes, frame, border, people, faces, hands, claws.
 ```
 
 ## Prompt 6: Chains of the Lost Hour (attach: bloodline image, approved Temporal Overclock icon)
@@ -77,5 +79,5 @@ Subject: one heavy blackened-iron manacle locked shut around a broken iron clock
 
 Palette: blackened iron (#1c1f24, #3a3f47), forge orange (#ff6a1a), cold teal light (#2ee6d6). No gold.
 
-Avoid: ghostly or spectral chains, gear, pocket watch, clock face, numbers, Mobius loop, rewinding explosion, rewind arrow, black hole or sphere, shock rings, gold, yellow glow, hourglass, sand, diamond shapes, filigree, eyes, text, letters, kanji, runes, frame, border, people, faces, hands, wrists, limbs.
+Avoid: ghostly or spectral chains, gear, pocket watch, clock face, numbers, Mobius loop, falling meteor, crater, horizontal space tear, hooked tendril, shock rings, gold, yellow glow, hourglass, sand, diamond shapes, filigree, eyes, text, letters, kanji, runes, frame, border, people, faces, hands, wrists, limbs.
 ```

@@ -24,16 +24,16 @@
 ## Echo of Tomorrow (`bAfTdgpxBym6Xz_xspifY`), OPPONENT, range 4
 *Live:* 40 Light damage; afterburn 30%, 2 rounds; target's Earth/Fire/Lightning/Water/Wind jutsu cost 10 more AP, 1 round.
 
-**Description:** The user sets off a blast of light on the target that folds back into itself. The wound sears again with every hit over the next few rounds, and their earth, fire, lightning, water and wind techniques grow harder to cast for a moment.
+**Description:** The user drops molten iron on the target from a moment yet to come. The burn flares with every hit over the next few rounds, and their earth, fire, lightning, water and wind techniques grow harder to cast for a moment.
 
-**Battle line:** Light bursts against %target before %user has even moved, a molten blast that folds back into itself as time runs in reverse. The wound it leaves sears again with every hit that follows, while time tightens around %target like a cooling iron band.
+**Battle line:** A crater is already burning beneath %target when %user drops a chunk of molten iron from a moment yet to come, and it slams down into the hit that has already happened. The burn flares again with every blow that follows, while time tightens around %target like a cooling iron band.
 
 ## Event Horizon Grip (`Q8fSfLu4f1FzJ1CqKrgp1`), OPPONENT, range 4
 *Live:* 50 Light damage; pull 3 tiles toward the user; wound 25%, 2 rounds.
 
-**Description:** The user tears open a singularity that seizes the target and drags them toward the user. Its crushing grip leaves a wound that keeps tearing at the target over the next few rounds.
+**Description:** The user tears open a rift in space that hooks the target and drags them toward the user. Its crushing grip leaves a wound that keeps tearing at the target over the next few rounds.
 
-**Battle line:** %user closes a fist, and space collapses into a black singularity that clamps around %target and drags them helplessly toward %user. When the grip lets go, the warped gravity stays lodged in the wound, tearing at %target again and again as time refuses to heal it.
+**Battle line:** %user rips open a black tear in space, and a hook of warped gravity lashes out of it to seize %target and drag them helplessly toward %user. When the grip lets go, the torn space stays lodged in the wound, tearing at %target again and again as time refuses to heal it.
 
 ## Chains of the Lost Hour (`EtGuJMgfsYp_YmQad6BQC`), OPPONENT, range 4
 *Live:* 40 Light damage; stun 1 round (40 AP); push 4 tiles.
