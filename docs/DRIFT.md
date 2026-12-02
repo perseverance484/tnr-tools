@@ -1,6 +1,6 @@
-# DRIFT.md - upstream contract drift (2026-11-30)
+# DRIFT.md - upstream contract drift (2026-12-02)
 
-Upstream: studie-tech/TheNinjaRPG@3d61360c06c2dff5a66f85a8a779775bb0e8ffcb
+Upstream: studie-tech/TheNinjaRPG@564a1f68350f9311138133e010f619361f56efd5
 
 Signal only. Nothing below is adopted until the structural diff gate passes.
 
@@ -131,7 +131,7 @@ ADDITIONS
   enum-member  AllObjectives.win_kessen_challenge.reward_mastery_rank  LEGENDARY
   enum-member  AllObjectives.win_kessen_challenge.reward_mastery_rank  MASTER
   enum-member  AllObjectives.win_kessen_challenge.reward_mastery_rank  NONE
-  ... 759 more
+  ... 763 more
 
 BREAKING: 4495 change(s) - DO NOT ADOPT (exit 1)
 == 45d_DATA_entity_schemas ==
@@ -304,7 +304,7 @@ ADDITIONS
   const-member  CARAVAN_ENCOUNTER_TYPES  INTERCEPTION
   const-member  CARAVAN_ENCOUNTER_TYPES  INTERVENTION
   const-member  CARAVAN_ENCOUNTER_TYPES  MARKER_ASSAULT
-  ... 260 more
+  ... 261 more
 
 BREAKING: 257 change(s) - DO NOT ADOPT (exit 1)
 ~~~
