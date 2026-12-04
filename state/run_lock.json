@@ -1,11 +1,10 @@
 {
- "holder": "player",
- "job": "jutsu engine",
- "token": "61446b75986340a6ba237d097c243e56",
- "instance": null,
- "ttlMinutes": 15,
- "claimedAt": "2026-12-04T19:22:09.537Z",
- "heartbeatAt": "2026-12-04T19:22:09.537Z",
- "expiresAt": "2026-12-04T19:37:09.537Z",
- "note": "One game writer per account at a time (RUL-2026-11-07-133). Written only by forge/tools/run_lock.mjs or Forge; do not hand-edit."
+ "holder": null,
+ "token": null,
+ "job": null,
+ "releasedBy": "player",
+ "releasedInstance": null,
+ "releasedJob": "jutsu engine",
+ "releasedAt": "2026-12-04T19:22:47.550Z",
+ "note": "Free. Claim with node forge/tools/run_lock.mjs claim --holder NAME --job TEXT (RUL-2026-11-07-133)."
 }
