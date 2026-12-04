@@ -1,12 +1,33 @@
-# DRIFT.md - upstream contract drift (2026-12-03)
+# DRIFT.md - upstream contract drift (2026-12-04)
 
-Upstream: studie-tech/TheNinjaRPG@cb489a2db12140c1fd01228593f2398ce7380227
+Upstream: studie-tech/TheNinjaRPG@69f35021ca76f6ba4030a9497aebfcf3bf583341
 
 Signal only. Nothing below is adopted until the structural diff gate passes.
 
 ~~~
 == 45c_DATA_constructors ==
 REMOVALS
+  enum-member  AllObjectives.InstantWinLoseObjective.reward_rank  ELDER
+  enum-member  AllObjectives.RaidObjective.reward_rank  ELDER
+  enum-member  AllObjectives.SimpleObjective.reward_rank  ELDER
+  enum-member  AllObjectives.bloodline_collection.reward_rank  ELDER
+  enum-member  AllObjectives.buy_item.reward_rank  ELDER
+  enum-member  AllObjectives.collect_item.reward_rank  ELDER
+  enum-member  AllObjectives.complete_specific_quest.reward_rank  ELDER
+  enum-member  AllObjectives.craft_specific_item.reward_rank  ELDER
+  enum-member  AllObjectives.damage_dealt.reward_rank  ELDER
+  enum-member  AllObjectives.defeat_opponents.reward_rank  ELDER
+  enum-member  AllObjectives.deliver_item.reward_rank  ELDER
+  enum-member  AllObjectives.dialog.reward_rank  ELDER
+  enum-member  AllObjectives.move_to_location.reward_rank  ELDER
+  enum-member  AllObjectives.new_quest.reward_rank  ELDER
+  enum-member  AllObjectives.reset_quest.reward_rank  ELDER
+  enum-member  AllObjectives.start_battle.reward_rank  ELDER
+  enum-member  AllObjectives.tag_usage_win.reward_rank  ELDER
+  enum-member  AllObjectives.train_specific_jutsu.reward_rank  ELDER
+  enum-member  AllObjectives.use_specific_item_combat.reward_rank  ELDER
+  enum-member  AllObjectives.use_specific_jutsu_combat.reward_rank  ELDER
+  enum-member  AllObjectives.win_encounter_at_location.reward_rank  ELDER
   enum-member  AllTags.absorb.calculation  percentage
   enum-member  AllTags.absorb.elements  Boil
   enum-member  AllTags.absorb.elements  Crystal
@@ -46,31 +67,24 @@ REMOVALS
   enum-member  AllTags.activatesagemode.calculation  static
   enum-member  AllTags.activatesagemode.friendlyFire  ALL
   enum-member  AllTags.activatesagemode.friendlyFire  ENEMIES
-  enum-member  AllTags.activatesagemode.friendlyFire  FRIENDLY
-  enum-member  AllTags.activatesagemode.target  COORDINATES
-  enum-member  AllTags.activatesagemode.target  INHERIT
-  enum-member  AllTags.activatesagemode.target  SELF
-  enum-member  AllTags.afterburn.calculation  percentage
-  enum-member  AllTags.afterburn.calculation  static
-  enum-member  AllTags.afterburn.elements  Boil
-  enum-member  AllTags.afterburn.elements  Crystal
-  enum-member  AllTags.afterburn.elements  Dust
-  enum-member  AllTags.afterburn.elements  Earth
-  enum-member  AllTags.afterburn.elements  Explosion
-  enum-member  AllTags.afterburn.elements  Fire
-  enum-member  AllTags.afterburn.elements  Ice
-  enum-member  AllTags.afterburn.elements  Lava
-  enum-member  AllTags.afterburn.elements  Light
-  enum-member  AllTags.afterburn.elements  Lightning
-  enum-member  AllTags.afterburn.elements  Magnet
-  enum-member  AllTags.afterburn.elements  Metal
-  enum-member  AllTags.afterburn.elements  None
-  enum-member  AllTags.afterburn.elements  Sand
-  enum-member  AllTags.afterburn.elements  Scorch
-  ... 4434 more
+  ... 4455 more
 CHANGES
   type-changed  ZodAllAiConditions.specific_round  value  number -> union
 ADDITIONS
+  enum-member  AllObjectives.SimpleObjective.task  bank_deposit
+  enum-member  AllObjectives.SimpleObjective.task  chakra_storm_scout
+  enum-member  AllObjectives.SimpleObjective.task  choose_occupation
+  enum-member  AllObjectives.SimpleObjective.task  claim_streak
+  enum-member  AllObjectives.SimpleObjective.task  cook_meal
+  enum-member  AllObjectives.SimpleObjective.task  equip_item
+  enum-member  AllObjectives.SimpleObjective.task  feed_pet
+  enum-member  AllObjectives.SimpleObjective.task  get_sensei
+  enum-member  AllObjectives.SimpleObjective.task  job_contract_completed
+  enum-member  AllObjectives.SimpleObjective.task  join_clan
+  enum-member  AllObjectives.SimpleObjective.task  queue_energy
+  enum-member  AllObjectives.SimpleObjective.task  roll_element
+  enum-member  AllObjectives.SimpleObjective.task  send_message
+  enum-member  AllObjectives.SimpleObjective.task  tower_defense_duty
   enum-member  AllObjectives.tag_usage_win.tagType  curse
   enum-member  AllObjectives.tag_usage_win.tagType  parry
   enum-member  AllObjectives.win_card_duel.reward_mastery_rank  ADEPT
@@ -80,7 +94,6 @@ ADDITIONS
   enum-member  AllObjectives.win_card_duel.reward_mastery_rank  NOVICE
   enum-member  AllObjectives.win_card_duel.reward_mastery_stat  None
   enum-member  AllObjectives.win_card_duel.reward_rank  CHUNIN
-  enum-member  AllObjectives.win_card_duel.reward_rank  ELDER
   enum-member  AllObjectives.win_card_duel.reward_rank  ELITE JONIN
   enum-member  AllObjectives.win_card_duel.reward_rank  GENIN
   enum-member  AllObjectives.win_card_duel.reward_rank  JONIN
@@ -102,7 +115,6 @@ ADDITIONS
   enum-member  AllObjectives.win_chakra_storm.reward_mastery_rank  NOVICE
   enum-member  AllObjectives.win_chakra_storm.reward_mastery_stat  None
   enum-member  AllObjectives.win_chakra_storm.reward_rank  CHUNIN
-  enum-member  AllObjectives.win_chakra_storm.reward_rank  ELDER
   enum-member  AllObjectives.win_chakra_storm.reward_rank  ELITE JONIN
   enum-member  AllObjectives.win_chakra_storm.reward_rank  GENIN
   enum-member  AllObjectives.win_chakra_storm.reward_rank  JONIN
@@ -119,21 +131,9 @@ ADDITIONS
   enum-member  AllObjectives.win_chakra_storm.sectorType  from_list
   enum-member  AllObjectives.win_chakra_storm.sectorType  random
   enum-member  AllObjectives.win_chakra_storm.sectorType  specific
-  enum-member  AllObjectives.win_chakra_storm.sectorType  user_village
-  enum-member  AllObjectives.win_chakra_storm.stage  akasumi
-  enum-member  AllObjectives.win_chakra_storm.stage  akikaze
-  enum-member  AllObjectives.win_chakra_storm.stage  horizon
-  enum-member  AllObjectives.win_chakra_storm.stage  hyorin
-  enum-member  AllObjectives.win_chakra_storm.stage  mei
-  enum-member  AllObjectives.win_kessen_challenge.locationType  random
-  enum-member  AllObjectives.win_kessen_challenge.locationType  specific
-  enum-member  AllObjectives.win_kessen_challenge.reward_mastery_rank  ADEPT
-  enum-member  AllObjectives.win_kessen_challenge.reward_mastery_rank  LEGENDARY
-  enum-member  AllObjectives.win_kessen_challenge.reward_mastery_rank  MASTER
-  enum-member  AllObjectives.win_kessen_challenge.reward_mastery_rank  NONE
-  ... 763 more
+  ... 772 more
 
-BREAKING: 4495 change(s) - DO NOT ADOPT (exit 1)
+BREAKING: 4516 change(s) - DO NOT ADOPT (exit 1)
 == 45d_DATA_entity_schemas ==
 REMOVALS
   field  gameAsset  folder
@@ -242,7 +242,7 @@ REMOVALS
   const-member  AvailableEffectTypes  onehitkillprevent
   const-member  AvailableEffectTypes  pierce
   const-member  AvailableEffectTypes  poison
-  ... 197 more
+  ... 198 more
 ADDITIONS
   const-member  ABANDONABLE_QUEST_TYPES  battlepyramid
   const-member  ABANDONABLE_QUEST_TYPES  crime
@@ -258,7 +258,9 @@ ADDITIONS
   const-member  ABANDONABLE_QUEST_TYPES  special
   const-member  ABANDONABLE_QUEST_TYPES  story
   const-member  ABANDONABLE_QUEST_TYPES  war
+  const-member  ACTIVE_VOTING_SITES  shinobiRank
   const-member  ACTIVE_VOTING_SITES  topRankinGames
+  const-member  ACTIVE_VOTING_SITES  webGameCharts
   const-member  ActiveBanStates  BAN_ACTIVATED
   const-member  ActiveBanStates  BAN_ESCALATED
   const-member  ActiveSilenceStates  SILENCE_ACTIVATED
@@ -302,9 +304,7 @@ ADDITIONS
   const-member  CARAVAN_ENCOUNTER_STATUSES  STARTING
   const-member  CARAVAN_ENCOUNTER_TYPES  AMBUSH
   const-member  CARAVAN_ENCOUNTER_TYPES  INTERCEPTION
-  const-member  CARAVAN_ENCOUNTER_TYPES  INTERVENTION
-  const-member  CARAVAN_ENCOUNTER_TYPES  MARKER_ASSAULT
-  ... 261 more
+  ... 325 more
 
-BREAKING: 257 change(s) - DO NOT ADOPT (exit 1)
+BREAKING: 258 change(s) - DO NOT ADOPT (exit 1)
 ~~~
