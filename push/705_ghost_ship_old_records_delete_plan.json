@@ -1,0 +1,114 @@
+{
+ "_note": "push/705, DELETE PLAN, NOT RUN AND NOT A FORGE FILE. The director 2026-12-05 17:27Z: \"delete the old pages/wreck sighted quests\". Each delete needs his per-record yes (CLAUDE.md section 6). Run only after push/702 and push/704 have run and read back, so no gate or live grant points at a deleted record. References: every quest (both getAll pages) and every dungeon gate searched live 2026-12-05 ~17:35Z for each id. Player progress (who holds or finished each) is not readable from the connector without reading other players' records, so it is not checked. quests.delete one id at a time, then quests.get to confirm it is gone. Hand-written plan.",
+ "_release_only": true,
+ "items": [
+  {
+   "entity": "quest",
+   "action": "delete",
+   "targetId": "AgGR962c3XNo6Pr0up2qT",
+   "name": "The Watch Log: Stolen Stores",
+   "state_2026_12_05": "hidden, ran Nov 21 to 24",
+   "still_pointed_at_by": "granted by Wreck Sighted: Stolen Stores (81+), also on this list",
+   "director_yes": null
+  },
+  {
+   "entity": "quest",
+   "action": "delete",
+   "targetId": "qOhvkP3aPCPH88wI7-IZW",
+   "name": "The Watch Log: Stolen Stores (Shallows)",
+   "state_2026_12_05": "visible but closed Nov 24",
+   "still_pointed_at_by": "granted by Wreck Sighted: Stolen Stores (30 to 80), also on this list",
+   "director_yes": null
+  },
+  {
+   "entity": "quest",
+   "action": "delete",
+   "targetId": "SuHxe9zqUvVlEqxEQp8Dd",
+   "name": "The Watch Log: Stolen Stores (81+ staff test)",
+   "state_2026_12_05": "hidden, never released",
+   "still_pointed_at_by": "nothing",
+   "director_yes": null
+  },
+  {
+   "entity": "quest",
+   "action": "delete",
+   "targetId": "V-i3ZcAqPu0hB3G9IEzGo",
+   "name": "The Watch Log: The Rotted Heading",
+   "state_2026_12_05": "hidden, ran Nov 14 to 17",
+   "still_pointed_at_by": "granted by Wreck Sighted (81+), also on this list",
+   "director_yes": null
+  },
+  {
+   "entity": "quest",
+   "action": "delete",
+   "targetId": "73ivWjFFk0dwSEG7bNhMj",
+   "name": "The Watch Log: The Rotted Heading (Shallows)",
+   "state_2026_12_05": "hidden, ran Nov 14 to 17",
+   "still_pointed_at_by": "granted by Wreck Sighted (30 to 80), also on this list",
+   "director_yes": null
+  },
+  {
+   "entity": "quest",
+   "action": "delete",
+   "targetId": "lBmX8J_msc3irxMGYbGeI",
+   "name": "The Watch Log: First Page - copy",
+   "state_2026_12_05": "hidden, dated Nov 6 to 10, made Nov 13",
+   "still_pointed_at_by": "nothing",
+   "director_yes": null
+  },
+  {
+   "entity": "quest",
+   "action": "delete",
+   "targetId": "I_cEOGSfFuahaJlR3FnWC",
+   "name": "The Watch Log: Her Invitation",
+   "state_2026_12_05": "hidden, never ran (dated Nov 28 to Dec 1, made Nov 8)",
+   "still_pointed_at_by": "nothing",
+   "director_yes": null
+  },
+  {
+   "entity": "quest",
+   "action": "delete",
+   "targetId": "_zp1l7Y9a_77pgonAdsYx",
+   "name": "Wreck Sighted",
+   "state_2026_12_05": "hidden, the original the weekly copies were cloned from",
+   "still_pointed_at_by": "nothing",
+   "director_yes": null
+  },
+  {
+   "entity": "quest",
+   "action": "delete",
+   "targetId": "IZgCt17ReC_0vtUG-GNRl",
+   "name": "Wreck Sighted (Levels 30 to 80)",
+   "state_2026_12_05": "hidden since Nov 20",
+   "still_pointed_at_by": "Faded Skyglass Wreck gate (moves in push/704) and the Rotted Heading (Shallows) page's prerequisite",
+   "director_yes": null
+  },
+  {
+   "entity": "quest",
+   "action": "delete",
+   "targetId": "-UjsbiBbaSyPtZ4zAH10A",
+   "name": "Wreck Sighted (Level 81 and up)",
+   "state_2026_12_05": "hidden since Nov 20",
+   "still_pointed_at_by": "Skyglass Wreck gate (moves in push/704) and the Rotted Heading page's prerequisite",
+   "director_yes": null
+  },
+  {
+   "entity": "quest",
+   "action": "delete",
+   "targetId": "VRibCq0gip_otYBbWEX4J",
+   "name": "Wreck Sighted: Stolen Stores (Levels 30 to 80)",
+   "state_2026_12_05": "visible and takeable now (hidden by push/702)",
+   "still_pointed_at_by": "nothing",
+   "director_yes": null
+  },
+  {
+   "entity": "quest",
+   "action": "delete",
+   "targetId": "tYNgqctjx_5KIKbbOyApH",
+   "name": "Wreck Sighted: Stolen Stores (Level 81 and up)",
+   "state_2026_12_05": "visible and takeable now (hidden by push/702)",
+   "still_pointed_at_by": "nothing",
+   "director_yes": null
+  }
+ ]
+}

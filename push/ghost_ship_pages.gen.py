@@ -1,11 +1,24 @@
 #!/usr/bin/env python3
 """The Ghost Ship: this weekend's two Watch Log pages (Dec 5 to 7, 2026), back aboard the Wrecks. HIDDEN until release.
 
-    python3 push/ghost_ship_pages.gen.py create              -> push/700: create both pages, HIDDEN (chained, L03)
+    python3 push/ghost_ship_pages.gen.py create              -> push/700: both pages (chained, L03) and both new
+                                                                  Wreck Sighted copies, all HIDDEN. Browser Forge: each
+                                                                  copy carries ~75 KB of content (push/649 note)
     python3 push/ghost_ship_pages.gen.py open --from <700 results bundle>
                                                                -> push/701: every order open at once, still HIDDEN
+    python3 push/ghost_ship_pages.gen.py gates --from <700 results bundle>
+                                                               -> push/704: Wreck gates to the new copies (direct save plan)
     python3 push/ghost_ship_pages.gen.py release --from <700 results bundle>
                                                                -> push/702: RELEASE ONLY, with the director's go
+
+The director, 2026-12-05 17:27Z: "Need a new wreck sighted and to delete the old pages/wreck sighted quests." So this
+weekend gets its own two Wreck Sighted copies (Wreck Sighted is once per player), each granting its band's Ghost Ship
+page and the Chart of the Captain's Watch (aHFNuo5RkKpDcaOBLIKiu, Rare, read live 2026-12-05; proposed), and the Wreck
+gates move to them. Deletes of old records are a separate list for his per-record yes, not in these files.
+
+Copy base: the live Stolen Stores copies equal push/674's full records plus hidden false (updatedAt 2026-11-21 00:40Z,
+node ids and the story v2 n_eat text checked live 2026-12-05). The Fire's base is push/650's record (updatedAt
+2026-11-21 00:41Z, n_eat checked live). Re-read all three before the run; every edit asserts the text it replaces.
 
 Asked for by the director 2026-12-05 17:03Z ("Let's make a ghost ship page for this weekend"). Live read
 2026-12-05 ~17:10 to 17:40Z: no Watch Log page has run since Stolen Stores (Nov 21 to 24), and both Wrecks have been
@@ -26,6 +39,7 @@ Validator deviation (same as push/641): "battle node without failObjectiveId" on
 expected; they have no location (sector 9999), so nothing re-arms.
 Do not hand-edit the output.
 """
+import copy
 import json
 import os
 import re
@@ -78,6 +92,11 @@ TOKEN = "nzCW7A-_AuYMzBs2wClnM"
 SALVAGER = "Xugt7415D3-tepLfxpwM5"
 BG = "rX78pJPETsUL2JrsSvGHn"
 ICON = "https://ui0arpl8sm.ufs.sh/f/G7m7lRtuN6-aC2n2QyP3b.png"  # the Ghost Ship icon the Wreck Sighted copies carry
+COPY_BASE = {"low": "VRibCq0gip_otYBbWEX4J", "high": "tYNgqctjx_5KIKbbOyApH"}  # live Stolen Stores copies
+OLD_PAGE = {"low": "qOhvkP3aPCPH88wI7-IZW", "high": "AgGR962c3XNo6Pr0up2qT"}
+FIRE = "lEg5pVXqA8lzJpIPrykNi"
+FLOODED_CHART, WATCH_CHART = "FuQzaFNlpyOUGlO5BtjyX", "aHFNuo5RkKpDcaOBLIKiu"
+DUNGEON = {"low": ("j4QEUtjbK_lbOYUPVoidk", "Faded Skyglass Wreck", 30), "high": ("RHqzYdY4EAQA9HwsBKWDS", "Skyglass Wreck", 81)}
 START, END = "2026-12-05", "2026-12-08"  # lists from today; closes 00:00 UTC Tuesday (Monday 6 PM Central)
 NOWHERE = 9999  # no sector has this id (0..1943): a kill order never places a fight
 
@@ -165,6 +184,135 @@ LOW = {"key": "low", "srcId": "gs700_page_low", "name": "The Watch Log: The Ghos
 PAGES = [HIGH, LOW]
 
 
+# ---------------------------------------------------------------- Wreck Sighted: The Ghost Ship, and the Fire's topics
+COPY = {"low": {"srcId": "gs700_ws_low", "name": "Wreck Sighted: The Ghost Ship (Levels 30 to 80)"},
+        "high": {"srcId": "gs700_ws_high", "name": "Wreck Sighted: The Ghost Ship (Level 81 and up)"}}
+CREATE_FIELDS = ["name", "description", "successDescription", "image", "questType", "questRank", "requiredLevel",
+                 "maxLevel", "tierLevel", "prerequisiteQuestId", "requiredVillage", "requiredBloodlineId",
+                 "consecutiveObjectives", "maxAttempts", "maxCompletes", "retryDelay", "attemptDelay", "startsAt",
+                 "endsAt", "hidden", "content"]
+
+# (node, old text, new text): each old text must occur exactly once in that node.
+TOPIC_SWAPS = [
+    ("d_open", 'Crates lie split open along the tideline behind her. "Another one come to pick her bones. Mind the '
+               'sand tonight. Sit, then. Ask."',
+     'Above her, lamps burn along the Wreck\'s rail again. "Another one come to pick her bones. She\'s awake tonight. '
+     'Sit, then. Ask."'),
+    ("a_drift", "Battle Arena. New this weekend: <b>The Flooded Stores</b>, open from level 30.", "Battle Arena."),
+]
+BOARD_OLD, BOARD_NEW = "The tide's been busy.", "The Wreck's lamps are lit."
+# node: (old label on the n_week hub, new label, new text). n_rations (Short Rations, still a daily) stays as it is.
+WEEK_NEW = {
+    "n_qm": ("The Quartermaster", "Who lit the lamps?",
+             '"Nobody living." She doesn\'t look away from the rail. "Last week the page by the Captain\'s door was '
+             'blank. This morning it was full, and the ink still wet."'),
+    "n_eat": ("What's eating the stores?", "The Captain",
+              '"He keeps the log himself. Same watch, every night, longer than anyone remembers. Go and knock, if '
+              'you\'ve the nerve."<br><br><i><b>The Captain</b> holds the last floor of the Skyglass Wreck, from level '
+              '81. The <b>Faded Captain</b> holds the Faded Skyglass Wreck, from level 30. Neither Wreck can be '
+              'entered alone.</i>'),
+}
+HUB_NEW = ('She looks up at the Wreck. Lamps burn along her rail, every one of them. "She\'s awake."<br><br>'
+           '<i>This weekend on her shore. Pick one.</i>')
+GRANT_OLD = ('She pulls a chart from a dented ration tin, still smelling of salt and old biscuit. "Took this off one of '
+             'the crew on the sand last night. The Quartermaster\'s issue sheet. He signs for everything."<br><br><i>The '
+             '<b>Chart of the Flooded Stores</b> opens The Flooded Stores, from level 30. ')
+GRANT_NEW = ('She pulls a chart from under a stone by the fire, dry when nothing else is. "Washed up under the lamps last '
+             'night. His own watch, drawn in his own hand."<br><br><i>The <b>Chart of the Captain\'s Watch</b> opens '
+             'The Captain\'s Watch, from level 30. ')
+
+
+def node(objs, nid):
+    hits = [o for o in objs if o["id"] == nid]
+    assert len(hits) == 1, (nid, len(hits))
+    return hits[0]
+
+
+def swap(text, old, new, where):
+    assert text.count(old) == 1, (where, old[:60], text.count(old))
+    return text.replace(old, new)
+
+
+def relabel(opts, old, new, where):
+    hits = [o for o in opts if o["text"] == old]
+    assert len(hits) == 1, (where, old)
+    hits[0]["text"] = new
+
+
+def topics(content):
+    objs = content["objectives"]
+    for nid, old, new in TOPIC_SWAPS:
+        n = node(objs, nid)
+        n["description"] = swap(n["description"], old, new, nid)
+    relabel(node(objs, "d_menu")["nextObjectiveId"], BOARD_OLD, BOARD_NEW, "d_menu")
+    hub = node(objs, "n_week")
+    hub["description"] = HUB_NEW
+    for nid, (old_label, new_label, text) in WEEK_NEW.items():
+        relabel(hub["nextObjectiveId"], old_label, new_label, "n_week")
+        node(objs, nid)["description"] = text
+
+
+def base_copy(key):
+    for i in json.load(open(os.path.join(ROOT, "push", "674_stolen_stores_story_v2.json")))["items"]:
+        if i.get("targetId") == COPY_BASE[key]:
+            return copy.deepcopy(i["data"])
+    raise SystemExit("push/674 base missing " + key)
+
+
+def base_fire():
+    for i in json.load(open(os.path.join(ROOT, "push", "650_wreck_sighted_stolen_stores_release.json")))["items"]:
+        if i.get("targetId") == FIRE:
+            return copy.deepcopy(i["data"])
+    raise SystemExit("push/650 Fire base missing")
+
+
+def build_copy(key, page_ref):
+    live = base_copy(key)
+    data = {k: copy.deepcopy(live[k]) for k in CREATE_FIELDS}
+    data["name"], data["hidden"] = COPY[key]["name"], True
+    c = data["content"]
+    topics(c)
+    objs = c["objectives"]
+    z = node(objs, "z_chart")
+    z["description"] = swap(z["description"], GRANT_OLD, GRANT_NEW, "z_chart")
+    grant = node(objs, "k_grant")
+    assert grant["newQuestIds"] == [OLD_PAGE[key]], grant["newQuestIds"]
+    grant["newQuestIds"] = [page_ref]
+    done_ = node(objs, "w_done")
+    assert done_["reward_items"] == [{"ids": [FLOODED_CHART], "number": 100, "quantity": 1}], done_["reward_items"]
+    done_["reward_items"] = [{"ids": [WATCH_CHART], "number": 100, "quantity": 1}]
+    check_dialog(live, data, extra={"z_chart", "k_grant", "w_done"})
+    s = json.dumps(data, ensure_ascii=False)
+    assert FLOODED_CHART not in json.dumps(node(objs, "w_done")) and s.count(WATCH_CHART) == 1, "chart swap"
+    return data
+
+
+def build_fire():
+    live = base_fire()
+    content = copy.deepcopy(live["content"])
+    topics(content)
+    check_dialog(live, {"content": content}, extra=set())
+    return {"content": content}
+
+
+def check_dialog(live, new, extra):
+    s = json.dumps(new, ensure_ascii=False)
+    assert "—" not in s and "–" not in s, "dash"
+    objs = new["content"]["objectives"]
+    ids = [o["id"] for o in objs]
+    assert ids == [o["id"] for o in live["content"]["objectives"]], "node set moved"
+    for o in objs:
+        nxt = o.get("nextObjectiveId") or []
+        for opt in [nxt] if isinstance(nxt, str) else nxt:
+            target = opt if isinstance(opt, str) else opt["nextObjectiveId"]
+            assert target in ids, (o["id"], opt)
+    touched = {e[0] for e in TOPIC_SWAPS} | {"d_menu", "n_week"} | set(WEEK_NEW) | extra
+    before = {o["id"]: o for o in live["content"]["objectives"]}
+    for nid, o in before.items():
+        if nid not in touched:
+            assert node(objs, nid) == o, nid
+
+
 def challenge_text(page, objs):
     lines = []
     for i, o in enumerate(objs, 1):
@@ -231,19 +379,35 @@ def write(num, slug, note, items, extra=None):
 
 def created(bundle):
     b = json.load(open(bundle if os.path.isabs(bundle) else os.path.join(ROOT, bundle)))
+    want = {p["srcId"]: ("page", p["key"]) for p in PAGES}
+    want.update({c["srcId"]: ("ws", k) for k, c in COPY.items()})
+    names = {p["name"]: ("page", p["key"]) for p in PAGES}
+    names.update({c["name"]: ("ws", k) for k, c in COPY.items()})
     ids = {}
     for e in b.get("entries", []):
         if e.get("state") == "ok" and e.get("slot") == "create" and e.get("entity") == "quest":
-            for p in PAGES:
-                if e.get("name") == p["name"] or e.get("srcId") == p["srcId"]:
-                    ids[p["key"]] = e["id"]
-    assert set(ids) == {"high", "low"}, ids
+            hit = want.get(e.get("srcId")) or names.get(e.get("name"))
+            if hit:
+                ids[hit] = e["id"]
+    assert len(ids) == 4, ids
     return ids
+
+
+def gate(key, prereq):
+    did, name, lvl = DUNGEON[key]
+    return {"entity": "dungeon", "slot": "edit", "targetId": did, "phase": 1,
+            "name": f"{name}: needs {COPY[key]['name']}",
+            "data": {"requirements": {"retryDelay": "daily", "maxAttempts": None, "attemptDelay": "none",
+                                      "maxCompletes": 100, "requiredLevel": lvl, "requiredItemId": None,
+                                      "requiredItemQuantity": 1, "prerequisiteQuestId": prereq}}}
 
 
 def main():
     for p in PAGES:
         check(p)
+    for k, p in (("low", LOW), ("high", HIGH)):
+        build_copy(k, "@quest:" + p["srcId"])
+    build_fire()
     mode = sys.argv[1] if len(sys.argv) > 1 else ""
     if mode == "create":
         items = []
@@ -252,29 +416,53 @@ def main():
             d["content"]["objectives"] = chained(d["content"]["objectives"])
             items.append({"entity": "quest", "slot": "create", "srcId": p["srcId"], "phase": 1, "name": p["name"],
                           "data": d})
-        write(700, "ghost_ship_pages_create", "push/700, HIDDEN: create this weekend's two Watch Log pages, The "
-              "Ghost Ship (81+) and The Ghost Ship (Shallows, 30 to 80). Chained for Forge L03; push/701 opens "
-              "every order at once, still hidden.", items)
+        for k, p in (("low", LOW), ("high", HIGH)):
+            items.append({"entity": "quest", "slot": "create", "srcId": COPY[k]["srcId"], "phase": 2,
+                          "name": COPY[k]["name"], "data": build_copy(k, "@quest:" + p["srcId"])})
+        write(700, "ghost_ship_pages_create", "push/700, HIDDEN (browser Forge, the copies are ~75 KB each): create "
+              "this weekend's two Watch Log pages, The Ghost Ship (81+) and The Ghost Ship (Shallows, 30 to 80), "
+              "chained for Forge L03, then this weekend's two Wreck Sighted copies, each granting its band's page and "
+              "the Chart of the Captain's Watch. push/701 opens every page order at once, still hidden.", items)
         return
     bundle = sys.argv[sys.argv.index("--from") + 1] if "--from" in sys.argv else ""
     assert bundle, "--from <push/700 results bundle> required"
     ids = created(bundle)
     if mode == "open":
-        items = [{"entity": "quest", "slot": "edit", "targetId": ids[p["key"]], "phase": 1,
+        items = [{"entity": "quest", "slot": "edit", "targetId": ids[("page", p["key"])], "phase": 1,
                   "name": f"{p['name']}: every order open (hidden)",
                   "data": dict(data(p), consecutiveObjectives=False, hidden=True)} for p in PAGES]
         write(701, "ghost_ship_pages_open", "push/701, HIDDEN: both Ghost Ship pages with consecutiveObjectives "
               "false so every order is open at once (RUL-2026-11-08-139). Still hidden, no window.", items)
         return
+    if mode == "gates":
+        m = {"_note": "push/704, RELEASE ONLY, NOT a Forge file (Forge refuses dungeon edits): both Wreck gates move to "
+                      "this weekend's Wreck Sighted copies. Send as coop.dungeon.save {id, content} built from a fresh "
+                      "coop.dungeon.getAll with requirements replaced by the object below and content.expiresAt set as "
+                      "in push/703, in one save per Wreck. Live read 2026-12-05: the gates still need the hidden Nov 13 "
+                      "copies (IZgCt17ReC_0vtUG-GNRl, -UjsbiBbaSyPtZ4zAH10A). Generated by push/ghost_ship_pages.gen.py; "
+                      "do not hand-edit.",
+             "items": [gate(k, ids[("ws", k)]) for k in ("low", "high")]}
+        out = os.path.join(ROOT, "push", "704_wreck_gates_ghost_ship_direct_save.json")
+        json.dump(m, open(out, "w"), indent=1, ensure_ascii=False)
+        print(os.path.relpath(out, ROOT), 2, "items")
+        return
     if mode == "release":
-        items = [{"entity": "quest", "slot": "edit", "targetId": ids[p["key"]], "phase": 1,
+        items = [{"entity": "quest", "slot": "edit", "targetId": ids[("page", p["key"])], "phase": 10,
                   "name": f"{p['name']}: publish",
                   "data": dict(data(p), consecutiveObjectives=False, hidden=False, startsAt=START, endsAt=END)}
                  for p in PAGES]
-        write(702, "ghost_ship_pages_release", "push/702, RELEASE ONLY (with the director's go): unhide both Ghost "
-              f"Ship pages, window {START} to {END} (closes Monday 6 PM Central). Run with push/703 (both Wrecks "
-              "open) and the Wreck gate save (push/704 plan). Re-read both records before running.", items,
-              {"_release_only": True})
+        for k in ("low", "high"):
+            items.append({"entity": "quest", "slot": "edit", "targetId": ids[("ws", k)], "phase": 20,
+                          "name": COPY[k]["name"] + ": unhide", "data": {"hidden": False}})
+            items.append({"entity": "quest", "slot": "edit", "targetId": COPY_BASE[k], "phase": 30,
+                          "name": base_copy(k)["name"] + " (last copy): hide", "data": {"hidden": True}})
+        items.append({"entity": "quest", "slot": "edit", "targetId": FIRE, "phase": 40,
+                      "name": "At the Salvager's Fire: Ghost Ship topics", "data": build_fire()})
+        write(702, "ghost_ship_pages_release", "push/702, RELEASE ONLY (with the director's go): publish both Ghost "
+              f"Ship pages (window {START} to {END}, closes Monday 6 PM Central), unhide this weekend's two Wreck "
+              "Sighted copies, hide the Stolen Stores copies, give At the Salvager's Fire the Ghost Ship topics. Run "
+              "with push/703 (both Wrecks open) and push/704 (gates). Re-read the Fire before running (its content "
+              "goes whole).", items, {"_release_only": True})
         return
     print(__doc__)
     sys.exit(2)
