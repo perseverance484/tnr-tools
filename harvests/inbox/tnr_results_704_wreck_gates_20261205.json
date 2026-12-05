@@ -1,0 +1,75 @@
+{
+ "job": "704 Wreck gates direct save (Ghost Ship weekend, The Captain's Watch)",
+ "at": "2026-12-05",
+ "method": "direct dungeon save through the TNR connector, read back",
+ "changed": {
+  "j4QEUtjbK_lbOYUPVoidk": {
+   "before": {
+    "name": "Faded Skyglass Wreck",
+    "requirements": {
+     "retryDelay": "daily",
+     "maxAttempts": null,
+     "attemptDelay": "none",
+     "maxCompletes": 100,
+     "requiredLevel": 30,
+     "requiredItemId": null,
+     "prerequisiteQuestId": "IZgCt17ReC_0vtUG-GNRl",
+     "requiredItemQuantity": 1,
+     "prerequisiteQuestName": "Wreck Sighted (Levels 30 to 80)"
+    },
+    "expiresAt": "2026-11-24T00:00:00.000Z",
+    "hidden": false
+   },
+   "after": {
+    "name": "Faded Skyglass Wreck",
+    "requirements": {
+     "retryDelay": "daily",
+     "maxAttempts": null,
+     "attemptDelay": "none",
+     "maxCompletes": 100,
+     "requiredLevel": 30,
+     "requiredItemId": null,
+     "prerequisiteQuestId": "o6KnZ4dhJUCsuGQ-LX2qR",
+     "requiredItemQuantity": 1,
+     "prerequisiteQuestName": "Wreck Sighted: The Captain's Watch (Levels 30 to 80)"
+    },
+    "expiresAt": "2026-12-08T00:00:00.000Z",
+    "hidden": false
+   }
+  },
+  "RHqzYdY4EAQA9HwsBKWDS": {
+   "before": {
+    "name": "Skyglass Wreck",
+    "requirements": {
+     "retryDelay": "daily",
+     "maxAttempts": null,
+     "attemptDelay": "none",
+     "maxCompletes": 100,
+     "requiredLevel": 81,
+     "requiredItemId": null,
+     "prerequisiteQuestId": "-UjsbiBbaSyPtZ4zAH10A",
+     "requiredItemQuantity": 1,
+     "prerequisiteQuestName": "Wreck Sighted (Level 81 and up)"
+    },
+    "expiresAt": "2026-11-24T00:00:00.000Z",
+    "hidden": false
+   },
+   "after": {
+    "name": "Skyglass Wreck",
+    "requirements": {
+     "retryDelay": "daily",
+     "maxAttempts": null,
+     "attemptDelay": "none",
+     "maxCompletes": 100,
+     "requiredLevel": 81,
+     "requiredItemId": null,
+     "prerequisiteQuestId": "Lvi-sLKkoHGG9TcWplAp7",
+     "requiredItemQuantity": 1,
+     "prerequisiteQuestName": "Wreck Sighted: The Captain's Watch (Level 81 and up)"
+    },
+    "expiresAt": "2026-12-08T00:00:00.000Z",
+    "hidden": false
+   }
+  }
+ }
+}
