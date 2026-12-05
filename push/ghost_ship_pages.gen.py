@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Ghost Ship: this weekend's two Watch Log pages (Dec 5 to 7, 2026), back aboard the Wrecks. HIDDEN until release.
+"""The Captain's Watch (Ghost Ship weekend): this weekend's two Watch Log pages (Dec 5 to 7, 2026), back aboard the Wrecks. HIDDEN until release.
 
     python3 push/ghost_ship_pages.gen.py create              -> push/700: both pages (chained, L03) and both new
                                                                   Wreck Sighted copies, all HIDDEN. Browser Forge: each
@@ -168,14 +168,14 @@ def page_low():
     ]
 
 
-HIGH = {"key": "high", "srcId": "gs700_page_high", "name": "The Watch Log: The Ghost Ship",
+HIGH = {"key": "high", "srcId": "gs700_page_high", "name": "The Watch Log: The Captain's Watch",
         "entries": page_high, "level": (81, 100),
         "hook": ("The next page was never torn out. It hangs from a nail by the Captain's door, and the ink is still "
                  "wet. Someone aboard is still keeping the watch."),
         "levels_line": "For level 81 and up; levels 30 to 80 have their own page.",
         "success": ("Page complete. The Salvager reads it twice. \"He's still keeping the watch. Somebody ought to "
                     "tell him the ship went down.\"")}
-LOW = {"key": "low", "srcId": "gs700_page_low", "name": "The Watch Log: The Ghost Ship (Shallows)",
+LOW = {"key": "low", "srcId": "gs700_page_low", "name": "The Watch Log: The Captain's Watch (Shallows)",
        "entries": page_low, "level": (30, 80),
        "hook": ("The tide brought the bottom of a page up onto her beach, the ink still wet. The Wreck is back on the "
                 "water, and someone aboard is still writing."),
@@ -185,8 +185,8 @@ PAGES = [HIGH, LOW]
 
 
 # ---------------------------------------------------------------- Wreck Sighted: The Ghost Ship, and the Fire's topics
-COPY = {"low": {"srcId": "gs700_ws_low", "name": "Wreck Sighted: The Ghost Ship (Levels 30 to 80)"},
-        "high": {"srcId": "gs700_ws_high", "name": "Wreck Sighted: The Ghost Ship (Level 81 and up)"}}
+COPY = {"low": {"srcId": "gs700_ws_low", "name": "Wreck Sighted: The Captain's Watch (Levels 30 to 80)"},
+        "high": {"srcId": "gs700_ws_high", "name": "Wreck Sighted: The Captain's Watch (Level 81 and up)"}}
 CREATE_FIELDS = ["name", "description", "successDescription", "image", "questType", "questRank", "requiredLevel",
                  "maxLevel", "tierLevel", "prerequisiteQuestId", "requiredVillage", "requiredBloodlineId",
                  "consecutiveObjectives", "maxAttempts", "maxCompletes", "retryDelay", "attemptDelay", "startsAt",
@@ -420,7 +420,7 @@ def main():
             items.append({"entity": "quest", "slot": "create", "srcId": COPY[k]["srcId"], "phase": 2,
                           "name": COPY[k]["name"], "data": build_copy(k, "@quest:" + p["srcId"])})
         write(700, "ghost_ship_pages_create", "push/700, HIDDEN (browser Forge, the copies are ~75 KB each): create "
-              "this weekend's two Watch Log pages, The Ghost Ship (81+) and The Ghost Ship (Shallows, 30 to 80), "
+              "this weekend's two Watch Log pages, The Captain's Watch (81+) and The Captain's Watch (Shallows, 30 to 80), "
               "chained for Forge L03, then this weekend's two Wreck Sighted copies, each granting its band's page and "
               "the Chart of the Captain's Watch. push/701 opens every page order at once, still hidden.", items)
         return
@@ -431,7 +431,7 @@ def main():
         items = [{"entity": "quest", "slot": "edit", "targetId": ids[("page", p["key"])], "phase": 1,
                   "name": f"{p['name']}: every order open (hidden)",
                   "data": dict(data(p), consecutiveObjectives=False, hidden=True)} for p in PAGES]
-        write(701, "ghost_ship_pages_open", "push/701, HIDDEN: both Ghost Ship pages with consecutiveObjectives "
+        write(701, "ghost_ship_pages_open", "push/701, HIDDEN: both Captain's Watch pages with consecutiveObjectives "
               "false so every order is open at once (RUL-2026-11-08-139). Still hidden, no window.", items)
         return
     if mode == "gates":
@@ -457,10 +457,10 @@ def main():
             items.append({"entity": "quest", "slot": "edit", "targetId": COPY_BASE[k], "phase": 30,
                           "name": base_copy(k)["name"] + " (last copy): hide", "data": {"hidden": True}})
         items.append({"entity": "quest", "slot": "edit", "targetId": FIRE, "phase": 40,
-                      "name": "At the Salvager's Fire: Ghost Ship topics", "data": build_fire()})
+                      "name": "At the Salvager's Fire: Captain's Watch topics", "data": build_fire()})
         write(702, "ghost_ship_pages_release", "push/702, RELEASE ONLY (with the director's go): publish both Ghost "
               f"Ship pages (window {START} to {END}, closes Monday 6 PM Central), unhide this weekend's two Wreck "
-              "Sighted copies, hide the Stolen Stores copies, give At the Salvager's Fire the Ghost Ship topics. Run "
+              "Sighted copies, hide the Stolen Stores copies, give At the Salvager's Fire the Captain's Watch topics. Run "
               "with push/703 (both Wrecks open) and push/704 (gates). Re-read the Fire before running (its content "
               "goes whole).", items, {"_release_only": True})
         return
