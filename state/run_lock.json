@@ -1,11 +1,10 @@
 {
- "holder": "claude",
- "job": "push/700c captain's watch",
- "token": "f026f876b10a4f34b5394cb42e63a4b1",
- "instance": "/mnt/project-files/tnr/mcp_state/captains_watch",
- "ttlMinutes": 60,
- "claimedAt": "2026-12-05T20:09:53.503Z",
- "heartbeatAt": "2026-12-05T20:09:53.503Z",
- "expiresAt": "2026-12-05T21:09:53.503Z",
- "note": "One game writer per account at a time (RUL-2026-11-07-133). Written only by forge/tools/run_lock.mjs or Forge; do not hand-edit."
+ "holder": null,
+ "token": null,
+ "job": null,
+ "releasedBy": "claude",
+ "releasedInstance": "/mnt/project-files/tnr/mcp_state/captains_watch",
+ "releasedJob": "push/700c captain's watch",
+ "releasedAt": "2026-12-05T20:15:00.590Z",
+ "note": "Free. Claim with node forge/tools/run_lock.mjs claim --holder NAME --job TEXT (RUL-2026-11-07-133)."
 }
