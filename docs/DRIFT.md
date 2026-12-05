@@ -1,6 +1,6 @@
-# DRIFT.md - upstream contract drift (2026-12-04)
+# DRIFT.md - upstream contract drift (2026-12-05)
 
-Upstream: studie-tech/TheNinjaRPG@69f35021ca76f6ba4030a9497aebfcf3bf583341
+Upstream: studie-tech/TheNinjaRPG@bced4d94d167f6d821e03c415db2d58d4a94ddea
 
 Signal only. Nothing below is adopted until the structural diff gate passes.
 
@@ -304,7 +304,7 @@ ADDITIONS
   const-member  CARAVAN_ENCOUNTER_STATUSES  STARTING
   const-member  CARAVAN_ENCOUNTER_TYPES  AMBUSH
   const-member  CARAVAN_ENCOUNTER_TYPES  INTERCEPTION
-  ... 325 more
+  ... 327 more
 
 BREAKING: 258 change(s) - DO NOT ADOPT (exit 1)
 ~~~
