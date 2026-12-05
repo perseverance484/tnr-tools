@@ -1,10 +1,11 @@
 {
- "holder": null,
- "token": null,
- "job": null,
- "releasedBy": "claude",
- "releasedInstance": "/mnt/project-files/tnr/mcp_state/captains_watch",
- "releasedJob": "push/701+702c captain's watch",
- "releasedAt": "2026-12-05T20:30:43.302Z",
- "note": "Free. Claim with node forge/tools/run_lock.mjs claim --holder NAME --job TEXT (RUL-2026-11-07-133)."
+ "holder": "player",
+ "job": "jutsu engine",
+ "token": "de01c1647475491087e3c4c3454c4ac6",
+ "instance": null,
+ "ttlMinutes": 15,
+ "claimedAt": "2026-12-05T21:22:50.238Z",
+ "heartbeatAt": "2026-12-05T21:22:50.238Z",
+ "expiresAt": "2026-12-05T21:37:50.238Z",
+ "note": "One game writer per account at a time (RUL-2026-11-07-133). Written only by forge/tools/run_lock.mjs or Forge; do not hand-edit."
 }
