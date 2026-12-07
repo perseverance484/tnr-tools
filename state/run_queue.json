@@ -1447,6 +1447,19 @@
       "status": "done",
       "result": "harvests/inbox/2026-11-17_push627_skyglass_charts_event_items.json: 14/14 VERIFIED (2026-11-17)",
       "note": " [Harvested 2026-11-28 from ccr-8d5810e2-036hwx, repo review W1.] Id 627 collides with main 627 (White Tiger); suffixed."
+    },
+    {
+      "id": "730",
+      "manifest": "push/730_xmas_caches_ut.json",
+      "what": "Christmas caches for the White Christmas Tree (sector 555): 9 new holiday items + 3 weighted caches (Holiday Stocking, Yuletide Gift Box, Krampus' Secret Stash), all created HIDDEN; icons on the director's UploadThing",
+      "runner": "connector",
+      "status": "waiting",
+      "waitsFor": [
+        "director go for job 730"
+      ],
+      "thread": "Christmas caches (cmsg_01HemWcQ2jhMimRupeBNzcGRP2MGzAuA14DkHqY2sUGNAZ)",
+      "build": "python3 push/730_xmas_caches.gen.py (after the xmas-uploadthing workflow fills state/xmas_upload/uploaded.json)",
+      "note": "Director's picks 2026-12-07: items BOTH (PvP too, incl. Krampus' Draught), meals not tradable, items and caches only (no quests or event window yet). Numbers 699-729 left free in case other branches took them. On go: run.txt -> go (uploads the 12 icons), build, gates, run lock, mcp_run run, read back; everything stays hidden (event not open)."
     }
   ]
 }
