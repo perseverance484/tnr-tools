@@ -1,8 +1,8 @@
 {
  "manifest": "push/730_xmas_caches_ut.json",
- "ruling": "Pending the director's go for job 730; listed here so the run is not blocked on contract-pin gaps.",
+ "ruling": "Director's go for job 730 (2026-12-07 04:40Z 'Yes'). Contract-pin gaps only, listed so the run is not blocked.",
  "reason": "Every flagged field is copied unchanged from a live base record read Dec 7 2026 (state/xmas_caches_bases/), so the current server stores it. (1) affectedTag 'damage' and 'heal' are members of PotencyTagTypes (45e constants, validators/combat.ts); validate.py does not expand the ...PotencyTagTypes spread in the 45c enum, so the live Berry Crepes / Snowdrift values are flagged. (2) animationOffsetY, projectileScale, projectileAnimation are renderer fields newer than the Oct 29 45c/45d extraction; the live Snowball, Festive Firecrackers and Frostlight Chakra Pill II carry them. mcp_run plan and check_manifest.mjs report the same 6 keys as 'would drop silently' against the same old contract; if they did drop, only the base's art placement changes. (3) Law 4 / L06 on Packed Snowball: the live Snowball's damage effect has generalTypes ['Highest'] and no statTypes, and the engine map pinned at 29cd91b5 lists no statTypes field on damage; the effect is the live one with power 25 -> 30. Contracts need a re-extract (Lane A, not done here). Gate output from the --gate copy; the _ut copy differs only in image URLs.",
- "sha256": "set when push/730_xmas_caches_ut.json is built",
+ "sha256": "3c13acb29f53db1a99ad142393cf5a33c1d95237e006547d63e410f3c7605290",
  "accepted": [
   "ERROR  [item:Gingerbread Crêpes].effects[0]: increasepotency.affectedTag='damage' not in enum (none, all...)",
   "ERROR  [item:Eggnog Rice Pudding].effects[0]: increasepotency.affectedTag='heal' not in enum (none, all...)",
