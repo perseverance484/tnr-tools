@@ -1,0 +1,1868 @@
+{
+ "builder": "forge-mcp",
+ "at": "2026-12-07T05:04:03.262Z",
+ "cfg": "forge",
+ "checks": null,
+ "state": "INCOMPLETE",
+ "outcome": "unverified",
+ "postflight": {
+  "match": 0,
+  "diff": 12,
+  "unverified": 0,
+  "failed": 0,
+  "skipped": 0,
+  "unresolved": 12
+ },
+ "entries": [
+  {
+   "name": "Yuletide Apple Pie",
+   "srcId": "xmas_apple_pie",
+   "entity": "item",
+   "slot": "create",
+   "op": "create",
+   "state": "ok",
+   "forgeState": "CONFIRMED",
+   "phase": "verify",
+   "detail": "",
+   "verdict": "drift",
+   "asserted": {
+    "ok": 81,
+    "fail": [
+     {
+      "k": "craftingRequirements",
+      "c": "mismatch",
+      "d": [
+       "sent []  live undefined"
+      ]
+     }
+    ]
+   },
+   "diffs": [
+    {
+     "key": "craftingRequirements",
+     "sent": []
+    }
+   ],
+   "id": "wKsXHqt3yfANubJpNdNLv"
+  },
+  {
+   "name": "Gingerbread Crêpes",
+   "srcId": "xmas_crepes",
+   "entity": "item",
+   "slot": "create",
+   "op": "create",
+   "state": "ok",
+   "forgeState": "CONFIRMED",
+   "phase": "verify",
+   "detail": "",
+   "verdict": "drift",
+   "asserted": {
+    "ok": 81,
+    "fail": [
+     {
+      "k": "craftingRequirements",
+      "c": "mismatch",
+      "d": [
+       "sent []  live undefined"
+      ]
+     }
+    ]
+   },
+   "diffs": [
+    {
+     "key": "craftingRequirements",
+     "sent": []
+    }
+   ],
+   "id": "Ia8pibqxc87ZnypmpBu6D"
+  },
+  {
+   "name": "Fireside Mulled Stew",
+   "srcId": "xmas_stew",
+   "entity": "item",
+   "slot": "create",
+   "op": "create",
+   "state": "ok",
+   "forgeState": "CONFIRMED",
+   "phase": "verify",
+   "detail": "",
+   "verdict": "drift",
+   "asserted": {
+    "ok": 81,
+    "fail": [
+     {
+      "k": "craftingRequirements",
+      "c": "mismatch",
+      "d": [
+       "sent []  live undefined"
+      ]
+     }
+    ]
+   },
+   "diffs": [
+    {
+     "key": "craftingRequirements",
+     "sent": []
+    }
+   ],
+   "id": "pN-0GNcCM1P3s3BA9wss_"
+  },
+  {
+   "name": "Eggnog Rice Pudding",
+   "srcId": "xmas_eggnog",
+   "entity": "item",
+   "slot": "create",
+   "op": "create",
+   "state": "ok",
+   "forgeState": "CONFIRMED",
+   "phase": "verify",
+   "detail": "",
+   "verdict": "drift",
+   "asserted": {
+    "ok": 81,
+    "fail": [
+     {
+      "k": "craftingRequirements",
+      "c": "mismatch",
+      "d": [
+       "sent []  live undefined"
+      ]
+     }
+    ]
+   },
+   "diffs": [
+    {
+     "key": "craftingRequirements",
+     "sent": []
+    }
+   ],
+   "id": "e_PV0IjKyBo0XeI6u4iRn"
+  },
+  {
+   "name": "Packed Snowball",
+   "srcId": "xmas_snowball",
+   "entity": "item",
+   "slot": "create",
+   "op": "create",
+   "state": "ok",
+   "forgeState": "CONFIRMED",
+   "phase": "verify",
+   "detail": "",
+   "verdict": "drift",
+   "asserted": {
+    "ok": 81,
+    "fail": [
+     {
+      "k": "craftingRequirements",
+      "c": "mismatch",
+      "d": [
+       "sent []  live undefined"
+      ]
+     }
+    ]
+   },
+   "diffs": [
+    {
+     "key": "craftingRequirements",
+     "sent": []
+    }
+   ],
+   "id": "wVsAsp1Hrgz8BiAb5g5X-"
+  },
+  {
+   "name": "Lump of Coal",
+   "srcId": "xmas_coal",
+   "entity": "item",
+   "slot": "create",
+   "op": "create",
+   "state": "ok",
+   "forgeState": "CONFIRMED",
+   "phase": "verify",
+   "detail": "",
+   "verdict": "drift",
+   "asserted": {
+    "ok": 81,
+    "fail": [
+     {
+      "k": "craftingRequirements",
+      "c": "mismatch",
+      "d": [
+       "sent []  live undefined"
+      ]
+     }
+    ]
+   },
+   "diffs": [
+    {
+     "key": "craftingRequirements",
+     "sent": []
+    }
+   ],
+   "id": "mucBZijaOu4HPF3qbbXmQ"
+  },
+  {
+   "name": "Krampus' Chakra Pill",
+   "srcId": "xmas_k_chakra",
+   "entity": "item",
+   "slot": "create",
+   "op": "create",
+   "state": "ok",
+   "forgeState": "CONFIRMED",
+   "phase": "verify",
+   "detail": "",
+   "verdict": "drift",
+   "asserted": {
+    "ok": 81,
+    "fail": [
+     {
+      "k": "craftingRequirements",
+      "c": "mismatch",
+      "d": [
+       "sent []  live undefined"
+      ]
+     }
+    ]
+   },
+   "diffs": [
+    {
+     "key": "craftingRequirements",
+     "sent": []
+    }
+   ],
+   "id": "VNAm-m1U8yiLND4rJz7GH"
+  },
+  {
+   "name": "Krampus' Stamina Pill",
+   "srcId": "xmas_k_stamina",
+   "entity": "item",
+   "slot": "create",
+   "op": "create",
+   "state": "ok",
+   "forgeState": "CONFIRMED",
+   "phase": "verify",
+   "detail": "",
+   "verdict": "drift",
+   "asserted": {
+    "ok": 81,
+    "fail": [
+     {
+      "k": "craftingRequirements",
+      "c": "mismatch",
+      "d": [
+       "sent []  live undefined"
+      ]
+     }
+    ]
+   },
+   "diffs": [
+    {
+     "key": "craftingRequirements",
+     "sent": []
+    }
+   ],
+   "id": "EL3mZmfktcaD4E6sQYgej"
+  },
+  {
+   "name": "Krampus' Draught",
+   "srcId": "xmas_k_draught",
+   "entity": "item",
+   "slot": "create",
+   "op": "create",
+   "state": "ok",
+   "forgeState": "CONFIRMED",
+   "phase": "verify",
+   "detail": "",
+   "verdict": "drift",
+   "asserted": {
+    "ok": 81,
+    "fail": [
+     {
+      "k": "craftingRequirements",
+      "c": "mismatch",
+      "d": [
+       "sent []  live undefined"
+      ]
+     }
+    ]
+   },
+   "diffs": [
+    {
+     "key": "craftingRequirements",
+     "sent": []
+    }
+   ],
+   "id": "b29xQ3THo9FBMO1WHrvTc"
+  },
+  {
+   "name": "Holiday Stocking",
+   "srcId": "xmas_stocking",
+   "entity": "item",
+   "slot": "create",
+   "op": "create",
+   "state": "ok",
+   "forgeState": "CONFIRMED",
+   "phase": "verify",
+   "detail": "",
+   "verdict": "drift",
+   "asserted": {
+    "ok": 43,
+    "fail": [
+     {
+      "k": "craftingRequirements",
+      "c": "mismatch",
+      "d": [
+       "sent []  live undefined"
+      ]
+     }
+    ]
+   },
+   "diffs": [
+    {
+     "key": "craftingRequirements",
+     "sent": []
+    }
+   ],
+   "id": "AA4Z3RgEfgkvpDWfyMsVx"
+  },
+  {
+   "name": "Yuletide Gift Box",
+   "srcId": "xmas_gift_box",
+   "entity": "item",
+   "slot": "create",
+   "op": "create",
+   "state": "ok",
+   "forgeState": "CONFIRMED",
+   "phase": "verify",
+   "detail": "",
+   "verdict": "drift",
+   "asserted": {
+    "ok": 43,
+    "fail": [
+     {
+      "k": "craftingRequirements",
+      "c": "mismatch",
+      "d": [
+       "sent []  live undefined"
+      ]
+     }
+    ]
+   },
+   "diffs": [
+    {
+     "key": "craftingRequirements",
+     "sent": []
+    }
+   ],
+   "id": "DcclX2E-WaaCgdJL8wHsR"
+  },
+  {
+   "name": "Krampus' Secret Stash",
+   "srcId": "xmas_stash",
+   "entity": "item",
+   "slot": "create",
+   "op": "create",
+   "state": "ok",
+   "forgeState": "CONFIRMED",
+   "phase": "verify",
+   "detail": "",
+   "verdict": "drift",
+   "asserted": {
+    "ok": 43,
+    "fail": [
+     {
+      "k": "craftingRequirements",
+      "c": "mismatch",
+      "d": [
+       "sent []  live undefined"
+      ]
+     }
+    ]
+   },
+   "diffs": [
+    {
+     "key": "craftingRequirements",
+     "sent": []
+    }
+   ],
+   "id": "RjuNtOL3eSKFYOSU2dfg0"
+  }
+ ],
+ "captures": [
+  {
+   "phase": "after",
+   "proc": "item.getItemWithCraftingRequirements",
+   "input": {
+    "id": "@item:xmas_apple_pie"
+   },
+   "ok": false,
+   "rows": 0,
+   "error": "NOT_FOUND"
+  },
+  {
+   "phase": "after",
+   "proc": "item.getItemWithCraftingRequirements",
+   "input": {
+    "id": "@item:xmas_crepes"
+   },
+   "ok": false,
+   "rows": 0,
+   "error": "NOT_FOUND"
+  },
+  {
+   "phase": "after",
+   "proc": "item.getItemWithCraftingRequirements",
+   "input": {
+    "id": "@item:xmas_stew"
+   },
+   "ok": false,
+   "rows": 0,
+   "error": "NOT_FOUND"
+  },
+  {
+   "phase": "after",
+   "proc": "item.getItemWithCraftingRequirements",
+   "input": {
+    "id": "@item:xmas_eggnog"
+   },
+   "ok": false,
+   "rows": 0,
+   "error": "NOT_FOUND"
+  },
+  {
+   "phase": "after",
+   "proc": "item.getItemWithCraftingRequirements",
+   "input": {
+    "id": "@item:xmas_snowball"
+   },
+   "ok": false,
+   "rows": 0,
+   "error": "NOT_FOUND"
+  },
+  {
+   "phase": "after",
+   "proc": "item.getItemWithCraftingRequirements",
+   "input": {
+    "id": "@item:xmas_coal"
+   },
+   "ok": false,
+   "rows": 0,
+   "error": "NOT_FOUND"
+  },
+  {
+   "phase": "after",
+   "proc": "item.getItemWithCraftingRequirements",
+   "input": {
+    "id": "@item:xmas_k_chakra"
+   },
+   "ok": false,
+   "rows": 0,
+   "error": "NOT_FOUND"
+  },
+  {
+   "phase": "after",
+   "proc": "item.getItemWithCraftingRequirements",
+   "input": {
+    "id": "@item:xmas_k_stamina"
+   },
+   "ok": false,
+   "rows": 0,
+   "error": "NOT_FOUND"
+  },
+  {
+   "phase": "after",
+   "proc": "item.getItemWithCraftingRequirements",
+   "input": {
+    "id": "@item:xmas_k_draught"
+   },
+   "ok": false,
+   "rows": 0,
+   "error": "NOT_FOUND"
+  },
+  {
+   "phase": "after",
+   "proc": "item.getItemWithCraftingRequirements",
+   "input": {
+    "id": "@item:xmas_stocking"
+   },
+   "ok": false,
+   "rows": 0,
+   "error": "NOT_FOUND"
+  },
+  {
+   "phase": "after",
+   "proc": "item.getItemWithCraftingRequirements",
+   "input": {
+    "id": "@item:xmas_gift_box"
+   },
+   "ok": false,
+   "rows": 0,
+   "error": "NOT_FOUND"
+  },
+  {
+   "phase": "after",
+   "proc": "item.getItemWithCraftingRequirements",
+   "input": {
+    "id": "@item:xmas_stash"
+   },
+   "ok": false,
+   "rows": 0,
+   "error": "NOT_FOUND"
+  }
+ ],
+ "idmap": {
+  "xmas_apple_pie": "wKsXHqt3yfANubJpNdNLv",
+  "xmas_crepes": "Ia8pibqxc87ZnypmpBu6D",
+  "xmas_stew": "pN-0GNcCM1P3s3BA9wss_",
+  "xmas_eggnog": "e_PV0IjKyBo0XeI6u4iRn",
+  "xmas_snowball": "wVsAsp1Hrgz8BiAb5g5X-",
+  "xmas_coal": "mucBZijaOu4HPF3qbbXmQ",
+  "xmas_k_chakra": "VNAm-m1U8yiLND4rJz7GH",
+  "xmas_k_stamina": "EL3mZmfktcaD4E6sQYgej",
+  "xmas_k_draught": "b29xQ3THo9FBMO1WHrvTc",
+  "xmas_stocking": "AA4Z3RgEfgkvpDWfyMsVx",
+  "xmas_gift_box": "DcclX2E-WaaCgdJL8wHsR",
+  "xmas_stash": "RjuNtOL3eSKFYOSU2dfg0"
+ },
+ "journal": {
+  "v": 1,
+  "jobId": "730-mxcshn2e",
+  "manifestPath": "push/730_xmas_caches_ut.json",
+  "manifestNumber": 730,
+  "manifestHash": "498fee9b",
+  "startedAt": "2026-12-07T04:47:53.611Z",
+  "updatedAt": "2026-12-07T05:04:03.257Z",
+  "state": "INCOMPLETE",
+  "pause": null,
+  "items": [
+   {
+    "idx": 0,
+    "entity": "item",
+    "op": "create",
+    "name": "Yuletide Apple Pie",
+    "srcId": "xmas_apple_pie",
+    "targetId": null,
+    "payloadHash": "9aae9f10",
+    "state": "CONFIRMED",
+    "phase": "verify",
+    "entityId": "wKsXHqt3yfANubJpNdNLv",
+    "snapshotKey": "tnr_forge_snap_v1:730-mxcshn2e:item",
+    "sentAt": "2026-12-07T04:48:45.776Z",
+    "createSentAt": "2026-12-07T04:48:18.692Z",
+    "confirmedAt": "2026-12-07T04:49:00.840Z",
+    "verifiedAt": null,
+    "error": null,
+    "attempt": 2,
+    "asserted": [
+     "name",
+     "description",
+     "expireFromStoreAt",
+     "effects",
+     "itemType",
+     "furnitureData",
+     "rarity",
+     "slot",
+     "cooldown",
+     "weaponType",
+     "target",
+     "method",
+     "coordinateTargeting",
+     "methodSize",
+     "cost",
+     "repsCost",
+     "seichiSilverCost",
+     "stackSize",
+     "image",
+     "destroyOnUse",
+     "range",
+     "chakraCost",
+     "staminaCost",
+     "healthCost",
+     "staminaCostReducePerLvl",
+     "chakraCostReducePerLvl",
+     "healthCostReducePerLvl",
+     "actionCostPerc",
+     "battleDescription",
+     "canStack",
+     "maxImbueNumber",
+     "maxDurability",
+     "inShop",
+     "isEventItem",
+     "hidden",
+     "maxEquips",
+     "preventBattleUsage",
+     "requiredLevel",
+     "xpToLevel",
+     "parentItemId",
+     "requiredNinjutsuMastery",
+     "requiredGenjutsuMastery",
+     "requiredTaijutsuMastery",
+     "requiredBukijutsuMastery",
+     "requiredSkillId",
+     "requiredBloodlineMastery",
+     "requiredSageMastery",
+     "requiredStrength",
+     "requiredSpeed",
+     "requiredIntelligence",
+     "requiredWillpower",
+     "canBeCrafted",
+     "canBeImbued",
+     "canBeHunted",
+     "canBeGathered",
+     "canBeTraded",
+     "auctionMinPrice",
+     "auctionMaxPrice",
+     "purchaseLimit",
+     "purchaseLimitPeriod",
+     "isFarmSeed",
+     "farmGrowTimeSeconds",
+     "farmYieldItemId",
+     "farmMinLevel",
+     "farmPlantExperience",
+     "farmHarvestExperience",
+     "farmSellValue",
+     "farmExtractSeedItemId",
+     "farmExtractSeedCount",
+     "isFarmFertilizer",
+     "farmTimeReductionSeconds",
+     "farmFertilizerExperience",
+     "cookingMinLevel",
+     "cookingTimeSeconds",
+     "cookingOutputQuantity",
+     "cookingExperience",
+     "mealDurationSeconds",
+     "craftingExperience",
+     "crystalTargetTypes",
+     "bloodlineId",
+     "battleUsageType",
+     "craftingRequirements"
+    ],
+    "diffs": [
+     {
+      "key": "craftingRequirements",
+      "sent": []
+     }
+    ],
+    "verify": "drift"
+   },
+   {
+    "idx": 1,
+    "entity": "item",
+    "op": "create",
+    "name": "Gingerbread Crêpes",
+    "srcId": "xmas_crepes",
+    "targetId": null,
+    "payloadHash": "eb3941d9",
+    "state": "CONFIRMED",
+    "phase": "verify",
+    "entityId": "Ia8pibqxc87ZnypmpBu6D",
+    "snapshotKey": "tnr_forge_snap_v1:730-mxcshn2e:item",
+    "sentAt": "2026-12-07T04:49:38.477Z",
+    "createSentAt": "2026-12-07T04:49:12.301Z",
+    "confirmedAt": "2026-12-07T04:49:52.951Z",
+    "verifiedAt": null,
+    "error": null,
+    "attempt": 2,
+    "asserted": [
+     "name",
+     "description",
+     "expireFromStoreAt",
+     "effects",
+     "itemType",
+     "furnitureData",
+     "rarity",
+     "slot",
+     "cooldown",
+     "weaponType",
+     "target",
+     "method",
+     "coordinateTargeting",
+     "methodSize",
+     "cost",
+     "repsCost",
+     "seichiSilverCost",
+     "stackSize",
+     "image",
+     "destroyOnUse",
+     "range",
+     "chakraCost",
+     "staminaCost",
+     "healthCost",
+     "staminaCostReducePerLvl",
+     "chakraCostReducePerLvl",
+     "healthCostReducePerLvl",
+     "actionCostPerc",
+     "battleDescription",
+     "canStack",
+     "maxImbueNumber",
+     "maxDurability",
+     "inShop",
+     "isEventItem",
+     "hidden",
+     "maxEquips",
+     "preventBattleUsage",
+     "requiredLevel",
+     "xpToLevel",
+     "parentItemId",
+     "requiredNinjutsuMastery",
+     "requiredGenjutsuMastery",
+     "requiredTaijutsuMastery",
+     "requiredBukijutsuMastery",
+     "requiredSkillId",
+     "requiredBloodlineMastery",
+     "requiredSageMastery",
+     "requiredStrength",
+     "requiredSpeed",
+     "requiredIntelligence",
+     "requiredWillpower",
+     "canBeCrafted",
+     "canBeImbued",
+     "canBeHunted",
+     "canBeGathered",
+     "canBeTraded",
+     "auctionMinPrice",
+     "auctionMaxPrice",
+     "purchaseLimit",
+     "purchaseLimitPeriod",
+     "isFarmSeed",
+     "farmGrowTimeSeconds",
+     "farmYieldItemId",
+     "farmMinLevel",
+     "farmPlantExperience",
+     "farmHarvestExperience",
+     "farmSellValue",
+     "farmExtractSeedItemId",
+     "farmExtractSeedCount",
+     "isFarmFertilizer",
+     "farmTimeReductionSeconds",
+     "farmFertilizerExperience",
+     "cookingMinLevel",
+     "cookingTimeSeconds",
+     "cookingOutputQuantity",
+     "cookingExperience",
+     "mealDurationSeconds",
+     "craftingExperience",
+     "crystalTargetTypes",
+     "bloodlineId",
+     "battleUsageType",
+     "craftingRequirements"
+    ],
+    "diffs": [
+     {
+      "key": "craftingRequirements",
+      "sent": []
+     }
+    ],
+    "verify": "drift"
+   },
+   {
+    "idx": 2,
+    "entity": "item",
+    "op": "create",
+    "name": "Fireside Mulled Stew",
+    "srcId": "xmas_stew",
+    "targetId": null,
+    "payloadHash": "e42ebc91",
+    "state": "CONFIRMED",
+    "phase": "verify",
+    "entityId": "pN-0GNcCM1P3s3BA9wss_",
+    "snapshotKey": "tnr_forge_snap_v1:730-mxcshn2e:item",
+    "sentAt": "2026-12-07T04:50:24.852Z",
+    "createSentAt": "2026-12-07T04:50:03.931Z",
+    "confirmedAt": "2026-12-07T04:50:38.290Z",
+    "verifiedAt": null,
+    "error": null,
+    "attempt": 2,
+    "asserted": [
+     "name",
+     "description",
+     "expireFromStoreAt",
+     "effects",
+     "itemType",
+     "furnitureData",
+     "rarity",
+     "slot",
+     "cooldown",
+     "weaponType",
+     "target",
+     "method",
+     "coordinateTargeting",
+     "methodSize",
+     "cost",
+     "repsCost",
+     "seichiSilverCost",
+     "stackSize",
+     "image",
+     "destroyOnUse",
+     "range",
+     "chakraCost",
+     "staminaCost",
+     "healthCost",
+     "staminaCostReducePerLvl",
+     "chakraCostReducePerLvl",
+     "healthCostReducePerLvl",
+     "actionCostPerc",
+     "battleDescription",
+     "canStack",
+     "maxImbueNumber",
+     "maxDurability",
+     "inShop",
+     "isEventItem",
+     "hidden",
+     "maxEquips",
+     "preventBattleUsage",
+     "requiredLevel",
+     "xpToLevel",
+     "parentItemId",
+     "requiredNinjutsuMastery",
+     "requiredGenjutsuMastery",
+     "requiredTaijutsuMastery",
+     "requiredBukijutsuMastery",
+     "requiredSkillId",
+     "requiredBloodlineMastery",
+     "requiredSageMastery",
+     "requiredStrength",
+     "requiredSpeed",
+     "requiredIntelligence",
+     "requiredWillpower",
+     "canBeCrafted",
+     "canBeImbued",
+     "canBeHunted",
+     "canBeGathered",
+     "canBeTraded",
+     "auctionMinPrice",
+     "auctionMaxPrice",
+     "purchaseLimit",
+     "purchaseLimitPeriod",
+     "isFarmSeed",
+     "farmGrowTimeSeconds",
+     "farmYieldItemId",
+     "farmMinLevel",
+     "farmPlantExperience",
+     "farmHarvestExperience",
+     "farmSellValue",
+     "farmExtractSeedItemId",
+     "farmExtractSeedCount",
+     "isFarmFertilizer",
+     "farmTimeReductionSeconds",
+     "farmFertilizerExperience",
+     "cookingMinLevel",
+     "cookingTimeSeconds",
+     "cookingOutputQuantity",
+     "cookingExperience",
+     "mealDurationSeconds",
+     "craftingExperience",
+     "crystalTargetTypes",
+     "bloodlineId",
+     "battleUsageType",
+     "craftingRequirements"
+    ],
+    "diffs": [
+     {
+      "key": "craftingRequirements",
+      "sent": []
+     }
+    ],
+    "verify": "drift"
+   },
+   {
+    "idx": 3,
+    "entity": "item",
+    "op": "create",
+    "name": "Eggnog Rice Pudding",
+    "srcId": "xmas_eggnog",
+    "targetId": null,
+    "payloadHash": "9d313270",
+    "state": "CONFIRMED",
+    "phase": "verify",
+    "entityId": "e_PV0IjKyBo0XeI6u4iRn",
+    "snapshotKey": "tnr_forge_snap_v1:730-mxcshn2e:item",
+    "sentAt": "2026-12-07T04:51:12.918Z",
+    "createSentAt": "2026-12-07T04:50:49.318Z",
+    "confirmedAt": "2026-12-07T04:51:52.348Z",
+    "verifiedAt": null,
+    "error": null,
+    "attempt": 2,
+    "asserted": [
+     "name",
+     "description",
+     "expireFromStoreAt",
+     "effects",
+     "itemType",
+     "furnitureData",
+     "rarity",
+     "slot",
+     "cooldown",
+     "weaponType",
+     "target",
+     "method",
+     "coordinateTargeting",
+     "methodSize",
+     "cost",
+     "repsCost",
+     "seichiSilverCost",
+     "stackSize",
+     "image",
+     "destroyOnUse",
+     "range",
+     "chakraCost",
+     "staminaCost",
+     "healthCost",
+     "staminaCostReducePerLvl",
+     "chakraCostReducePerLvl",
+     "healthCostReducePerLvl",
+     "actionCostPerc",
+     "battleDescription",
+     "canStack",
+     "maxImbueNumber",
+     "maxDurability",
+     "inShop",
+     "isEventItem",
+     "hidden",
+     "maxEquips",
+     "preventBattleUsage",
+     "requiredLevel",
+     "xpToLevel",
+     "parentItemId",
+     "requiredNinjutsuMastery",
+     "requiredGenjutsuMastery",
+     "requiredTaijutsuMastery",
+     "requiredBukijutsuMastery",
+     "requiredSkillId",
+     "requiredBloodlineMastery",
+     "requiredSageMastery",
+     "requiredStrength",
+     "requiredSpeed",
+     "requiredIntelligence",
+     "requiredWillpower",
+     "canBeCrafted",
+     "canBeImbued",
+     "canBeHunted",
+     "canBeGathered",
+     "canBeTraded",
+     "auctionMinPrice",
+     "auctionMaxPrice",
+     "purchaseLimit",
+     "purchaseLimitPeriod",
+     "isFarmSeed",
+     "farmGrowTimeSeconds",
+     "farmYieldItemId",
+     "farmMinLevel",
+     "farmPlantExperience",
+     "farmHarvestExperience",
+     "farmSellValue",
+     "farmExtractSeedItemId",
+     "farmExtractSeedCount",
+     "isFarmFertilizer",
+     "farmTimeReductionSeconds",
+     "farmFertilizerExperience",
+     "cookingMinLevel",
+     "cookingTimeSeconds",
+     "cookingOutputQuantity",
+     "cookingExperience",
+     "mealDurationSeconds",
+     "craftingExperience",
+     "crystalTargetTypes",
+     "bloodlineId",
+     "battleUsageType",
+     "craftingRequirements"
+    ],
+    "diffs": [
+     {
+      "key": "craftingRequirements",
+      "sent": []
+     }
+    ],
+    "verify": "drift"
+   },
+   {
+    "idx": 4,
+    "entity": "item",
+    "op": "create",
+    "name": "Packed Snowball",
+    "srcId": "xmas_snowball",
+    "targetId": null,
+    "payloadHash": "833447b2",
+    "state": "CONFIRMED",
+    "phase": "verify",
+    "entityId": "wVsAsp1Hrgz8BiAb5g5X-",
+    "snapshotKey": "tnr_forge_snap_v1:730-mxcshn2e:item",
+    "sentAt": "2026-12-07T04:52:22.067Z",
+    "createSentAt": "2026-12-07T04:52:03.311Z",
+    "confirmedAt": "2026-12-07T04:52:36.085Z",
+    "verifiedAt": null,
+    "error": null,
+    "attempt": 2,
+    "asserted": [
+     "name",
+     "description",
+     "expireFromStoreAt",
+     "effects",
+     "itemType",
+     "furnitureData",
+     "rarity",
+     "slot",
+     "cooldown",
+     "weaponType",
+     "target",
+     "method",
+     "coordinateTargeting",
+     "methodSize",
+     "cost",
+     "repsCost",
+     "seichiSilverCost",
+     "stackSize",
+     "image",
+     "destroyOnUse",
+     "range",
+     "chakraCost",
+     "staminaCost",
+     "healthCost",
+     "staminaCostReducePerLvl",
+     "chakraCostReducePerLvl",
+     "healthCostReducePerLvl",
+     "actionCostPerc",
+     "battleDescription",
+     "canStack",
+     "maxImbueNumber",
+     "maxDurability",
+     "inShop",
+     "isEventItem",
+     "hidden",
+     "maxEquips",
+     "preventBattleUsage",
+     "requiredLevel",
+     "xpToLevel",
+     "parentItemId",
+     "requiredNinjutsuMastery",
+     "requiredGenjutsuMastery",
+     "requiredTaijutsuMastery",
+     "requiredBukijutsuMastery",
+     "requiredSkillId",
+     "requiredBloodlineMastery",
+     "requiredSageMastery",
+     "requiredStrength",
+     "requiredSpeed",
+     "requiredIntelligence",
+     "requiredWillpower",
+     "canBeCrafted",
+     "canBeImbued",
+     "canBeHunted",
+     "canBeGathered",
+     "canBeTraded",
+     "auctionMinPrice",
+     "auctionMaxPrice",
+     "purchaseLimit",
+     "purchaseLimitPeriod",
+     "isFarmSeed",
+     "farmGrowTimeSeconds",
+     "farmYieldItemId",
+     "farmMinLevel",
+     "farmPlantExperience",
+     "farmHarvestExperience",
+     "farmSellValue",
+     "farmExtractSeedItemId",
+     "farmExtractSeedCount",
+     "isFarmFertilizer",
+     "farmTimeReductionSeconds",
+     "farmFertilizerExperience",
+     "cookingMinLevel",
+     "cookingTimeSeconds",
+     "cookingOutputQuantity",
+     "cookingExperience",
+     "mealDurationSeconds",
+     "craftingExperience",
+     "crystalTargetTypes",
+     "bloodlineId",
+     "battleUsageType",
+     "craftingRequirements"
+    ],
+    "diffs": [
+     {
+      "key": "craftingRequirements",
+      "sent": []
+     }
+    ],
+    "verify": "drift"
+   },
+   {
+    "idx": 5,
+    "entity": "item",
+    "op": "create",
+    "name": "Lump of Coal",
+    "srcId": "xmas_coal",
+    "targetId": null,
+    "payloadHash": "edcd9498",
+    "state": "CONFIRMED",
+    "phase": "verify",
+    "entityId": "mucBZijaOu4HPF3qbbXmQ",
+    "snapshotKey": "tnr_forge_snap_v1:730-mxcshn2e:item",
+    "sentAt": "2026-12-07T04:53:04.757Z",
+    "createSentAt": "2026-12-07T04:52:47.540Z",
+    "confirmedAt": "2026-12-07T04:53:18.781Z",
+    "verifiedAt": null,
+    "error": null,
+    "attempt": 2,
+    "asserted": [
+     "name",
+     "description",
+     "expireFromStoreAt",
+     "effects",
+     "itemType",
+     "furnitureData",
+     "rarity",
+     "slot",
+     "cooldown",
+     "weaponType",
+     "target",
+     "method",
+     "coordinateTargeting",
+     "methodSize",
+     "cost",
+     "repsCost",
+     "seichiSilverCost",
+     "stackSize",
+     "image",
+     "destroyOnUse",
+     "range",
+     "chakraCost",
+     "staminaCost",
+     "healthCost",
+     "staminaCostReducePerLvl",
+     "chakraCostReducePerLvl",
+     "healthCostReducePerLvl",
+     "actionCostPerc",
+     "battleDescription",
+     "canStack",
+     "maxImbueNumber",
+     "maxDurability",
+     "inShop",
+     "isEventItem",
+     "hidden",
+     "maxEquips",
+     "preventBattleUsage",
+     "requiredLevel",
+     "xpToLevel",
+     "parentItemId",
+     "requiredNinjutsuMastery",
+     "requiredGenjutsuMastery",
+     "requiredTaijutsuMastery",
+     "requiredBukijutsuMastery",
+     "requiredSkillId",
+     "requiredBloodlineMastery",
+     "requiredSageMastery",
+     "requiredStrength",
+     "requiredSpeed",
+     "requiredIntelligence",
+     "requiredWillpower",
+     "canBeCrafted",
+     "canBeImbued",
+     "canBeHunted",
+     "canBeGathered",
+     "canBeTraded",
+     "auctionMinPrice",
+     "auctionMaxPrice",
+     "purchaseLimit",
+     "purchaseLimitPeriod",
+     "isFarmSeed",
+     "farmGrowTimeSeconds",
+     "farmYieldItemId",
+     "farmMinLevel",
+     "farmPlantExperience",
+     "farmHarvestExperience",
+     "farmSellValue",
+     "farmExtractSeedItemId",
+     "farmExtractSeedCount",
+     "isFarmFertilizer",
+     "farmTimeReductionSeconds",
+     "farmFertilizerExperience",
+     "cookingMinLevel",
+     "cookingTimeSeconds",
+     "cookingOutputQuantity",
+     "cookingExperience",
+     "mealDurationSeconds",
+     "craftingExperience",
+     "crystalTargetTypes",
+     "bloodlineId",
+     "battleUsageType",
+     "craftingRequirements"
+    ],
+    "diffs": [
+     {
+      "key": "craftingRequirements",
+      "sent": []
+     }
+    ],
+    "verify": "drift"
+   },
+   {
+    "idx": 6,
+    "entity": "item",
+    "op": "create",
+    "name": "Krampus' Chakra Pill",
+    "srcId": "xmas_k_chakra",
+    "targetId": null,
+    "payloadHash": "2bd07dc7",
+    "state": "CONFIRMED",
+    "phase": "verify",
+    "entityId": "VNAm-m1U8yiLND4rJz7GH",
+    "snapshotKey": "tnr_forge_snap_v1:730-mxcshn2e:item",
+    "sentAt": "2026-12-07T04:53:46.551Z",
+    "createSentAt": "2026-12-07T04:53:30.275Z",
+    "confirmedAt": "2026-12-07T04:54:00.647Z",
+    "verifiedAt": null,
+    "error": null,
+    "attempt": 2,
+    "asserted": [
+     "name",
+     "description",
+     "expireFromStoreAt",
+     "effects",
+     "itemType",
+     "furnitureData",
+     "rarity",
+     "slot",
+     "cooldown",
+     "weaponType",
+     "target",
+     "method",
+     "coordinateTargeting",
+     "methodSize",
+     "cost",
+     "repsCost",
+     "seichiSilverCost",
+     "stackSize",
+     "image",
+     "destroyOnUse",
+     "range",
+     "chakraCost",
+     "staminaCost",
+     "healthCost",
+     "staminaCostReducePerLvl",
+     "chakraCostReducePerLvl",
+     "healthCostReducePerLvl",
+     "actionCostPerc",
+     "battleDescription",
+     "canStack",
+     "maxImbueNumber",
+     "maxDurability",
+     "inShop",
+     "isEventItem",
+     "hidden",
+     "maxEquips",
+     "preventBattleUsage",
+     "requiredLevel",
+     "xpToLevel",
+     "parentItemId",
+     "requiredNinjutsuMastery",
+     "requiredGenjutsuMastery",
+     "requiredTaijutsuMastery",
+     "requiredBukijutsuMastery",
+     "requiredSkillId",
+     "requiredBloodlineMastery",
+     "requiredSageMastery",
+     "requiredStrength",
+     "requiredSpeed",
+     "requiredIntelligence",
+     "requiredWillpower",
+     "canBeCrafted",
+     "canBeImbued",
+     "canBeHunted",
+     "canBeGathered",
+     "canBeTraded",
+     "auctionMinPrice",
+     "auctionMaxPrice",
+     "purchaseLimit",
+     "purchaseLimitPeriod",
+     "isFarmSeed",
+     "farmGrowTimeSeconds",
+     "farmYieldItemId",
+     "farmMinLevel",
+     "farmPlantExperience",
+     "farmHarvestExperience",
+     "farmSellValue",
+     "farmExtractSeedItemId",
+     "farmExtractSeedCount",
+     "isFarmFertilizer",
+     "farmTimeReductionSeconds",
+     "farmFertilizerExperience",
+     "cookingMinLevel",
+     "cookingTimeSeconds",
+     "cookingOutputQuantity",
+     "cookingExperience",
+     "mealDurationSeconds",
+     "craftingExperience",
+     "crystalTargetTypes",
+     "bloodlineId",
+     "battleUsageType",
+     "craftingRequirements"
+    ],
+    "diffs": [
+     {
+      "key": "craftingRequirements",
+      "sent": []
+     }
+    ],
+    "verify": "drift"
+   },
+   {
+    "idx": 7,
+    "entity": "item",
+    "op": "create",
+    "name": "Krampus' Stamina Pill",
+    "srcId": "xmas_k_stamina",
+    "targetId": null,
+    "payloadHash": "761dbb0e",
+    "state": "CONFIRMED",
+    "phase": "verify",
+    "entityId": "EL3mZmfktcaD4E6sQYgej",
+    "snapshotKey": "tnr_forge_snap_v1:730-mxcshn2e:item",
+    "sentAt": "2026-12-07T04:54:28.869Z",
+    "createSentAt": "2026-12-07T04:54:12.116Z",
+    "confirmedAt": "2026-12-07T04:54:42.819Z",
+    "verifiedAt": null,
+    "error": null,
+    "attempt": 2,
+    "asserted": [
+     "name",
+     "description",
+     "expireFromStoreAt",
+     "effects",
+     "itemType",
+     "furnitureData",
+     "rarity",
+     "slot",
+     "cooldown",
+     "weaponType",
+     "target",
+     "method",
+     "coordinateTargeting",
+     "methodSize",
+     "cost",
+     "repsCost",
+     "seichiSilverCost",
+     "stackSize",
+     "image",
+     "destroyOnUse",
+     "range",
+     "chakraCost",
+     "staminaCost",
+     "healthCost",
+     "staminaCostReducePerLvl",
+     "chakraCostReducePerLvl",
+     "healthCostReducePerLvl",
+     "actionCostPerc",
+     "battleDescription",
+     "canStack",
+     "maxImbueNumber",
+     "maxDurability",
+     "inShop",
+     "isEventItem",
+     "hidden",
+     "maxEquips",
+     "preventBattleUsage",
+     "requiredLevel",
+     "xpToLevel",
+     "parentItemId",
+     "requiredNinjutsuMastery",
+     "requiredGenjutsuMastery",
+     "requiredTaijutsuMastery",
+     "requiredBukijutsuMastery",
+     "requiredSkillId",
+     "requiredBloodlineMastery",
+     "requiredSageMastery",
+     "requiredStrength",
+     "requiredSpeed",
+     "requiredIntelligence",
+     "requiredWillpower",
+     "canBeCrafted",
+     "canBeImbued",
+     "canBeHunted",
+     "canBeGathered",
+     "canBeTraded",
+     "auctionMinPrice",
+     "auctionMaxPrice",
+     "purchaseLimit",
+     "purchaseLimitPeriod",
+     "isFarmSeed",
+     "farmGrowTimeSeconds",
+     "farmYieldItemId",
+     "farmMinLevel",
+     "farmPlantExperience",
+     "farmHarvestExperience",
+     "farmSellValue",
+     "farmExtractSeedItemId",
+     "farmExtractSeedCount",
+     "isFarmFertilizer",
+     "farmTimeReductionSeconds",
+     "farmFertilizerExperience",
+     "cookingMinLevel",
+     "cookingTimeSeconds",
+     "cookingOutputQuantity",
+     "cookingExperience",
+     "mealDurationSeconds",
+     "craftingExperience",
+     "crystalTargetTypes",
+     "bloodlineId",
+     "battleUsageType",
+     "craftingRequirements"
+    ],
+    "diffs": [
+     {
+      "key": "craftingRequirements",
+      "sent": []
+     }
+    ],
+    "verify": "drift"
+   },
+   {
+    "idx": 8,
+    "entity": "item",
+    "op": "create",
+    "name": "Krampus' Draught",
+    "srcId": "xmas_k_draught",
+    "targetId": null,
+    "payloadHash": "d60b1a59",
+    "state": "CONFIRMED",
+    "phase": "verify",
+    "entityId": "b29xQ3THo9FBMO1WHrvTc",
+    "snapshotKey": "tnr_forge_snap_v1:730-mxcshn2e:item",
+    "sentAt": "2026-12-07T04:55:12.538Z",
+    "createSentAt": "2026-12-07T04:54:54.284Z",
+    "confirmedAt": "2026-12-07T04:55:26.050Z",
+    "verifiedAt": null,
+    "error": null,
+    "attempt": 2,
+    "asserted": [
+     "name",
+     "description",
+     "expireFromStoreAt",
+     "effects",
+     "itemType",
+     "furnitureData",
+     "rarity",
+     "slot",
+     "cooldown",
+     "weaponType",
+     "target",
+     "method",
+     "coordinateTargeting",
+     "methodSize",
+     "cost",
+     "repsCost",
+     "seichiSilverCost",
+     "stackSize",
+     "image",
+     "destroyOnUse",
+     "range",
+     "chakraCost",
+     "staminaCost",
+     "healthCost",
+     "staminaCostReducePerLvl",
+     "chakraCostReducePerLvl",
+     "healthCostReducePerLvl",
+     "actionCostPerc",
+     "battleDescription",
+     "canStack",
+     "maxImbueNumber",
+     "maxDurability",
+     "inShop",
+     "isEventItem",
+     "hidden",
+     "maxEquips",
+     "preventBattleUsage",
+     "requiredLevel",
+     "xpToLevel",
+     "parentItemId",
+     "requiredNinjutsuMastery",
+     "requiredGenjutsuMastery",
+     "requiredTaijutsuMastery",
+     "requiredBukijutsuMastery",
+     "requiredSkillId",
+     "requiredBloodlineMastery",
+     "requiredSageMastery",
+     "requiredStrength",
+     "requiredSpeed",
+     "requiredIntelligence",
+     "requiredWillpower",
+     "canBeCrafted",
+     "canBeImbued",
+     "canBeHunted",
+     "canBeGathered",
+     "canBeTraded",
+     "auctionMinPrice",
+     "auctionMaxPrice",
+     "purchaseLimit",
+     "purchaseLimitPeriod",
+     "isFarmSeed",
+     "farmGrowTimeSeconds",
+     "farmYieldItemId",
+     "farmMinLevel",
+     "farmPlantExperience",
+     "farmHarvestExperience",
+     "farmSellValue",
+     "farmExtractSeedItemId",
+     "farmExtractSeedCount",
+     "isFarmFertilizer",
+     "farmTimeReductionSeconds",
+     "farmFertilizerExperience",
+     "cookingMinLevel",
+     "cookingTimeSeconds",
+     "cookingOutputQuantity",
+     "cookingExperience",
+     "mealDurationSeconds",
+     "craftingExperience",
+     "crystalTargetTypes",
+     "bloodlineId",
+     "battleUsageType",
+     "craftingRequirements"
+    ],
+    "diffs": [
+     {
+      "key": "craftingRequirements",
+      "sent": []
+     }
+    ],
+    "verify": "drift"
+   },
+   {
+    "idx": 9,
+    "entity": "item",
+    "op": "create",
+    "name": "Holiday Stocking",
+    "srcId": "xmas_stocking",
+    "targetId": null,
+    "payloadHash": "4e67f33a",
+    "state": "CONFIRMED",
+    "phase": "verify",
+    "entityId": "AA4Z3RgEfgkvpDWfyMsVx",
+    "snapshotKey": "tnr_forge_snap_v1:730-mxcshn2e:item",
+    "sentAt": "2026-12-07T04:55:53.818Z",
+    "createSentAt": "2026-12-07T04:55:37.035Z",
+    "confirmedAt": "2026-12-07T04:56:12.063Z",
+    "verifiedAt": null,
+    "error": null,
+    "attempt": 2,
+    "asserted": [
+     "name",
+     "description",
+     "image",
+     "battleDescription",
+     "itemType",
+     "rarity",
+     "slot",
+     "target",
+     "method",
+     "weaponType",
+     "destroyOnUse",
+     "preventBattleUsage",
+     "actionCostPerc",
+     "stackSize",
+     "canStack",
+     "cooldown",
+     "range",
+     "maxEquips",
+     "maxImbueNumber",
+     "maxDurability",
+     "chakraCost",
+     "healthCost",
+     "staminaCost",
+     "chakraCostReducePerLvl",
+     "healthCostReducePerLvl",
+     "staminaCostReducePerLvl",
+     "cost",
+     "repsCost",
+     "seichiSilverCost",
+     "inShop",
+     "isEventItem",
+     "canBeTraded",
+     "canBeCrafted",
+     "canBeImbued",
+     "canBeHunted",
+     "canBeGathered",
+     "requiredLevel",
+     "battleUsageType",
+     "hidden",
+     "expireFromStoreAt",
+     "bloodlineId",
+     "crystalTargetTypes",
+     "craftingRequirements",
+     "effects"
+    ],
+    "diffs": [
+     {
+      "key": "craftingRequirements",
+      "sent": []
+     }
+    ],
+    "verify": "drift"
+   },
+   {
+    "idx": 10,
+    "entity": "item",
+    "op": "create",
+    "name": "Yuletide Gift Box",
+    "srcId": "xmas_gift_box",
+    "targetId": null,
+    "payloadHash": "8a5c03a7",
+    "state": "CONFIRMED",
+    "phase": "verify",
+    "entityId": "DcclX2E-WaaCgdJL8wHsR",
+    "snapshotKey": "tnr_forge_snap_v1:730-mxcshn2e:item",
+    "sentAt": "2026-12-07T04:56:42.931Z",
+    "createSentAt": "2026-12-07T04:56:26.259Z",
+    "confirmedAt": "2026-12-07T04:57:01.261Z",
+    "verifiedAt": null,
+    "error": null,
+    "attempt": 2,
+    "asserted": [
+     "name",
+     "description",
+     "image",
+     "battleDescription",
+     "itemType",
+     "rarity",
+     "slot",
+     "target",
+     "method",
+     "weaponType",
+     "destroyOnUse",
+     "preventBattleUsage",
+     "actionCostPerc",
+     "stackSize",
+     "canStack",
+     "cooldown",
+     "range",
+     "maxEquips",
+     "maxImbueNumber",
+     "maxDurability",
+     "chakraCost",
+     "healthCost",
+     "staminaCost",
+     "chakraCostReducePerLvl",
+     "healthCostReducePerLvl",
+     "staminaCostReducePerLvl",
+     "cost",
+     "repsCost",
+     "seichiSilverCost",
+     "inShop",
+     "isEventItem",
+     "canBeTraded",
+     "canBeCrafted",
+     "canBeImbued",
+     "canBeHunted",
+     "canBeGathered",
+     "requiredLevel",
+     "battleUsageType",
+     "hidden",
+     "expireFromStoreAt",
+     "bloodlineId",
+     "crystalTargetTypes",
+     "craftingRequirements",
+     "effects"
+    ],
+    "diffs": [
+     {
+      "key": "craftingRequirements",
+      "sent": []
+     }
+    ],
+    "verify": "drift"
+   },
+   {
+    "idx": 11,
+    "entity": "item",
+    "op": "create",
+    "name": "Krampus' Secret Stash",
+    "srcId": "xmas_stash",
+    "targetId": null,
+    "payloadHash": "d8135c37",
+    "state": "CONFIRMED",
+    "phase": "verify",
+    "entityId": "RjuNtOL3eSKFYOSU2dfg0",
+    "snapshotKey": "tnr_forge_snap_v1:730-mxcshn2e:item",
+    "sentAt": "2026-12-07T04:57:30.563Z",
+    "createSentAt": "2026-12-07T04:57:14.832Z",
+    "confirmedAt": "2026-12-07T04:57:48.320Z",
+    "verifiedAt": null,
+    "error": null,
+    "attempt": 2,
+    "asserted": [
+     "name",
+     "description",
+     "image",
+     "battleDescription",
+     "itemType",
+     "rarity",
+     "slot",
+     "target",
+     "method",
+     "weaponType",
+     "destroyOnUse",
+     "preventBattleUsage",
+     "actionCostPerc",
+     "stackSize",
+     "canStack",
+     "cooldown",
+     "range",
+     "maxEquips",
+     "maxImbueNumber",
+     "maxDurability",
+     "chakraCost",
+     "healthCost",
+     "staminaCost",
+     "chakraCostReducePerLvl",
+     "healthCostReducePerLvl",
+     "staminaCostReducePerLvl",
+     "cost",
+     "repsCost",
+     "seichiSilverCost",
+     "inShop",
+     "isEventItem",
+     "canBeTraded",
+     "canBeCrafted",
+     "canBeImbued",
+     "canBeHunted",
+     "canBeGathered",
+     "requiredLevel",
+     "battleUsageType",
+     "hidden",
+     "expireFromStoreAt",
+     "bloodlineId",
+     "crystalTargetTypes",
+     "craftingRequirements",
+     "effects"
+    ],
+    "diffs": [
+     {
+      "key": "craftingRequirements",
+      "sent": []
+     }
+    ],
+    "verify": "drift"
+   }
+  ],
+  "capturesAfterPartial": null,
+  "capturesAfter": [
+   {
+    "phase": "after",
+    "proc": "item.getItemWithCraftingRequirements",
+    "input": {
+     "id": "@item:xmas_apple_pie"
+    },
+    "ok": false,
+    "rows": 0,
+    "error": "NOT_FOUND"
+   },
+   {
+    "phase": "after",
+    "proc": "item.getItemWithCraftingRequirements",
+    "input": {
+     "id": "@item:xmas_crepes"
+    },
+    "ok": false,
+    "rows": 0,
+    "error": "NOT_FOUND"
+   },
+   {
+    "phase": "after",
+    "proc": "item.getItemWithCraftingRequirements",
+    "input": {
+     "id": "@item:xmas_stew"
+    },
+    "ok": false,
+    "rows": 0,
+    "error": "NOT_FOUND"
+   },
+   {
+    "phase": "after",
+    "proc": "item.getItemWithCraftingRequirements",
+    "input": {
+     "id": "@item:xmas_eggnog"
+    },
+    "ok": false,
+    "rows": 0,
+    "error": "NOT_FOUND"
+   },
+   {
+    "phase": "after",
+    "proc": "item.getItemWithCraftingRequirements",
+    "input": {
+     "id": "@item:xmas_snowball"
+    },
+    "ok": false,
+    "rows": 0,
+    "error": "NOT_FOUND"
+   },
+   {
+    "phase": "after",
+    "proc": "item.getItemWithCraftingRequirements",
+    "input": {
+     "id": "@item:xmas_coal"
+    },
+    "ok": false,
+    "rows": 0,
+    "error": "NOT_FOUND"
+   },
+   {
+    "phase": "after",
+    "proc": "item.getItemWithCraftingRequirements",
+    "input": {
+     "id": "@item:xmas_k_chakra"
+    },
+    "ok": false,
+    "rows": 0,
+    "error": "NOT_FOUND"
+   },
+   {
+    "phase": "after",
+    "proc": "item.getItemWithCraftingRequirements",
+    "input": {
+     "id": "@item:xmas_k_stamina"
+    },
+    "ok": false,
+    "rows": 0,
+    "error": "NOT_FOUND"
+   },
+   {
+    "phase": "after",
+    "proc": "item.getItemWithCraftingRequirements",
+    "input": {
+     "id": "@item:xmas_k_draught"
+    },
+    "ok": false,
+    "rows": 0,
+    "error": "NOT_FOUND"
+   },
+   {
+    "phase": "after",
+    "proc": "item.getItemWithCraftingRequirements",
+    "input": {
+     "id": "@item:xmas_stocking"
+    },
+    "ok": false,
+    "rows": 0,
+    "error": "NOT_FOUND"
+   },
+   {
+    "phase": "after",
+    "proc": "item.getItemWithCraftingRequirements",
+    "input": {
+     "id": "@item:xmas_gift_box"
+    },
+    "ok": false,
+    "rows": 0,
+    "error": "NOT_FOUND"
+   },
+   {
+    "phase": "after",
+    "proc": "item.getItemWithCraftingRequirements",
+    "input": {
+     "id": "@item:xmas_stash"
+    },
+    "ok": false,
+    "rows": 0,
+    "error": "NOT_FOUND"
+   }
+  ]
+ }
+}
