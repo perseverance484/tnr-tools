@@ -219,6 +219,17 @@ CACHES = [
           ]),
 ]
 
+# Renderer keys newer than Forge's pinned key set (3314d122): Forge refuses them, but the live item.update schema
+# (read Dec 7 2026) accepts them on afterburn/damage/increasedamagegiven. They are stripped here and written back after
+# the create by a direct full-record item.update (FOLLOWUP), read back first.
+POST_PIN = ("animationOffsetY", "projectileScale", "projectileAnimation")
+FOLLOWUP = {}
+for it in ITEMS:
+    for i, e in enumerate(it["data"]["effects"]):
+        extra = {k: e.pop(k) for k in POST_PIN if k in e}
+        if extra:
+            FOLLOWUP.setdefault(it["srcId"], {})[i] = extra
+
 ALL = ITEMS + CACHES
 NOTE = ("Job 730: Christmas caches for the White Christmas Tree (sector 555). 9 new holiday items + Eggnog Rice Pudding "
         "(phase 1) and 3 weighted caches (phase 2), all created HIDDEN; they stay hidden until the event opens. "
@@ -228,6 +239,7 @@ if __name__ == "__main__":
     json.dump(upload_list(), open(os.path.join(ROOT, "state/xmas_upload/upload_list.json"), "w"), indent=1, ensure_ascii=False)
     m = {"_note": NOTE + (" GATE COPY: engine default image, never run." if GATE else ""), "dedupNames": True, "items": ALL,
          "capture": {"after": [{"proc": "item.getItemWithCraftingRequirements", "input": {"id": f"@item:{it['srcId']}"}} for it in ALL]}}
+    json.dump(FOLLOWUP, open(os.path.join(ROOT, "state/xmas_upload/art_followup.json"), "w"), indent=1)
     out = sys.argv[sys.argv.index("-o") + 1] if "-o" in sys.argv else os.path.join(ROOT, "push/730_xmas_caches_ut.json")
     json.dump(m, open(out, "w"), indent=1, ensure_ascii=False)
     print(f"wrote {out}: {len(ITEMS)} items, {len(CACHES)} caches")
