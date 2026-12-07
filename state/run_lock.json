@@ -1,11 +1,10 @@
 {
- "holder": "claude",
- "job": "731 xmas tree quests",
- "token": "2b8c7146b3a24a83852082a7a81e7221",
- "instance": null,
- "ttlMinutes": 30,
- "claimedAt": "2026-12-07T05:30:56.755Z",
- "heartbeatAt": "2026-12-07T05:30:56.755Z",
- "expiresAt": "2026-12-07T06:00:56.755Z",
- "note": "One game writer per account at a time (RUL-2026-11-07-133). Written only by forge/tools/run_lock.mjs or Forge; do not hand-edit."
+ "holder": null,
+ "token": null,
+ "job": null,
+ "releasedBy": "claude",
+ "releasedInstance": null,
+ "releasedJob": "731 xmas tree quests",
+ "releasedAt": "2026-12-07T05:37:39.096Z",
+ "note": "Free. Claim with node forge/tools/run_lock.mjs claim --holder NAME --job TEXT (RUL-2026-11-07-133)."
 }
