@@ -1,10 +1,11 @@
 {
- "holder": null,
- "token": null,
- "job": null,
- "releasedBy": "claude",
- "releasedInstance": null,
- "releasedJob": "push/730",
- "releasedAt": "2026-12-07T04:46:28.295Z",
- "note": "Free. Claim with node forge/tools/run_lock.mjs claim --holder NAME --job TEXT (RUL-2026-11-07-133)."
+ "holder": "claude",
+ "job": "push/730",
+ "token": "70462ffb51924b24b05710d3d1b145ff",
+ "instance": null,
+ "ttlMinutes": 60,
+ "claimedAt": "2026-12-07T04:47:38.962Z",
+ "heartbeatAt": "2026-12-07T04:47:38.962Z",
+ "expiresAt": "2026-12-07T05:47:38.962Z",
+ "note": "One game writer per account at a time (RUL-2026-11-07-133). Written only by forge/tools/run_lock.mjs or Forge; do not hand-edit."
 }
