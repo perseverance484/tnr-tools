@@ -1,10 +1,11 @@
 {
   "release": "Christmas caches (White Christmas Tree, sector 555)",
   "builtFrom": [
-    "harvests/inbox/tnr_results_1796619843263.json"
+    "harvests/inbox/tnr_results_1796619843263.json",
+    "harvests/inbox/tnr_results_1796621858573.json"
   ],
   "generatedAt": "2026-12-07",
-  "order": "unhide the 9 items first, then the 3 caches",
+  "order": "unhide the 9 items first, then the 3 caches, then the 2 tree quests (the tree already offers them at 50/35; The Naughty List still to build)",
   "lines": [
     {
       "entity": "item",
@@ -113,6 +114,24 @@
       "action": "unhide",
       "status": "stays hidden",
       "reason": "event not open (director, 2026-12-07: items and caches only)"
+    },
+    {
+      "entity": "quest",
+      "name": "Stocking Stuffers",
+      "srcId": "xt731_stocking",
+      "id": "HM45j6bI33q-gRzH7CZk6",
+      "action": "unhide",
+      "status": "stays hidden",
+      "reason": "event not open (director, 2026-12-07: attach both, hidden)"
+    },
+    {
+      "entity": "quest",
+      "name": "Snowball Fight",
+      "srcId": "xt731_snowball",
+      "id": "Pti8MxRT-LMQvLAKdJ08Z",
+      "action": "unhide",
+      "status": "stays hidden",
+      "reason": "event not open (director, 2026-12-07: attach both, hidden)"
     }
   ]
 }
