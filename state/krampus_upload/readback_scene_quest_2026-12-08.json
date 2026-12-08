@@ -1,0 +1,5 @@
+{"readAt":"2026-12-08T04:46Z",
+ "assets":{"P9zTgb2F0d9A06PPOaMLH":{"name":"Krampus Village Edge","type":"SCENE_BACKGROUND","image":"https://bbenpyo9uu.ufs.sh/f/0tzd8oDeiVIzcFmfK1UPdHh7Y96aCTrVbSFG1AXDBn25msqk","hidden":true,"folder":"ChristmasKrampus","frames":1,"speed":1,"licenseDetails":"TNR"},
+           "J26NlJbfCP8VAtYDZBbG8":{"name":"The Krampus","type":"SCENE_CHARACTER","image":"https://bbenpyo9uu.ufs.sh/f/0tzd8oDeiVIzq2kIM4yGHBWnEfy9zXxIDuiCmZjVOSv6RPLr","hidden":true,"folder":"ChristmasKrampus","frames":1,"speed":1,"licenseDetails":"TNR"}},
+ "quest":{"id":"WoBQPIeRiqjR4rp6Tl5Kx","hidden":true,"updatedAt":"2026-12-08T04:46:19.691Z","content.sceneBackground":"P9zTgb2F0d9A06PPOaMLH","content.sceneCharacters":["J26NlJbfCP8VAtYDZBbG8"],"objectives":{"d_ask":{"bg":"P9zTgb2F0d9A06PPOaMLH","chars":["J26NlJbfCP8VAtYDZBbG8"]},"b_krampus":{"bg":"P9zTgb2F0d9A06PPOaMLH","chars":[]},"r_lost":{"bg":"P9zTgb2F0d9A06PPOaMLH","chars":[]},"w_done":{"bg":"P9zTgb2F0d9A06PPOaMLH","chars":[]}},
+  "note":"Empty node sceneCharacters inherit the quest-level character (questScene.ts:14-16). Quest-level character is required for a visible save (quests.ts:887-901)."}}

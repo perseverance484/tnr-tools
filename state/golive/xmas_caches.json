@@ -4,10 +4,11 @@
     "harvests/inbox/tnr_results_1796619843263.json",
     "harvests/inbox/tnr_results_1796621858573.json",
     "harvests/inbox/tnr_results_1796703476787.json",
-    "harvests/inbox/tnr_results_1796704133096.json"
+    "harvests/inbox/tnr_results_1796704133096.json",
+    "state/krampus_upload/readback_scene_quest_2026-12-08.json"
   ],
   "generatedAt": "2026-12-08",
-  "order": "unhide the 9 items first, then the 3 caches, then Krampus' 4 jutsu and The Krampus, then the 3 tree quests (the tree already offers them at 50/35/15)",
+  "order": "unhide the 9 items first, then the 3 caches, then Krampus' 4 jutsu and The Krampus, then the 2 Krampus scene assets, then the 3 tree quests (the tree already offers them at 50/35/15)",
   "lines": [
     {
       "entity": "item",
@@ -116,6 +117,24 @@
       "action": "unhide",
       "status": "stays hidden",
       "reason": "event not open (director, 2026-12-07: items and caches only)"
+    },
+    {
+      "entity": "asset",
+      "name": "Krampus Village Edge",
+      "type": "SCENE_BACKGROUND",
+      "id": "P9zTgb2F0d9A06PPOaMLH",
+      "action": "unhide",
+      "status": "stays hidden",
+      "reason": "event not open (director 2026-12-08: fit the art, all still hidden)"
+    },
+    {
+      "entity": "asset",
+      "name": "The Krampus",
+      "type": "SCENE_CHARACTER",
+      "id": "J26NlJbfCP8VAtYDZBbG8",
+      "action": "unhide",
+      "status": "stays hidden",
+      "reason": "event not open (director 2026-12-08: fit the art, all still hidden)"
     },
     {
       "entity": "quest",

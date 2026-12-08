@@ -1554,6 +1554,28 @@
         },
         "pool": "push/733_tree_pool_upsert.json sent 2026-12-08 ~04:31 UTC under the run lock after a re-read (identical to placement_after_2026-12-07.json); read back: Stocking Stuffers 50, Snowball Fight 35, The Naughty List 15 (state/xmas_tree/placement_after_2026-12-08.json)"
       }
+    },
+    {
+      "id": "733c",
+      "manifest": null,
+      "what": "Krampus art fitted, all HIDDEN: avatar on The Krampus; icons on his 4 jutsu (unequip, edit image only, re-equip, law 18); new scene assets Krampus Village Edge (background) and The Krampus (scene figure); The Naughty List set to the new background on every node, scene figure at quest level and on the opening dialog",
+      "runner": "connector",
+      "status": "done",
+      "waitsFor": [],
+      "thread": "Christmas caches (cmsg_01HemWcQ2jhMimRupeBNzcGRP2MGzAuA14DkHqY2sUGNAZ)",
+      "build": "uploads: .github/workflows/krampus_upload.yml -> state/krampus_upload/uploaded.json; writes by connector under the run lock (released, commit fe092ef4)",
+      "result": {
+        "state": "VERIFIED by read-back 2026-12-08 ~04:46 UTC",
+        "readbacks": [
+          "state/krampus_upload/readback_ai_jutsu_2026-12-08.json",
+          "state/krampus_upload/readback_scene_quest_2026-12-08.json"
+        ],
+        "ids": {
+          "asset_scene_bg": "P9zTgb2F0d9A06PPOaMLH",
+          "asset_scene_char": "J26NlJbfCP8VAtYDZBbG8"
+        },
+        "notes": "AI rules unchanged (7, includeDefaultRules false); each jutsu update changed image only. Quest-level sceneCharacters set because quests.ts refuses a visible save without it."
+      }
     }
   ]
 }
