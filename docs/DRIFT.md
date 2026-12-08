@@ -1,6 +1,6 @@
-# DRIFT.md - upstream contract drift (2026-12-06)
+# DRIFT.md - upstream contract drift (2026-12-08)
 
-Upstream: studie-tech/TheNinjaRPG@b8adb217491b4f40f55f7c7893836230c0b57e24
+Upstream: studie-tech/TheNinjaRPG@b8b79c703feb71af4c41443800edd4e94f3a08b3
 
 Signal only. Nothing below is adopted until the structural diff gate passes.
 
@@ -87,6 +87,8 @@ ADDITIONS
   enum-member  AllObjectives.SimpleObjective.task  tower_defense_duty
   enum-member  AllObjectives.tag_usage_win.tagType  curse
   enum-member  AllObjectives.tag_usage_win.tagType  parry
+  enum-member  AllObjectives.tag_usage_win.tagType  puppet
+  enum-member  AllObjectives.tag_usage_win.tagType  swap
   enum-member  AllObjectives.win_card_duel.reward_mastery_rank  ADEPT
   enum-member  AllObjectives.win_card_duel.reward_mastery_rank  LEGENDARY
   enum-member  AllObjectives.win_card_duel.reward_mastery_rank  MASTER
@@ -129,9 +131,7 @@ ADDITIONS
   enum-member  AllObjectives.win_chakra_storm.sectorType  current_sector
   enum-member  AllObjectives.win_chakra_storm.sectorType  enemy_village
   enum-member  AllObjectives.win_chakra_storm.sectorType  from_list
-  enum-member  AllObjectives.win_chakra_storm.sectorType  random
-  enum-member  AllObjectives.win_chakra_storm.sectorType  specific
-  ... 772 more
+  ... 774 more
 
 BREAKING: 4516 change(s) - DO NOT ADOPT (exit 1)
 == 45d_DATA_entity_schemas ==
@@ -304,7 +304,7 @@ ADDITIONS
   const-member  CARAVAN_ENCOUNTER_STATUSES  STARTING
   const-member  CARAVAN_ENCOUNTER_TYPES  AMBUSH
   const-member  CARAVAN_ENCOUNTER_TYPES  INTERCEPTION
-  ... 329 more
+  ... 409 more
 
 BREAKING: 258 change(s) - DO NOT ADOPT (exit 1)
 ~~~
