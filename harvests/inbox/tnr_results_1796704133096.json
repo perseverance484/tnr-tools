@@ -1,0 +1,274 @@
+{
+ "builder": "forge-mcp",
+ "at": "2026-12-08T04:28:53.096Z",
+ "cfg": "forge",
+ "checks": null,
+ "state": "INCOMPLETE",
+ "outcome": "unverified",
+ "postflight": {
+  "match": 1,
+  "diff": 1,
+  "unverified": 0,
+  "failed": 0,
+  "skipped": 0,
+  "unresolved": 1
+ },
+ "entries": [
+  {
+   "name": "The Naughty List",
+   "srcId": "kr732_quest",
+   "entity": "quest",
+   "slot": "create",
+   "op": "create",
+   "state": "ok",
+   "forgeState": "VERIFIED",
+   "phase": "verify",
+   "detail": "",
+   "verdict": "match",
+   "asserted": {
+    "ok": 21,
+    "fail": []
+   },
+   "diffs": [],
+   "id": "WoBQPIeRiqjR4rp6Tl5Kx"
+  },
+  {
+   "name": "The Krampus",
+   "srcId": "kr732_ai_krampus",
+   "entity": "ai",
+   "slot": "edit",
+   "op": "update",
+   "state": "ok",
+   "forgeState": "CONFIRMED",
+   "phase": "verify",
+   "detail": "",
+   "verdict": "drift",
+   "asserted": {
+    "ok": 22,
+    "fail": [
+     {
+      "k": "strength",
+      "c": "mismatch",
+      "d": [
+       "sent 100  live 356154.99"
+      ]
+     },
+     {
+      "k": "intelligence",
+      "c": "mismatch",
+      "d": [
+       "sent 100  live 356154.99"
+      ]
+     },
+     {
+      "k": "willpower",
+      "c": "mismatch",
+      "d": [
+       "sent 100  live 356154.99"
+      ]
+     },
+     {
+      "k": "speed",
+      "c": "mismatch",
+      "d": [
+       "sent 100  live 356154.99"
+      ]
+     },
+     {
+      "k": "offence",
+      "c": "mismatch",
+      "d": [
+       "sent 100  live 356154.99"
+      ]
+     },
+     {
+      "k": "defence",
+      "c": "mismatch",
+      "d": [
+       "sent 100  live 356154.99"
+      ]
+     }
+    ]
+   },
+   "diffs": [
+    {
+     "key": "strength",
+     "sent": 100,
+     "live": 356154.99
+    },
+    {
+     "key": "intelligence",
+     "sent": 100,
+     "live": 356154.99
+    },
+    {
+     "key": "willpower",
+     "sent": 100,
+     "live": 356154.99
+    },
+    {
+     "key": "speed",
+     "sent": 100,
+     "live": 356154.99
+    },
+    {
+     "key": "offence",
+     "sent": 100,
+     "live": 356154.99
+    },
+    {
+     "key": "defence",
+     "sent": 100,
+     "live": 356154.99
+    }
+   ],
+   "id": "ekxO2D4qhJZ2N0o8TKzVU"
+  }
+ ],
+ "captures": [],
+ "idmap": {
+  "kr732_ai_krampus": "ekxO2D4qhJZ2N0o8TKzVU",
+  "kr732_quest": "WoBQPIeRiqjR4rp6Tl5Kx"
+ },
+ "journal": {
+  "v": 1,
+  "jobId": "733-mxe73w6q",
+  "manifestPath": "push/733b_krampus_ai_quest.json",
+  "manifestNumber": 733,
+  "manifestHash": "cd600bee",
+  "startedAt": "2026-12-08T04:24:52.661Z",
+  "updatedAt": "2026-12-08T04:28:53.092Z",
+  "state": "INCOMPLETE",
+  "pause": null,
+  "items": [
+   {
+    "idx": 0,
+    "entity": "quest",
+    "op": "create",
+    "name": "The Naughty List",
+    "srcId": "kr732_quest",
+    "targetId": null,
+    "payloadHash": "1a84427a",
+    "state": "VERIFIED",
+    "phase": "verify",
+    "entityId": "WoBQPIeRiqjR4rp6Tl5Kx",
+    "snapshotKey": "tnr_forge_snap_v1:733-mxe73w6q:quest",
+    "sentAt": "2026-12-08T04:25:27.625Z",
+    "createSentAt": "2026-12-08T04:25:07.352Z",
+    "confirmedAt": "2026-12-08T04:25:48.455Z",
+    "verifiedAt": "2026-12-08T04:26:05.723Z",
+    "error": null,
+    "attempt": 2,
+    "asserted": [
+     "name",
+     "description",
+     "image",
+     "questType",
+     "questRank",
+     "successDescription",
+     "retryDelay",
+     "attemptDelay",
+     "consecutiveObjectives",
+     "hidden",
+     "requiredLevel",
+     "maxLevel",
+     "maxAttempts",
+     "maxCompletes",
+     "prerequisiteQuestId",
+     "tierLevel",
+     "requiredVillage",
+     "requiredBloodlineId",
+     "startsAt",
+     "endsAt",
+     "content"
+    ],
+    "diffs": [],
+    "verify": "match"
+   },
+   {
+    "idx": 1,
+    "entity": "ai",
+    "op": "update",
+    "name": "The Krampus",
+    "srcId": "kr732_ai_krampus",
+    "targetId": "ekxO2D4qhJZ2N0o8TKzVU",
+    "payloadHash": "aad3bc1f",
+    "state": "CONFIRMED",
+    "phase": "verify",
+    "entityId": "ekxO2D4qhJZ2N0o8TKzVU",
+    "snapshotKey": null,
+    "sentAt": "2026-12-08T04:27:37.111Z",
+    "createSentAt": null,
+    "confirmedAt": "2026-12-08T04:27:47.552Z",
+    "verifiedAt": null,
+    "error": null,
+    "attempt": 3,
+    "asserted": [
+     "username",
+     "level",
+     "rank",
+     "regeneration",
+     "poolsMultiplier",
+     "statsMultiplier",
+     "isSummon",
+     "hidden",
+     "primaryElement",
+     "secondaryElement",
+     "jutsus",
+     "rules",
+     "includeDefaultRules",
+     "strength",
+     "intelligence",
+     "willpower",
+     "speed",
+     "ninjutsuMastery",
+     "genjutsuMastery",
+     "taijutsuMastery",
+     "bukijutsuMastery",
+     "bloodlineMastery",
+     "sageMastery",
+     "offence",
+     "defence",
+     "preferredGeneral1",
+     "preferredGeneral2",
+     "gender"
+    ],
+    "aiProfileId": "skZGH4GPTQ6VItjJzGqDy",
+    "assertedRules": true,
+    "diffs": [
+     {
+      "key": "strength",
+      "sent": 100,
+      "live": 356154.99
+     },
+     {
+      "key": "intelligence",
+      "sent": 100,
+      "live": 356154.99
+     },
+     {
+      "key": "willpower",
+      "sent": 100,
+      "live": 356154.99
+     },
+     {
+      "key": "speed",
+      "sent": 100,
+      "live": 356154.99
+     },
+     {
+      "key": "offence",
+      "sent": 100,
+      "live": 356154.99
+     },
+     {
+      "key": "defence",
+      "sent": 100,
+      "live": 356154.99
+     }
+    ],
+    "verify": "drift"
+   }
+  ]
+ }
+}

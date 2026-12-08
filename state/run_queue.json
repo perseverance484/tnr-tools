@@ -1502,6 +1502,58 @@
         "pool": "push/731_tree_pool_upsert.json sent 2026-12-07 under the run lock after a re-read (pool was []); read back: Stocking Stuffers 50, Snowball Fight 35 (state/xmas_tree/placement_after_2026-12-07.json)",
         "note": "Director go 2026-12-07 05:30 UTC ('Yes, attach both'). quests.getAllNames was asked twice by the runner; the second answer reused the first read from a minute before (no transcript in this session). Naughty List (15) still to build."
       }
+    },
+    {
+      "id": "732",
+      "manifest": "push/732_krampus_jutsu.json",
+      "what": "Krampus' 4 AI jutsu (Rattling Chains, Into the Sack, Checking It Twice, Coal for the Naughty), created HIDDEN",
+      "runner": "connector",
+      "status": "done",
+      "waitsFor": [],
+      "thread": "Christmas caches (cmsg_01HemWcQ2jhMimRupeBNzcGRP2MGzAuA14DkHqY2sUGNAZ)",
+      "build": "python3 push/732_krampus.gen.py",
+      "note": "Coordinator relay 2026-12-08 04:09 UTC: 'Build Krampus. Do we need visual assets?' Default icons; art still to make.",
+      "result": {
+        "bundle": "harvests/inbox/tnr_results_1796703476787.json",
+        "state": "DONE, 4 VERIFIED (all hidden)",
+        "ids": {
+          "rattling_chains": "ldS5MK8D_W3FPXpTlmtZq",
+          "into_the_sack": "ajXDm38hZYYK5Q94eG_kb",
+          "checking_it_twice": "V2awOY1zc7x-TS20FYh7T",
+          "coal_for_the_naughty": "ew5JobB3XyWD8T0hd4myO"
+        }
+      }
+    },
+    {
+      "id": "733",
+      "manifest": "push/733_krampus_ai_quest.json",
+      "what": "Krampus AI + The Naughty List quest (first attempt)",
+      "runner": "connector",
+      "status": "abandoned",
+      "waitsFor": [],
+      "thread": "Christmas caches (cmsg_01HemWcQ2jhMimRupeBNzcGRP2MGzAuA14DkHqY2sUGNAZ)",
+      "note": "The AI create made blank record ekxO2D4qhJZ2N0o8TKzVU, then updateAi was refused 'Username already taken': 'Krampus' is a player's username (KRAMPUS, level 4; profile.searchUsers 2026-12-08). Runner stopped before the quest was sent. Do not resume; 733b finished it."
+    },
+    {
+      "id": "733b",
+      "manifest": "push/733b_krampus_ai_quest.json",
+      "what": "Krampus AI renamed 'The Krampus' (edit of ekxO2D4qhJZ2N0o8TKzVU, so no second AI) + The Naughty List quest (level 70-100, weekly, reward Krampus' Secret Stash), all HIDDEN; then The Naughty List attached to the White Christmas Tree at 15 (push/733_tree_pool_upsert.json)",
+      "runner": "connector",
+      "status": "done",
+      "waitsFor": [],
+      "thread": "Christmas caches (cmsg_01HemWcQ2jhMimRupeBNzcGRP2MGzAuA14DkHqY2sUGNAZ)",
+      "build": "python3 push/732_krampus.gen.py --ids harvests/inbox/tnr_results_1796703476787.json --resume-ai ekxO2D4qhJZ2N0o8TKzVU; after: python3 push/732_krampus.gen.py attach --naughty <quest id>",
+      "result": {
+        "bundle": "harvests/inbox/tnr_results_1796704133096.json",
+        "job": "733-mxe73w6q",
+        "state": "INCOMPLETE: quest VERIFIED; AI CONFIRMED, its only drift the 6 stats (sent 100 each, live 356154.99 each), which is scaleUserStats re-normalising ratio weights from level (law 15/71), expected",
+        "ids": {
+          "ai_the_krampus": "ekxO2D4qhJZ2N0o8TKzVU",
+          "ai_profile": "skZGH4GPTQ6VItjJzGqDy",
+          "the_naughty_list": "WoBQPIeRiqjR4rp6Tl5Kx"
+        },
+        "pool": "push/733_tree_pool_upsert.json sent 2026-12-08 ~04:31 UTC under the run lock after a re-read (identical to placement_after_2026-12-07.json); read back: Stocking Stuffers 50, Snowball Fight 35, The Naughty List 15 (state/xmas_tree/placement_after_2026-12-08.json)"
+      }
     }
   ]
 }
