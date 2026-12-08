@@ -1,0 +1,9 @@
+{
+ "manifest": "push/733_krampus_ai_quest.json",
+ "ruling": "RUL-2026-10-25-009",
+ "reason": "validate.py law 14 / L05 demands preferredStat on an AI create; the game's AI schema no longer has preferredStat (removed upstream) and Forge refuses the key",
+ "sha256": "49e2b0cbde93ac0b7ba38575cb0da504f45b84e4d98a015e21c3930d9b61761f",
+ "accepted": [
+  "ERROR  [ai:Krampus]: law 14: AI create missing required field 'preferredStat' (builder lint L05 rejects this)"
+ ]
+}

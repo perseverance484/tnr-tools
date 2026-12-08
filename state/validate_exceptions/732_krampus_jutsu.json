@@ -1,0 +1,11 @@
+{
+ "manifest": "push/732_krampus_jutsu.json",
+ "ruling": "Director's freeze and go for Krampus, 2026-12-08 04:09 UTC ('Build Krampus'). Contract-pin gaps only, listed so the run is not blocked.",
+ "reason": "(1) Law 6 (power caps at 100 per row) does not hold for damage at the game pin: validators/combat.ts DamageTag takes PowerAttributes, power min 0 with no max (2544f85), and the live jutsu.update schema (getEndpointSchema 2026-12-08) gives damage power minimum 0 and no maximum. Into the Sack's 240 is the sim-tested number. (2) Law 4 / L06: the live jutsu.update damage variant has generalTypes and no statTypes (same read, and push/622 ran this shape); the generator strips statTypes after construction. The law text needs the law-reconciliation pass (Lane A, not done here).",
+ "sha256": "92fe9e6c0b3aa36d896d359d82cbca3d6349d78db5a5ccb0cdcefcc5719887f9",
+ "accepted": [
+  "ERROR  [jutsu:Into the Sack]: law 6: effect 'damage' power 240 exceeds the cap of 100 (rows are rounded down)",
+  "ERROR  [jutsu:Into the Sack]: law 4: formula effect 'damage' requires BOTH statTypes AND generalTypes; an empty one silently zeroes the damage",
+  "ERROR  [jutsu:Coal for the Naughty]: law 4: formula effect 'damage' requires BOTH statTypes AND generalTypes; an empty one silently zeroes the damage"
+ ]
+}
