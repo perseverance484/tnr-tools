@@ -1,10 +1,11 @@
 {
- "holder": null,
- "token": null,
- "job": null,
- "releasedBy": "claude",
- "releasedInstance": null,
- "releasedJob": "Krampus art fit (avatar, 4 jutsu icons, scene assets, Naughty List scenes)",
- "releasedAt": "2026-12-08T04:46:25.365Z",
- "note": "Free. Claim with node forge/tools/run_lock.mjs claim --holder NAME --job TEXT (RUL-2026-11-07-133)."
+ "holder": "player",
+ "job": "jutsu engine",
+ "token": "3fc8ac8e7ee547cd835885824b5dca23",
+ "instance": null,
+ "ttlMinutes": 15,
+ "claimedAt": "2026-12-08T05:22:06.181Z",
+ "heartbeatAt": "2026-12-08T05:22:06.181Z",
+ "expiresAt": "2026-12-08T05:37:06.181Z",
+ "note": "One game writer per account at a time (RUL-2026-11-07-133). Written only by forge/tools/run_lock.mjs or Forge; do not hand-edit."
 }
