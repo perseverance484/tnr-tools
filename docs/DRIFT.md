@@ -1,6 +1,6 @@
-# DRIFT.md - upstream contract drift (2026-12-08)
+# DRIFT.md - upstream contract drift (2026-12-09)
 
-Upstream: studie-tech/TheNinjaRPG@b8b79c703feb71af4c41443800edd4e94f3a08b3
+Upstream: studie-tech/TheNinjaRPG@efecdde62df7a1c9982ec85e263b84e8e5b5c9f0
 
 Signal only. Nothing below is adopted until the structural diff gate passes.
 
@@ -282,6 +282,15 @@ ADDITIONS
   const-member  BANDIT_RANKS  BANDIT CHIEF
   const-member  BANDIT_RANKS  HIGHWAYMAN
   const-member  BANDIT_RANKS  MARAUDER
+  const-member  BATTLE_SFX_ASSET_IDS  ID_SFX_CLEANSE
+  const-member  BATTLE_SFX_ASSET_IDS  ID_SFX_CLEAR
+  const-member  BATTLE_SFX_ASSET_IDS  ID_SFX_HEAL
+  const-member  BATTLE_SFX_ASSET_IDS  ID_SFX_HIT
+  const-member  BATTLE_SFX_ASSET_IDS  ID_SFX_MOVE
+  const-member  BATTLE_SFX_ASSET_IDS  ID_SFX_SMOKE
+  const-member  BATTLE_TEXTURE_ASSET_IDS  ID_ANIMATION_HEAL
+  const-member  BATTLE_TEXTURE_ASSET_IDS  ID_ANIMATION_HIT
+  const-member  BATTLE_TEXTURE_ASSET_IDS  ID_ANIMATION_SMOKE
   const-member  BULK_SELL_WARN_RARITIES  EPIC
   const-member  BULK_SELL_WARN_RARITIES  LEGENDARY
   const-member  BULK_SELL_WARN_RARITIES  RARE
@@ -295,16 +304,7 @@ ADDITIONS
   const-member  BossFightBattleTypes  HUNTING
   const-member  BossFightBattleTypes  OVERWORLD
   const-member  BossFightBattleTypes  QUEST
-  const-member  BossFightBattleTypes  RANDOM_ENCOUNTER
-  const-member  CARAVAN_DISCOVERY_KINDS  LOCATION
-  const-member  CARAVAN_DISCOVERY_KINDS  ROUTE
-  const-member  CARAVAN_ENCOUNTER_STATUSES  FIGHTING
-  const-member  CARAVAN_ENCOUNTER_STATUSES  PENDING
-  const-member  CARAVAN_ENCOUNTER_STATUSES  RESOLVED
-  const-member  CARAVAN_ENCOUNTER_STATUSES  STARTING
-  const-member  CARAVAN_ENCOUNTER_TYPES  AMBUSH
-  const-member  CARAVAN_ENCOUNTER_TYPES  INTERCEPTION
-  ... 409 more
+  ... 418 more
 
 BREAKING: 258 change(s) - DO NOT ADOPT (exit 1)
 ~~~
