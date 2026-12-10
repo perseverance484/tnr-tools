@@ -1,10 +1,11 @@
 {
- "holder": null,
- "token": null,
- "job": null,
- "releasedBy": "claude",
- "releasedInstance": "/mnt/project-files/tnr/pyramids/run_state/699ut",
- "releasedJob": "699-ut Ten Anchors art (resume 4)",
- "releasedAt": "2026-12-10T01:59:57.917Z",
- "note": "Free. Claim with node forge/tools/run_lock.mjs claim --holder NAME --job TEXT (RUL-2026-11-07-133)."
+ "holder": "claude",
+ "job": "699 Cave Goblin avatar re-send",
+ "token": "86bcb11dd11f433a8fb2f6e661b94c34",
+ "instance": "/mnt/project-files/tnr/pyramids/run_state/699ut",
+ "ttlMinutes": 30,
+ "claimedAt": "2026-12-10T02:00:47.899Z",
+ "heartbeatAt": "2026-12-10T02:00:47.899Z",
+ "expiresAt": "2026-12-10T02:30:47.899Z",
+ "note": "One game writer per account at a time (RUL-2026-11-07-133). Written only by forge/tools/run_lock.mjs or Forge; do not hand-edit."
 }
