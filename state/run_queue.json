@@ -1450,14 +1450,15 @@
     },
     {
       "runner": "connector (direct calls from fresh full reads; no session transcript in this container, as row 631)",
-      "status": "running",
+      "status": "done",
       "waitsFor": [],
       "thread": "Ghost Ship pyramids to special quests (cmsg_01HemWcQ2jhMimRupeBNzcGR4HmzA5PYhYTiinCBi2GUKw)",
       "id": "731",
       "manifest": "push/731_ghost_ship_special_quests.json (cut at the sitting)",
       "what": "25 Skyglass pyramids become special quests started by using their chart (in place); steeping dropped (Core Rot option C, his pick); both steep quests hidden",
       "build": "python3 push/ghost_ship_special.gen.py --live DIR",
-      "note": "dauntless 2026-12-10 02:29Z asked for the change. Hidden build only: no live write until his pick and go. Open runs pause on edit and can only be abandoned (chart lost); run at a quiet hour. 2026-12-10 02:49Z his go: \"Drop steeping. Proceed\"."
+      "note": "dauntless 2026-12-10 02:29Z asked for the change. Hidden build only: no live write until his pick and go. Open runs pause on edit and can only be abandoned (chart lost); run at a quiet hour. 2026-12-10 02:49Z his go: \"Drop steeping. Proceed\". 2026-12-10 20:47Z his go: \"Go live on the ghost ship change\"; ran 20:49-21:17Z.",
+      "result": "harvests/inbox/2026-12-10_push731_ghost_ship_special_quests.json: 25/25 pairs + 2 steep quests hidden, VERIFIED (2026-12-10 21:17Z)"
     }
   ]
 }

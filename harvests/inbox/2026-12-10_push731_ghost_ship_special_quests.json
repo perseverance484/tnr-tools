@@ -1,0 +1,240 @@
+{
+ "job": "push/731",
+ "what": "25 Ghost Ship (Skyglass) chart pyramids become special quests started by using their chart; steeping dropped (Core Rot option C); both steep quests hidden",
+ "source": "connector, direct full-record calls (director go 2026-12-10 20:47Z: 'Go live on the ghost ship change'; Core Rot pick 02:49Z: 'Drop steeping. Proceed')",
+ "at": "2026-12-10T21:17:00Z",
+ "lock": "claude, push/731, claimed 20:47Z",
+ "method": "per pair: item.get + quests.get full; item.update full record (itemType CONSUMABLE, destroyOnUse true, one noncombatquest effect -> run quest, 'Use it' line); quests.update full record (questType special, content.isolated false, chart group removed from entryItems); server diff checked to show only those fields; read back.",
+ "pairs": 25,
+ "hidden": [
+  "4-17vMCMer_Zzjcc9xNa6",
+  "BJS92SXdrLa213PgnGs0V"
+ ],
+ "writes": [
+  {
+   "run": "The Broken Stern",
+   "quest_id": "BDUY4nScGzYiZoHGkmkxP",
+   "item_id": "KR5-rVmqtAWeMzpE52aE7",
+   "item_diff": "itemType CONSUMABLE, destroyOnUse true, effects+1 (noncombatquest), description +use line",
+   "quest_diff": "questType special, isolated false, entryItems emptied",
+   "readback": "special/false/[]/10 obj; item CONSUMABLE effect->quest; q 20:48:05Z i 20:47:43Z"
+  },
+  {
+   "run": "The Split Hold",
+   "quest_id": "ktVUByCZUfREmWYsvPtzQ",
+   "item_id": "I09yVwwnSQK8YE2vkdl1l",
+   "item_diff": "itemType CONSUMABLE, destroyOnUse true, effects+1 (noncombatquest), description +use line",
+   "quest_diff": "questType special, isolated false, entryItems emptied",
+   "readback": "server diff exact"
+  },
+  {
+   "run": "The Drowned Cradle",
+   "quest_id": "pCFFWT8ZNDMfXCrvR-0hk",
+   "item_id": "oQcPHpr0sqmWHfaJPR4T_",
+   "item_diff": "itemType CONSUMABLE, destroyOnUse true, effects+1 (noncombatquest), description +use line",
+   "quest_diff": "questType special, isolated false, entryItems emptied",
+   "readback": "special/false/[]/8 obj, hidden false; item CONSUMABLE effect->quest; q 2026-12-10T20:49:39.307Z i 2026-12-10T20:49:20.514Z"
+  },
+  {
+   "run": "The Flooded Stores",
+   "quest_id": "-_1MdlGp-gxdiWKb6Bf3V",
+   "item_id": "FuQzaFNlpyOUGlO5BtjyX",
+   "item_diff": "item diff OK: Added effects.0; Updated description, destroyOnUse, itemType",
+   "quest_diff": "quest diff OK: questType, content.isolated, content.entryItems only",
+   "readback": "readback OK: special, hidden=false, isolated=false, entryItems=[], 12 objectives; item CONSUMABLE destroyOnUse=true noncombatquest->quest, preventBattleUsage=true; quest updatedAt 2026-12-10T20:49:43.384Z item updatedAt 2026-12-10T20:49:19.688Z"
+  },
+  {
+   "run": "The Night Watch",
+   "quest_id": "dnzL-bDrAEVXrKB5xariu",
+   "item_id": "yE8TwzygWZSNoZD5x97rW",
+   "item_diff": "itemType CONSUMABLE, destroyOnUse true, effects+1 (noncombatquest), description +use line",
+   "quest_diff": "questType special, isolated false, entryItems emptied",
+   "readback": "special/false/[]/11 obj, hidden false; item CONSUMABLE effect->quest; q 2026-12-10T20:50:12.777Z i 2026-12-10T20:49:49.925Z"
+  },
+  {
+   "run": "The Low Tide Run",
+   "quest_id": "pFQBaJxU_8RSvSi4Kir1Z",
+   "item_id": "H1s2IwtZ5JqgPEoJ55IVj",
+   "item_diff": "itemType CONSUMABLE, destroyOnUse true, effects+1 (noncombatquest), description +use line",
+   "quest_diff": "questType special, isolated false, entryItems emptied",
+   "readback": "special/false/[]/8 obj, hidden false; item CONSUMABLE effect->quest; q 2026-12-10T20:50:43.264Z i 2026-12-10T20:50:25.082Z"
+  },
+  {
+   "run": "The Quarantined Archive",
+   "quest_id": "-bZ_ZoI6yrUJ_LKT9R5zm",
+   "item_id": "cRZT41zm5vhPTQwwn8vtv",
+   "item_diff": "item diff OK: Added effects.0; Updated description, destroyOnUse, itemType (chart name: Chart of the Quarantined Archive; isEventItem true)",
+   "quest_diff": "quest diff OK: questType, content.isolated, content.entryItems only",
+   "readback": "readback OK: special, hidden=false, isolated=false, entryItems=[], 42 objectives; item CONSUMABLE destroyOnUse=true noncombatquest->quest, preventBattleUsage=true; quest updatedAt 2026-12-10T20:51:09.121Z item updatedAt 2026-12-10T20:49:57.061Z"
+  },
+  {
+   "run": "The Rotted Galley",
+   "quest_id": "x7ByC_5ssbpibxTB60Ag1",
+   "item_id": "rztQVUjxTLRpyEPb3yrr6",
+   "item_diff": "itemType CONSUMABLE, destroyOnUse true, effects+1 (noncombatquest), description +use line",
+   "quest_diff": "questType special, isolated false, entryItems emptied",
+   "readback": "special/false/[]/8 obj, hidden false; item CONSUMABLE effect->quest; q 2026-12-10T20:51:11.624Z i 2026-12-10T20:50:54.397Z"
+  },
+  {
+   "run": "The Spoiled Hold",
+   "quest_id": "iRMyb0WN_ip--EDbvAgLc",
+   "item_id": "7tC2tkIuOJpMZ_YkMYDKv",
+   "item_diff": "item diff OK: Added effects.0; Updated description (EXTRA ending, Core Rot x2), destroyOnUse, itemType",
+   "quest_diff": "quest diff OK: questType, content.isolated, content.entryItems (chart group removed; Core Rot group KuqLeFB12BdB-0s5O1udk number 2 kept)",
+   "readback": "readback OK: special, hidden=false, isolated=false, entryItems=[Core Rot x2], 13 objectives; item CONSUMABLE destroyOnUse=true noncombatquest->quest, preventBattleUsage=true; quest updatedAt 2026-12-10T20:51:52.488Z item updatedAt 2026-12-10T20:51:23.073Z"
+  },
+  {
+   "run": "The Buried Cache",
+   "quest_id": "CgwAVCyZLgNQtEnqgLxxv",
+   "item_id": "nbLC37UzBamthKXvZsgQB",
+   "item_diff": "itemType CONSUMABLE, destroyOnUse true, effects+1 (noncombatquest), description +use line",
+   "quest_diff": "questType special, isolated false, entryItems emptied",
+   "readback": "special/false/[]/17 obj, hidden false; item CONSUMABLE effect->quest; q 2026-12-10T20:51:54.787Z i 2026-12-10T20:51:21.820Z"
+  },
+  {
+   "run": "The Captain's Watch",
+   "quest_id": "liljq0yVXWTSna4X6dZE1",
+   "item_id": "aHFNuo5RkKpDcaOBLIKiu",
+   "item_diff": "item diff OK: Added effects.0; Updated description, destroyOnUse, itemType (chart name: Chart of the Captain's Watch; isEventItem true)",
+   "quest_diff": "quest diff OK: questType, content.isolated, content.entryItems only",
+   "readback": "readback OK: special, hidden=false, isolated=false, entryItems=[], 44 objectives; item CONSUMABLE destroyOnUse=true noncombatquest->quest, preventBattleUsage=true; quest updatedAt 2026-12-10T20:53:37.622Z item updatedAt 2026-12-10T20:52:05.509Z"
+  },
+  {
+   "run": "The Drowned Foundry",
+   "quest_id": "UGHSuhi83C3wRtH3FD4Eu",
+   "item_id": "pY-0O5Gs2n89pf0kYb5J2",
+   "item_diff": "item diff OK: Added effects.0; Updated description, destroyOnUse, itemType",
+   "quest_diff": "quest diff OK: questType, content.isolated, content.entryItems only",
+   "readback": "readback OK: special, hidden=false, isolated=false, entryItems=[], 12 objectives; item CONSUMABLE destroyOnUse=true noncombatquest->quest, preventBattleUsage=true; quest updatedAt 2026-12-10T20:54:13.707Z item updatedAt 2026-12-10T20:53:48.816Z"
+  },
+  {
+   "run": "The Bone Store",
+   "quest_id": "ww_baSsbBet0mx7MK52yI",
+   "item_id": "uu6ETQimuBJ69jwr76IIi",
+   "item_diff": "Added effects.0 (noncombatquest->ww_baSsbBet0mx7MK52yI); Updated description, destroyOnUse true, itemType CONSUMABLE",
+   "quest_diff": "Updated questType special, content.isolated false, content.entryItems [] (Deleted content.entryItems.{})",
+   "readback": "quest: special, hidden false, isolated false, entryItems [], 55 objectives, updatedAt 2026-12-10T20:56:46.717Z; item: CONSUMABLE, destroyOnUse true, effects [noncombatquest ww_baSsbBet0mx7MK52yI], preventBattleUsage true, updatedAt 2026-12-10T20:54:49.768Z"
+  },
+  {
+   "run": "The Mother of Echoes",
+   "quest_id": "IBPNwhAzlAJPXoeEnp8gW",
+   "item_id": "4UNvgWIDGD9QpNVtLr1aM",
+   "item_diff": "Added effects.0 (noncombatquest->IBPNwhAzlAJPXoeEnp8gW); Updated description (EXTRA ending: also takes Keel, Tide, Ledger), destroyOnUse true, itemType CONSUMABLE",
+   "quest_diff": "Updated questType special, content.isolated false, content.entryItems (Crown group removed; Keel, Tide, Ledger kept in order; diff shows entryItems.1/.2 shifted)",
+   "readback": "quest: special, hidden false, isolated false, entryItems [Keel x1, Tide x1, Ledger x1], 10 objectives, updatedAt 2026-12-10T20:57:22.739Z; item: CONSUMABLE, destroyOnUse true, effects [noncombatquest IBPNwhAzlAJPXoeEnp8gW], preventBattleUsage true, updatedAt 2026-12-10T20:57:00.978Z"
+  },
+  {
+   "run": "The Glass Nursery",
+   "quest_id": "F2eGqpysfQ02E6pXvKqJJ",
+   "item_id": "VuTcs22ieSdQY0cEu8Fyt",
+   "item_diff": "Added effects.0 (noncombatquest->F2eGqpysfQ02E6pXvKqJJ); Updated description, destroyOnUse true, itemType CONSUMABLE",
+   "quest_diff": "Updated questType special, content.isolated false, content.entryItems [] (Deleted content.entryItems.{})",
+   "readback": "quest: special, hidden false, isolated false, entryItems [], 8 objectives, updatedAt 2026-12-10T20:57:52.116Z; item: CONSUMABLE, destroyOnUse true, effects [noncombatquest F2eGqpysfQ02E6pXvKqJJ], preventBattleUsage true, updatedAt 2026-12-10T20:57:33.413Z"
+  },
+  {
+   "run": "The Trophy Hold",
+   "quest_id": "0_wTZMTqvxM-gvl_s1s7c",
+   "item_id": "JvrytTOdR1voVCoo3fckK",
+   "item_diff": "item diff OK: Added effects.0; Updated description, destroyOnUse, itemType",
+   "quest_diff": "quest diff OK: questType, content.isolated, content.entryItems only",
+   "readback": "readback OK: special, hidden=false, isolated=false, entryItems=[], 77 objectives; item CONSUMABLE destroyOnUse=true noncombatquest->quest, preventBattleUsage=true; quest updatedAt 2026-12-10T20:58:12.220Z item updatedAt 2026-12-10T20:54:49.508Z"
+  },
+  {
+   "run": "Crownhold",
+   "quest_id": "fqqpkcp_L4oOsC6yyodlk",
+   "item_id": "jCJv4N3JSiihuqnK0jJ7t",
+   "item_diff": "item diff OK: Added effects.0 (noncombatquest Starts Crownhold); Updated description, destroyOnUse, itemType",
+   "quest_diff": "quest diff OK: Deleted+Updated content.entryItems; Updated questType special, content.isolated false",
+   "readback": "readback OK: quest special, hidden false, isolated false, entryItems [], 82 objectives (rest of record identical to pre-edit read), quest updatedAt 2026-12-10T21:00:34.199Z; item CONSUMABLE, destroyOnUse true, effect noncombatquest->fqqpkcp_L4oOsC6yyodlk, preventBattleUsage true, item updatedAt 2026-12-10T20:58:05.522Z"
+  },
+  {
+   "run": "The Overgrown Stores",
+   "quest_id": "5y9wAYELSdNa8Jgim1sgD",
+   "item_id": "nLG6TK48xlyZ_t9R28QsY",
+   "item_diff": "item diff OK: Added effects.0; Updated description, destroyOnUse, itemType",
+   "quest_diff": "quest diff OK: questType, content.isolated, content.entryItems only",
+   "readback": "readback OK: special, hidden=false, isolated=false, entryItems=[], 76 objectives identical to pre-read; item CONSUMABLE destroyOnUse=true noncombatquest->quest, preventBattleUsage=true; quest updatedAt 2026-12-10T21:01:24.375Z item updatedAt 2026-12-10T20:58:28.094Z"
+  },
+  {
+   "run": "The Ore Vault",
+   "quest_id": "C1JPScsgSMcVXQUfuFgcs",
+   "item_id": "9j4IErGW1gmZ-5FNjZMEQ",
+   "item_diff": "item diff OK: Added effects.0; Updated description, destroyOnUse, itemType",
+   "quest_diff": "quest diff OK: questType, content.isolated, content.entryItems only",
+   "readback": "readback OK: special, hidden=false, isolated=false, entryItems=[], 75 objectives identical to pre-read; item CONSUMABLE destroyOnUse=true noncombatquest->quest, preventBattleUsage=true; quest updatedAt 2026-12-10T21:05:23.530Z item updatedAt 2026-12-10T21:02:16.856Z"
+  },
+  {
+   "run": "The Bloom Cellar",
+   "quest_id": "UO65dN640MgAbNBBopTVI",
+   "item_id": "7Sz2ttMScKH8b10XYS12I",
+   "item_diff": "item diff OK: Added effects.0; Updated description, destroyOnUse, itemType",
+   "quest_diff": "quest diff OK: questType, content.isolated, content.entryItems only",
+   "readback": "readback OK: special, hidden=false, isolated=false, entryItems=[], 75 objectives identical to pre-read; item CONSUMABLE destroyOnUse=true noncombatquest->quest, preventBattleUsage=true; quest updatedAt 2026-12-10T21:08:56.402Z item updatedAt 2026-12-10T21:05:43.127Z"
+  },
+  {
+   "run": "The Snare Room",
+   "quest_id": "vMh6SDID0XTrVJ0f1QmFD",
+   "item_id": "6QgcnW0v6gZeHY474BjR0",
+   "item_diff": "item diff OK: Added effects.0; Updated description, destroyOnUse, itemType",
+   "quest_diff": "quest diff OK: questType, content.isolated, content.entryItems only",
+   "readback": "readback OK: special, hidden=false, isolated=false, entryItems=[], 80 objectives identical to pre-read; item CONSUMABLE destroyOnUse=true noncombatquest->vMh6SDID0XTrVJ0f1QmFD, preventBattleUsage=true; quest updatedAt 2026-12-10T21:13:02.939Z item updatedAt 2026-12-10T21:09:43.212Z"
+  },
+  {
+   "run": "The Rotted Reliquary",
+   "quest_id": "FsuXzvaqr_R25p8cEkxoK",
+   "item_id": "2sGi5SZXh2UutHmM-mIMD",
+   "item_diff": "item diff OK: Added effects.0; Updated description, destroyOnUse true, itemType CONSUMABLE",
+   "quest_diff": "quest diff OK: questType special, content.isolated false, content.entryItems []",
+   "readback": "readback OK: quest special/hidden false/isolated false/entryItems []/6 objectives updatedAt 2026-12-10T21:14:33.899Z; item CONSUMABLE/destroyOnUse true/noncombatquest->FsuXzvaqr_R25p8cEkxoK/preventBattleUsage true updatedAt 2026-12-10T21:14:17.747Z"
+  },
+  {
+   "run": "The Burning Heading",
+   "quest_id": "ozDN-G6nGFXGgKuPZ04Gr",
+   "item_id": "U2yJbBM6_N1xBBf0ez96F",
+   "item_diff": "item diff OK: Added effects.0; Updated description, destroyOnUse true, itemType CONSUMABLE",
+   "quest_diff": "quest diff OK: questType special, content.isolated false, content.entryItems []",
+   "readback": "readback OK: quest special/hidden false/isolated false/entryItems []/8 objectives updatedAt 2026-12-10T21:15:03.789Z; item CONSUMABLE/destroyOnUse true/noncombatquest->ozDN-G6nGFXGgKuPZ04Gr/preventBattleUsage true updatedAt 2026-12-10T21:14:44.687Z"
+  },
+  {
+   "run": "The Fall (STEEP)",
+   "quest_id": "H9YInJtnzKCOEMv-sNgzP",
+   "item_id": "s1mYHuKqw2YuzIzxVwU-_",
+   "item_diff": "item diff OK: Updated effects.0.questId (steep 4-17vMCMer_Zzjcc9xNa6 -> run), effects.0.description, description (Steep line replaced); destroyOnUse already true, itemType already CONSUMABLE",
+   "quest_diff": "quest diff OK: questType special, content.isolated false, content.entryItems []",
+   "readback": "readback OK: quest special/hidden false/isolated false/entryItems []/11 objectives updatedAt 2026-12-10T21:15:38.162Z; item CONSUMABLE/destroyOnUse true/noncombatquest->H9YInJtnzKCOEMv-sNgzP/preventBattleUsage true updatedAt 2026-12-10T21:15:14.778Z"
+  },
+  {
+   "run": "The Sealed Reliquary (STEEP)",
+   "quest_id": "yZoR_dPSdg8ksO77gDH_A",
+   "item_id": "sVqDdYUJIxxRYbmKbbxo0",
+   "item_diff": "item diff OK: Updated effects.0.questId (steep BJS92SXdrLa213PgnGs0V -> run), effects.0.description, description (Steep line replaced); destroyOnUse already true, itemType already CONSUMABLE",
+   "quest_diff": "quest diff OK: questType special, content.isolated false, content.entryItems []",
+   "readback": "readback OK: quest special/hidden false/isolated false/entryItems []/10 objectives updatedAt 2026-12-10T21:16:10.755Z; item CONSUMABLE/destroyOnUse true/noncombatquest->yZoR_dPSdg8ksO77gDH_A/preventBattleUsage true updatedAt 2026-12-10T21:15:48.945Z"
+  },
+  {
+   "run": "HIDE steep: Steep the Last Heading",
+   "quest_id": "4-17vMCMer_Zzjcc9xNa6",
+   "item_id": "-",
+   "item_diff": "-",
+   "quest_diff": "quest diff OK: Updated hidden true only",
+   "readback": "readback OK: hidden true, questType special, updatedAt 2026-12-10T21:16:29.295Z"
+  },
+  {
+   "run": "HIDE steep: Steep the Reliquary Seal",
+   "quest_id": "BJS92SXdrLa213PgnGs0V",
+   "item_id": "-",
+   "item_diff": "-",
+   "quest_diff": "quest diff OK: Updated hidden true only",
+   "readback": "readback OK: hidden true, questType special, updatedAt 2026-12-10T21:16:44.724Z"
+  }
+ ],
+ "independent_spot_check": "parent session 21:18Z: The Fall quest special/not isolated/entryItems [], The Last Heading item CONSUMABLE destroyOnUse effect->The Fall; Mother of Echoes entryItems Keel/Tide/Ledger; Steep the Reliquary Seal hidden true, special.",
+ "verdict": "25/25 pairs + 2 hides VERIFIED (no repair re-sends needed)",
+ "notes": [
+  "Spoiled Hold keeps Core Rot x2 entry group; Mother of Echoes keeps Keel/Tide/Ledger shards, Crown starts it",
+  "Not isolated, no lifetime cap change; open runs paused by the edit; Skyglass clears no longer count toward battle_pyramids_completed",
+  "Old fail/flee texts on runs still mention the chart's way closing (cosmetic, untouched)",
+  "The Fall w_press still drops The Rotted Heading 5% (tainted charts now drop-only, as chosen)",
+  "Hidden copies untouched: The Whole Wreck, The Mother of Echoes (Practice)"
+ ]
+}
