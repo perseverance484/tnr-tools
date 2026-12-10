@@ -1476,6 +1476,17 @@
       "status": "done",
       "waitsFor": [],
       "note": "Same go as 699-ut. Ran 2026-12-10 02:01Z (job 699-mxgwumeg): created hidden _9nksr2vArsKevlm4ckzo and read back (harvests/inbox/tnr_results_1796868115490.json)."
+    },
+    {
+      "id": "700",
+      "manifest": "push/700_heirloom_chest_icons.json",
+      "what": "The 9 Heirloom Chest icons: upload to the director's UploadThing (state/ten_anchors_upload, run.txt go), then 9 hidden asset creates",
+      "runner": "connector",
+      "status": "waiting",
+      "waitsFor": [
+        "director's go for the chest icon upload"
+      ],
+      "note": "Built 2026-12-10. Files art/ten_anchors/pyr_hoard_0N_icon_v1.webp, listed in state/ten_anchors_upload/upload_list.json and chests.json. After the run: pyramids build/art/art_job.gen.py --ids <699 bundles + 700 bundle> --urls push/699_ten_anchors_art_ut.json --urls push/700_heirloom_chest_icons.json, then regen_all.py."
     }
   ]
 }
