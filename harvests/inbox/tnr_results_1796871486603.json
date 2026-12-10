@@ -1,0 +1,90 @@
+{
+ "builder": "forge-mcp",
+ "at": "2026-12-10T02:58:06.602Z",
+ "cfg": "forge",
+ "checks": null,
+ "state": "DONE",
+ "outcome": "failed",
+ "postflight": {
+  "match": 0,
+  "diff": 0,
+  "unverified": 0,
+  "failed": 1,
+  "skipped": 0,
+  "unresolved": 0
+ },
+ "entries": [
+  {
+   "name": "Warden Kagori",
+   "srcId": "g1_kagori",
+   "entity": "ai",
+   "slot": "create",
+   "op": "create",
+   "state": "error",
+   "forgeState": "FAILED",
+   "phase": "create",
+   "detail": "pre-send validation: unknown key \"preferredStat\" for ai",
+   "verdict": null,
+   "asserted": null,
+   "diffs": [],
+   "id": null
+  }
+ ],
+ "captures": [
+  {
+   "phase": "before",
+   "proc": "profile.getAllAiNames",
+   "input": {},
+   "ok": true,
+   "rows": 801,
+   "error": null
+  }
+ ],
+ "idmap": {
+  "g1_j_Pa6b2faac4e3c6d843717": "zDj-wfQNpd4SOH_qJ4TLu",
+  "g1_j_Pb7c595c5211774a70152": "So7m9Bnkee4klKreSop2f",
+  "g1_sash": "Rj9kQ4rq-xU9ezJfQkIMe"
+ },
+ "journal": {
+  "v": 1,
+  "jobId": "m-mxgyvrgy",
+  "manifestPath": "/mnt/project-files/tnr/pyramids/build/g1/g1_03b_ai.json",
+  "manifestNumber": null,
+  "manifestHash": "e7ab6bcb",
+  "startedAt": "2026-12-10T02:57:54.910Z",
+  "updatedAt": "2026-12-10T02:58:06.598Z",
+  "state": "DONE",
+  "pause": null,
+  "items": [
+   {
+    "idx": 0,
+    "entity": "ai",
+    "op": "create",
+    "name": "Warden Kagori",
+    "srcId": "g1_kagori",
+    "targetId": null,
+    "payloadHash": "be3f9659",
+    "state": "FAILED",
+    "phase": "create",
+    "entityId": null,
+    "snapshotKey": null,
+    "sentAt": null,
+    "createSentAt": null,
+    "confirmedAt": null,
+    "verifiedAt": null,
+    "error": "pre-send validation: unknown key \"preferredStat\" for ai"
+   }
+  ],
+  "capturesBeforePartial": null,
+  "capturesBefore": [
+   {
+    "phase": "before",
+    "proc": "profile.getAllAiNames",
+    "input": {},
+    "ok": true,
+    "rows": 801,
+    "error": null
+   }
+  ]
+ }
+}

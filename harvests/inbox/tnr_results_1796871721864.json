@@ -1,0 +1,237 @@
+{
+ "builder": "forge-mcp",
+ "at": "2026-12-10T03:02:01.864Z",
+ "cfg": "forge",
+ "checks": null,
+ "state": "INCOMPLETE",
+ "outcome": "unverified",
+ "postflight": {
+  "match": 0,
+  "diff": 1,
+  "unverified": 0,
+  "failed": 0,
+  "skipped": 0,
+  "unresolved": 1
+ },
+ "entries": [
+  {
+   "name": "Warden Kagori",
+   "srcId": "g1_kagori",
+   "entity": "ai",
+   "slot": "create",
+   "op": "create",
+   "state": "ok",
+   "forgeState": "CONFIRMED",
+   "phase": "verify",
+   "detail": "",
+   "verdict": "drift",
+   "asserted": {
+    "ok": 25,
+    "fail": [
+     {
+      "k": "strength",
+      "c": "mismatch",
+      "d": [
+       "sent 100  live 1843.33"
+      ]
+     },
+     {
+      "k": "speed",
+      "c": "mismatch",
+      "d": [
+       "sent 100  live 1843.33"
+      ]
+     },
+     {
+      "k": "intelligence",
+      "c": "mismatch",
+      "d": [
+       "sent 100  live 1843.33"
+      ]
+     },
+     {
+      "k": "willpower",
+      "c": "mismatch",
+      "d": [
+       "sent 100  live 1843.33"
+      ]
+     },
+     {
+      "k": "offence",
+      "c": "mismatch",
+      "d": [
+       "sent 100  live 1843.33"
+      ]
+     },
+     {
+      "k": "defence",
+      "c": "mismatch",
+      "d": [
+       "sent 100  live 1843.33"
+      ]
+     }
+    ]
+   },
+   "diffs": [
+    {
+     "key": "strength",
+     "sent": 100,
+     "live": 1843.33
+    },
+    {
+     "key": "speed",
+     "sent": 100,
+     "live": 1843.33
+    },
+    {
+     "key": "intelligence",
+     "sent": 100,
+     "live": 1843.33
+    },
+    {
+     "key": "willpower",
+     "sent": 100,
+     "live": 1843.33
+    },
+    {
+     "key": "offence",
+     "sent": 100,
+     "live": 1843.33
+    },
+    {
+     "key": "defence",
+     "sent": 100,
+     "live": 1843.33
+    }
+   ],
+   "id": "kfhs1HheAyXIpCTCh264B"
+  }
+ ],
+ "captures": [
+  {
+   "phase": "before",
+   "proc": "profile.getAllAiNames",
+   "input": {},
+   "ok": true,
+   "rows": 801,
+   "error": null
+  }
+ ],
+ "idmap": {
+  "g1_j_Pa6b2faac4e3c6d843717": "zDj-wfQNpd4SOH_qJ4TLu",
+  "g1_j_Pb7c595c5211774a70152": "So7m9Bnkee4klKreSop2f",
+  "g1_sash": "Rj9kQ4rq-xU9ezJfQkIMe",
+  "g1_kagori": "kfhs1HheAyXIpCTCh264B"
+ },
+ "journal": {
+  "v": 1,
+  "jobId": "m-mxgyy2fp",
+  "manifestPath": "/mnt/project-files/tnr/pyramids/build/g1/g1_03b_ai.json",
+  "manifestNumber": null,
+  "manifestHash": "fddd07e0",
+  "startedAt": "2026-12-10T02:59:42.430Z",
+  "updatedAt": "2026-12-10T03:02:01.860Z",
+  "state": "INCOMPLETE",
+  "pause": null,
+  "items": [
+   {
+    "idx": 0,
+    "entity": "ai",
+    "op": "create",
+    "name": "Warden Kagori",
+    "srcId": "g1_kagori",
+    "targetId": null,
+    "payloadHash": "4c67fb2a",
+    "state": "CONFIRMED",
+    "phase": "verify",
+    "entityId": "kfhs1HheAyXIpCTCh264B",
+    "snapshotKey": "tnr_forge_snap_v1:m-mxgyy2fp:ai",
+    "sentAt": "2026-12-10T03:01:36.359Z",
+    "createSentAt": "2026-12-10T03:00:04.175Z",
+    "confirmedAt": "2026-12-10T03:01:41.921Z",
+    "verifiedAt": null,
+    "error": null,
+    "attempt": 4,
+    "asserted": [
+     "username",
+     "avatar",
+     "avatarFacing",
+     "gender",
+     "level",
+     "rank",
+     "regeneration",
+     "isSummon",
+     "hidden",
+     "inArena",
+     "includeDefaultRules",
+     "poolsMultiplier",
+     "statsMultiplier",
+     "preferredGeneral1",
+     "preferredGeneral2",
+     "bloodlineMastery",
+     "sageMastery",
+     "effects",
+     "jutsus",
+     "items",
+     "strength",
+     "speed",
+     "intelligence",
+     "willpower",
+     "offence",
+     "defence",
+     "ninjutsuMastery",
+     "genjutsuMastery",
+     "taijutsuMastery",
+     "bukijutsuMastery",
+     "rules"
+    ],
+    "aiProfileId": "3xrYtMbFURbWmwQJZ7aC3",
+    "assertedRules": true,
+    "diffs": [
+     {
+      "key": "strength",
+      "sent": 100,
+      "live": 1843.33
+     },
+     {
+      "key": "speed",
+      "sent": 100,
+      "live": 1843.33
+     },
+     {
+      "key": "intelligence",
+      "sent": 100,
+      "live": 1843.33
+     },
+     {
+      "key": "willpower",
+      "sent": 100,
+      "live": 1843.33
+     },
+     {
+      "key": "offence",
+      "sent": 100,
+      "live": 1843.33
+     },
+     {
+      "key": "defence",
+      "sent": 100,
+      "live": 1843.33
+     }
+    ],
+    "verify": "drift"
+   }
+  ],
+  "capturesBeforePartial": null,
+  "capturesBefore": [
+   {
+    "phase": "before",
+    "proc": "profile.getAllAiNames",
+    "input": {},
+    "ok": true,
+    "rows": 801,
+    "error": null
+   }
+  ]
+ }
+}

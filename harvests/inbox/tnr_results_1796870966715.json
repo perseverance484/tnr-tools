@@ -1,0 +1,167 @@
+{
+ "builder": "forge-mcp",
+ "at": "2026-12-10T02:49:26.715Z",
+ "cfg": "forge",
+ "checks": null,
+ "state": "DONE",
+ "outcome": "success",
+ "postflight": {
+  "match": 0,
+  "diff": 0,
+  "unverified": 0,
+  "failed": 0,
+  "skipped": 0,
+  "unresolved": 0
+ },
+ "entries": [],
+ "captures": [
+  {
+   "phase": "before",
+   "proc": "profile.getAi",
+   "input": {
+    "userId": "gocAYWKP6NwO3YXFHfPV_"
+   },
+   "ok": true,
+   "rows": 1,
+   "error": null
+  },
+  {
+   "phase": "before",
+   "proc": "profile.getAi",
+   "input": {
+    "userId": "clik9wzuy000109l650ds0x6x"
+   },
+   "ok": true,
+   "rows": 1,
+   "error": null
+  },
+  {
+   "phase": "before",
+   "proc": "profile.getAi",
+   "input": {
+    "userId": "ZLOBpz-KsYbu_yzp91B8C"
+   },
+   "ok": true,
+   "rows": 1,
+   "error": null
+  },
+  {
+   "phase": "before",
+   "proc": "jutsu.getAllNames",
+   "input": {},
+   "ok": true,
+   "rows": 2223,
+   "error": null
+  },
+  {
+   "phase": "before",
+   "proc": "quests.getAllNames",
+   "input": {},
+   "ok": true,
+   "rows": 523,
+   "error": null
+  },
+  {
+   "phase": "before",
+   "proc": "item.get",
+   "input": {
+    "id": "uFLVcQxlsgmHMACac_M7B"
+   },
+   "ok": true,
+   "rows": 1,
+   "error": null
+  },
+  {
+   "phase": "before",
+   "proc": "quests.get",
+   "input": {
+    "id": "iUnQO8Fek3yJ-tL4Djv99"
+   },
+   "ok": true,
+   "rows": 1,
+   "error": null
+  }
+ ],
+ "idmap": {},
+ "journal": {
+  "v": 1,
+  "jobId": "m-mxgydhfe",
+  "manifestPath": "/mnt/project-files/tnr/pyramids/build/g1/g1_01_read.json",
+  "manifestNumber": null,
+  "manifestHash": "8bc639f5",
+  "startedAt": "2026-12-10T02:43:42.074Z",
+  "updatedAt": "2026-12-10T02:49:26.713Z",
+  "state": "DONE",
+  "pause": null,
+  "items": [],
+  "capturesBeforePartial": null,
+  "capturesBefore": [
+   {
+    "phase": "before",
+    "proc": "profile.getAi",
+    "input": {
+     "userId": "gocAYWKP6NwO3YXFHfPV_"
+    },
+    "ok": true,
+    "rows": 1,
+    "error": null
+   },
+   {
+    "phase": "before",
+    "proc": "profile.getAi",
+    "input": {
+     "userId": "clik9wzuy000109l650ds0x6x"
+    },
+    "ok": true,
+    "rows": 1,
+    "error": null
+   },
+   {
+    "phase": "before",
+    "proc": "profile.getAi",
+    "input": {
+     "userId": "ZLOBpz-KsYbu_yzp91B8C"
+    },
+    "ok": true,
+    "rows": 1,
+    "error": null
+   },
+   {
+    "phase": "before",
+    "proc": "jutsu.getAllNames",
+    "input": {},
+    "ok": true,
+    "rows": 2223,
+    "error": null
+   },
+   {
+    "phase": "before",
+    "proc": "quests.getAllNames",
+    "input": {},
+    "ok": true,
+    "rows": 523,
+    "error": null
+   },
+   {
+    "phase": "before",
+    "proc": "item.get",
+    "input": {
+     "id": "uFLVcQxlsgmHMACac_M7B"
+    },
+    "ok": true,
+    "rows": 1,
+    "error": null
+   },
+   {
+    "phase": "before",
+    "proc": "quests.get",
+    "input": {
+     "id": "iUnQO8Fek3yJ-tL4Djv99"
+    },
+    "ok": true,
+    "rows": 1,
+    "error": null
+   }
+  ]
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "builder": "forge-mcp",
+ "at": "2026-12-10T04:09:12.926Z",
+ "cfg": "forge",
+ "checks": null,
+ "state": "DONE",
+ "outcome": "failed",
+ "postflight": {
+  "match": 0,
+  "diff": 0,
+  "unverified": 0,
+  "failed": 1,
+  "skipped": 0,
+  "unresolved": 0
+ },
+ "entries": [
+  {
+   "name": "Ancestor's Hoard",
+   "srcId": "hoard_9",
+   "entity": "item",
+   "slot": "create",
+   "op": "create",
+   "state": "error",
+   "forgeState": "FAILED",
+   "phase": "create",
+   "detail": "dedupNames: LIVE NAME COLLISION \"Ancestor's Hoard\" already exists as a item; rename before pushing",
+   "verdict": null,
+   "asserted": null,
+   "diffs": [],
+   "id": null
+  }
+ ],
+ "captures": [
+  {
+   "phase": "before",
+   "proc": "item.getAllNames",
+   "input": {},
+   "ok": true,
+   "rows": 1257,
+   "error": null
+  }
+ ],
+ "idmap": {
+  "g1_j_Pa6b2faac4e3c6d843717": "zDj-wfQNpd4SOH_qJ4TLu",
+  "g1_j_Pb7c595c5211774a70152": "So7m9Bnkee4klKreSop2f",
+  "g1_sash": "Rj9kQ4rq-xU9ezJfQkIMe",
+  "g1_kagori": "kfhs1HheAyXIpCTCh264B",
+  "g1_tetsuo": "pAaX2OHLq10nv3Stm3UZl",
+  "ch01_quest": "QVm2n0ud0e-qijtb1AvaY",
+  "pouch_coin_1": "SghEVRqgZk6e0GIyr96vZ",
+  "pouch_train_1": "_wJfqXkpbSqbbBco9Q0p5",
+  "pouch_coin_2": "b0Z4cv_nGbO-PHUU7CBUn",
+  "pouch_train_2": "0AvOEDgyXdixU53KXww1n",
+  "pouch_coin_3": "BpP2sK4MtCaa1a8cjO_4Q",
+  "pouch_train_3": "8D4ADbZfGWOK59V7_4G8t",
+  "pouch_coin_4": "1sxbvHZmzKmCcqDbl7BD0",
+  "pouch_train_4": "pM8i1SrckxHxRCFHPyGB-",
+  "g1_ai_kgk_rogue": "En9dWfaGLgOlF4i242k1M",
+  "hoard_1": "E5XF5_-vNfEYtfHlQli4N",
+  "hoard_2": "R2DZjZFxatyeAX02fJakB",
+  "hoard_3": "WNFlC-45toJNPpcUuXhoo",
+  "hoard_4": "gxstNHVqkw77kdCFDtTed",
+  "hoard_5": "T7QzEQU2b0atd2MEh8Z2e",
+  "hoard_6": "X6YDSKlHC3CuIHR9NGznl",
+  "hoard_7": "-EsHeUEadZBf7_n7HKCor",
+  "hoard_8": "b0COrprny5TcO5Ra-FQ1a",
+  "hoard_9": "xwlei5N_SNK4H9uDnYsuG",
+  "g1_ai_wild_boar": "5mIzA-0HvPuDTOFj0MNZ2",
+  "g1_ai_cindermaw": "rdUPptXgEmoJzC_LK_Xyp",
+  "g2_j_Pc12cc16fd52184f23a05": "u3WmTkkiWN46tpM3e65Gq",
+  "g2_j_Pc0a9c59a27ffc4dfec63": "5wfVt3iB9qmgiN3eNF3jq",
+  "g2_j_Pfb63bdcb92f153f6768a": "BrDQOFIrUMMz_MCJ90TUk",
+  "g2_j_P2cb5a88fb1d0147aa95f": "OSy8xB0XhispAhZwGKw0z",
+  "g2_sash_monster_moon": "ypM_V9521NauMkJ7A7k8b",
+  "g2_sash_white_wolf": "KctrczS8rP5W1xKJHvJ24",
+  "g3_j_P7a2d613e7f7d49b2c73e": "tIsXApfj0jyQmu2gsHgKZ",
+  "g3_j_Pb7453d9324b425637879": "caF3XjqpR5B6H6nAaywLc",
+  "g3_j_P7666d1e6c341393db8f4": "ZaugLLRu47EKq8BjFOqke",
+  "g3_j_P4046cbb98b2e0b5567fd": "oBVT9ZJ_LE7myPQTgaUwT",
+  "g3_sash_monzen": "1ol3foKQE3WxQrCqJzYGF",
+  "c1_j_P456830682a53f194d346": "jUTaMzhxdlVgGYD8zK82U"
+ },
+ "journal": {
+  "v": 1,
+  "jobId": "m-mxh1f8ac",
+  "manifestPath": "/mnt/project-files/tnr/pyramids/build/hoards/hoard_09.json",
+  "manifestNumber": null,
+  "manifestHash": "42029bf4",
+  "startedAt": "2026-12-10T04:09:02.400Z",
+  "updatedAt": "2026-12-10T04:09:12.916Z",
+  "state": "DONE",
+  "pause": null,
+  "items": [
+   {
+    "idx": 0,
+    "entity": "item",
+    "op": "create",
+    "name": "Ancestor's Hoard",
+    "srcId": "hoard_9",
+    "targetId": null,
+    "payloadHash": "33585495",
+    "state": "FAILED",
+    "phase": "create",
+    "entityId": null,
+    "snapshotKey": null,
+    "sentAt": null,
+    "createSentAt": null,
+    "confirmedAt": null,
+    "verifiedAt": null,
+    "error": "dedupNames: LIVE NAME COLLISION \"Ancestor's Hoard\" already exists as a item; rename before pushing"
+   }
+  ],
+  "capturesBeforePartial": null,
+  "capturesBefore": [
+   {
+    "phase": "before",
+    "proc": "item.getAllNames",
+    "input": {},
+    "ok": true,
+    "rows": 1257,
+    "error": null
+   }
+  ]
+ }
+}

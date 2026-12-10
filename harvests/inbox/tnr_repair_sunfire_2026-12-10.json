@@ -1,0 +1,183 @@
+{
+ "kind": "manual_connector_repair",
+ "at": "2026-12-10T16:18:42Z",
+ "record": "item idDi-ys-0meoPqsVahv5E (Sunfire Edge)",
+ "why": "Forge run sunfire_02 (bundle tnr_results_1796919327508) sent item.update without characterProfile/characterColor/characterMaterialColors (absent from the Forge item field list); the server defaulted them to null. Restored the pre-run values from capture tnr_results_1796915283089 (katana, orange, null). All other fields resent from the post-run read unchanged.",
+ "input": {
+  "id": "idDi-ys-0meoPqsVahv5E",
+  "data": {
+   "characterProfile": "katana",
+   "characterColor": "orange",
+   "characterMaterialColors": null,
+   "auctionMinPrice": null,
+   "auctionMaxPrice": null,
+   "purchaseLimit": null,
+   "purchaseLimitPeriod": "NONE",
+   "furnitureData": null,
+   "cardData": null,
+   "name": "Sunfire Edge",
+   "image": "https://ui0arpl8sm.ufs.sh/f/Vf74y2gqBPJORPyB8NOO1.png",
+   "description": "A sword with a red crystal embedded into it. Channeling chakra into it lights it on fire.",
+   "battleDescription": "%user sets their sword ablaze, cauterizing the wound as they cut into %target",
+   "stackSize": 1,
+   "destroyOnUse": false,
+   "chakraCost": 40,
+   "healthCost": 0,
+   "staminaCost": 40,
+   "healthCostReducePerLvl": 0,
+   "chakraCostReducePerLvl": 0,
+   "staminaCostReducePerLvl": 0,
+   "actionCostPerc": 40,
+   "canStack": false,
+   "maxImbueNumber": 1,
+   "maxDurability": 100,
+   "inShop": false,
+   "isEventItem": false,
+   "preventBattleUsage": false,
+   "hidden": false,
+   "cooldown": 5,
+   "cost": 2000000,
+   "repsCost": 0,
+   "seichiSilverCost": 0,
+   "range": 4,
+   "maxEquips": 1,
+   "method": "SINGLE",
+   "coordinateTargeting": null,
+   "methodSize": null,
+   "target": "OTHER_USER",
+   "itemType": "WEAPON",
+   "weaponType": "SWORD",
+   "rarity": "EPIC",
+   "slot": "HAND",
+   "requiredLevel": 51,
+   "xpToLevel": 1000,
+   "parentItemId": null,
+   "requiredNinjutsuMastery": null,
+   "requiredGenjutsuMastery": null,
+   "requiredTaijutsuMastery": null,
+   "requiredBukijutsuMastery": null,
+   "requiredBloodlineMastery": null,
+   "requiredSageMastery": null,
+   "requiredStrength": null,
+   "requiredSpeed": null,
+   "requiredIntelligence": null,
+   "requiredWillpower": null,
+   "expireFromStoreAt": null,
+   "effects": [
+    {
+     "type": "damage",
+     "power": 20,
+     "rounds": 0,
+     "target": "INHERIT",
+     "elements": [
+      "Fire"
+     ],
+     "appearSfx": "epidemic-fc2ead45-3357-4bd3-9ed3-239aa6d94b71",
+     "direction": "offence",
+     "calculation": "formula",
+     "description": "<p>placeholder</p>",
+     "dmgModifier": 0,
+     "disappearSfx": "",
+     "friendlyFire": "ALL",
+     "generalTypes": [
+      "Highest"
+     ],
+     "powerPerLevel": 0,
+     "animationScale": 2,
+     "appearAnimation": "pwQFCs6i6iIDQHZ7eGgXo",
+     "staticAnimation": "",
+     "staticAssetPath": "",
+     "animationOffsetY": 0.3,
+     "residualModifier": 0,
+     "disappearAnimation": "",
+     "allowBloodlineDamageDecrease": true,
+     "allowBloodlineDamageIncrease": true
+    },
+    {
+     "type": "increasedamagegiven",
+     "power": 15,
+     "rounds": 2,
+     "target": "SELF",
+     "appearSfx": "9-b8hbTXA019dgn8yyr3j",
+     "direction": "offence",
+     "calculation": "percentage",
+     "description": "placeholder",
+     "disappearSfx": "",
+     "powerPerLevel": 0,
+     "animationScale": 1.2,
+     "appearAnimation": "fsFt9OCaksDuJY42C60VY",
+     "staticAnimation": "_KS-EnJhtPwbch4z3x5gb",
+     "staticAssetPath": "",
+     "animationOffsetY": 0.3,
+     "disappearAnimation": ""
+    }
+   ],
+   "canBeImbued": false,
+   "canBeEnhanced": false,
+   "canBeCrafted": false,
+   "canBeHunted": false,
+   "canBeGathered": false,
+   "canBeTraded": false,
+   "warehouseItem": false,
+   "villageId": null,
+   "isFarmSeed": false,
+   "farmGrowTimeSeconds": 0,
+   "farmYieldItemId": null,
+   "farmMinLevel": 1,
+   "farmPlantExperience": 0,
+   "farmHarvestExperience": 0,
+   "farmSellValue": 0,
+   "farmExtractSeedItemId": null,
+   "farmExtractSeedCount": 0,
+   "isFarmFertilizer": false,
+   "farmTimeReductionSeconds": 0,
+   "farmFertilizerExperience": 0,
+   "cookingMinLevel": 1,
+   "cookingTimeSeconds": 60,
+   "cookingOutputQuantity": 1,
+   "cookingExperience": 0,
+   "mealDurationSeconds": 60,
+   "craftingExperience": 9800,
+   "craftingOutputQuantity": 1,
+   "crystalTargetTypes": null,
+   "requiredSkillId": null,
+   "bloodlineId": null,
+   "battleUsageType": "BOTH",
+   "craftingRequirements": [
+    {
+     "ids": [
+      "zGeruNBE_SLeOt42LGg5a"
+     ],
+     "number": 5
+    },
+    {
+     "ids": [
+      "GpvRMgpvBMP3Sq7Bid1gO"
+     ],
+     "number": 5
+    },
+    {
+     "ids": [
+      "aRGyZfC_2-9DrqbaGm2dZ"
+     ],
+     "number": 1
+    },
+    {
+     "ids": [
+      "O3WBjMGJ-s5qrI3SepSIL"
+     ],
+     "number": 5
+    }
+   ]
+  }
+ },
+ "result": "success; server reported Updated characterProfile katana, characterColor orange; crafting requirements re-created (same 4 items and quantities)",
+ "readback": {
+  "inShop": false,
+  "hidden": false,
+  "characterProfile": "katana",
+  "characterColor": "orange",
+  "characterMaterialColors": null,
+  "updatedAt": "2026-12-10T16:18:42.983Z"
+ }
+}

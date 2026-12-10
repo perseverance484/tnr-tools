@@ -1,0 +1,252 @@
+{
+ "builder": "forge-mcp",
+ "at": "2026-12-10T04:08:35.297Z",
+ "cfg": "forge",
+ "checks": null,
+ "state": "DONE",
+ "outcome": "success",
+ "postflight": {
+  "match": 0,
+  "diff": 0,
+  "unverified": 0,
+  "failed": 0,
+  "skipped": 0,
+  "unresolved": 0
+ },
+ "entries": [],
+ "captures": [
+  {
+   "phase": "before",
+   "proc": "ai.getAiProfile",
+   "input": {
+    "id": "HuwH4VXJsuU6re7FTBUn2"
+   },
+   "ok": true,
+   "rows": 1,
+   "error": null,
+   "persist": "full",
+   "snapshotKey": "m-mxh1eejy::before::0",
+   "persistOk": true,
+   "persistError": null,
+   "bytes": 1444,
+   "at": "2026-12-10T04:08:29.640Z",
+   "data": {
+    "id": "HuwH4VXJsuU6re7FTBUn2",
+    "userId": "Rm9ejZjCEvWZD0JG3Slmm",
+    "jutsuLoadoutId": null,
+    "rules": [
+     {
+      "action": {
+       "type": "use_specific_jutsu",
+       "target": "RANDOM_OPPONENT",
+       "jutsuId": "Cw51Wm_Uy0GiIkiEjlQtn",
+       "description": "Select specific jutsu"
+      },
+      "conditions": [
+       {
+        "type": "distance_lower_than",
+        "value": 4,
+        "target": "RANDOM_OPPONENT",
+        "description": "Distance lower than or equal given value"
+       }
+      ]
+     },
+     {
+      "action": {
+       "type": "use_combo_action",
+       "target": "RANDOM_OPPONENT",
+       "comboIds": [
+        "nOYLPmN3TXj6wEe_oE6HQ",
+        "ubwtVj1o9q6VQ6VxOczxt",
+        "Rufs-Y-FZIDooXO7g6k0F"
+       ],
+       "description": "Cycly through a specific combo of jutsu & items"
+      },
+      "conditions": [
+       {
+        "type": "distance_lower_than",
+        "value": 5,
+        "target": "RANDOM_OPPONENT",
+        "description": "Distance lower than or equal given value"
+       }
+      ]
+     },
+     {
+      "action": {
+       "type": "use_specific_jutsu",
+       "target": "SELF",
+       "jutsuId": "KIMeKemnXttwOv1Cf-IPS",
+       "description": "Select specific jutsu"
+      },
+      "conditions": [
+       {
+        "type": "distance_higher_than",
+        "value": 5,
+        "target": "RANDOM_OPPONENT",
+        "description": "Distance higher than or equal given value"
+       }
+      ]
+     },
+     {
+      "action": {
+       "type": "move_towards_opponent",
+       "target": "RANDOM_OPPONENT",
+       "description": "Move towards opponent"
+      },
+      "conditions": [
+       {
+        "type": "distance_higher_than",
+        "value": 2,
+        "target": "RANDOM_OPPONENT",
+        "description": "Distance higher than or equal given value"
+       }
+      ]
+     },
+     {
+      "action": {
+       "type": "use_highest_power_action",
+       "effect": "damage",
+       "target": "RANDOM_OPPONENT",
+       "description": "Use highest power action of given effect"
+      },
+      "conditions": []
+     }
+    ],
+    "includeDefaultRules": true
+   }
+  },
+  {
+   "phase": "before",
+   "proc": "ai.getAiProfile",
+   "input": {
+    "id": "3BUgolxUVaN_CyDwakS7C"
+   },
+   "ok": true,
+   "rows": 1,
+   "error": null,
+   "persist": "full",
+   "snapshotKey": "m-mxh1eejy::before::1",
+   "persistOk": true,
+   "persistError": null,
+   "bytes": 1197,
+   "at": "2026-12-10T04:08:35.286Z",
+   "data": {
+    "id": "3BUgolxUVaN_CyDwakS7C",
+    "userId": "EUi24F5GDK-8sY4WWQP2u",
+    "jutsuLoadoutId": null,
+    "rules": [
+     {
+      "action": {
+       "type": "use_specific_jutsu",
+       "target": "RANDOM_OPPONENT",
+       "jutsuId": "Cw51Wm_Uy0GiIkiEjlQtn",
+       "description": "Select specific jutsu"
+      },
+      "conditions": [
+       {
+        "type": "distance_lower_than",
+        "value": 4,
+        "target": "RANDOM_OPPONENT",
+        "description": "Distance lower than or equal given value"
+       }
+      ]
+     },
+     {
+      "action": {
+       "type": "use_combo_action",
+       "target": "RANDOM_OPPONENT",
+       "comboIds": [
+        "WvLCyGsPCKSDYl6-e_D9o",
+        "fuPRuLJ0vcBqSjrqdMi7o",
+        "wYVY0O5dJ3wmlPzeiasef",
+        "lft52q7DE_JjhR7PKXimB"
+       ],
+       "description": "Cycly through a specific combo of jutsu & items"
+      },
+      "conditions": [
+       {
+        "type": "distance_lower_than",
+        "value": 5,
+        "target": "RANDOM_OPPONENT",
+        "description": "Distance lower than or equal given value"
+       }
+      ]
+     },
+     {
+      "action": {
+       "type": "move_towards_opponent",
+       "target": "RANDOM_OPPONENT",
+       "description": "Move towards opponent"
+      },
+      "conditions": [
+       {
+        "type": "distance_higher_than",
+        "value": 2,
+        "target": "RANDOM_OPPONENT",
+        "description": "Distance higher than or equal given value"
+       }
+      ]
+     },
+     {
+      "action": {
+       "type": "use_highest_power_action",
+       "effect": "damage",
+       "target": "RANDOM_OPPONENT",
+       "description": "Use highest power action of given effect"
+      },
+      "conditions": []
+     }
+    ],
+    "includeDefaultRules": true
+   }
+  }
+ ],
+ "idmap": {},
+ "journal": {
+  "v": 1,
+  "jobId": "m-mxh1eejy",
+  "manifestPath": "/mnt/project-files/tnr/pyramids/build/g3/g3_02b_read_profile.json",
+  "manifestNumber": null,
+  "manifestHash": "81529540",
+  "startedAt": "2026-12-10T04:08:23.855Z",
+  "updatedAt": "2026-12-10T04:08:35.296Z",
+  "state": "DONE",
+  "pause": null,
+  "items": [],
+  "capturesBeforePartial": null,
+  "capturesBefore": [
+   {
+    "phase": "before",
+    "proc": "ai.getAiProfile",
+    "input": {
+     "id": "HuwH4VXJsuU6re7FTBUn2"
+    },
+    "ok": true,
+    "rows": 1,
+    "error": null,
+    "persist": "full",
+    "snapshotKey": "m-mxh1eejy::before::0",
+    "persistOk": true,
+    "persistError": null,
+    "bytes": 1444,
+    "at": "2026-12-10T04:08:29.640Z"
+   },
+   {
+    "phase": "before",
+    "proc": "ai.getAiProfile",
+    "input": {
+     "id": "3BUgolxUVaN_CyDwakS7C"
+    },
+    "ok": true,
+    "rows": 1,
+    "error": null,
+    "persist": "full",
+    "snapshotKey": "m-mxh1eejy::before::1",
+    "persistOk": true,
+    "persistError": null,
+    "bytes": 1197,
+    "at": "2026-12-10T04:08:35.286Z"
+   }
+  ]
+ }
+}

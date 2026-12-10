@@ -1,0 +1,111 @@
+{
+ "builder": "forge-mcp",
+ "at": "2026-12-10T03:12:09.500Z",
+ "cfg": "forge",
+ "checks": null,
+ "state": "DONE",
+ "outcome": "success",
+ "postflight": {
+  "match": 1,
+  "diff": 0,
+  "unverified": 0,
+  "failed": 0,
+  "skipped": 0,
+  "unresolved": 0
+ },
+ "entries": [
+  {
+   "name": "The Ten Anchors: The Cage Road",
+   "srcId": "ch01_quest",
+   "entity": "quest",
+   "slot": "create",
+   "op": "create",
+   "state": "ok",
+   "forgeState": "VERIFIED",
+   "phase": "verify",
+   "detail": "",
+   "verdict": "match",
+   "asserted": {
+    "ok": 30,
+    "fail": []
+   },
+   "diffs": [],
+   "id": "QVm2n0ud0e-qijtb1AvaY"
+  }
+ ],
+ "captures": [],
+ "idmap": {
+  "g1_j_Pa6b2faac4e3c6d843717": "zDj-wfQNpd4SOH_qJ4TLu",
+  "g1_j_Pb7c595c5211774a70152": "So7m9Bnkee4klKreSop2f",
+  "g1_sash": "Rj9kQ4rq-xU9ezJfQkIMe",
+  "g1_kagori": "kfhs1HheAyXIpCTCh264B",
+  "g1_tetsuo": "pAaX2OHLq10nv3Stm3UZl",
+  "ch01_quest": "QVm2n0ud0e-qijtb1AvaY"
+ },
+ "journal": {
+  "v": 1,
+  "jobId": "m-mxgz6exe",
+  "manifestPath": "/mnt/project-files/tnr/pyramids/build/chapters/ch01/ch01_01_quest.json",
+  "manifestNumber": null,
+  "manifestHash": "d5e412b3",
+  "startedAt": "2026-12-10T03:06:11.869Z",
+  "updatedAt": "2026-12-10T03:12:09.494Z",
+  "state": "DONE",
+  "pause": null,
+  "items": [
+   {
+    "idx": 0,
+    "entity": "quest",
+    "op": "create",
+    "name": "The Ten Anchors: The Cage Road",
+    "srcId": "ch01_quest",
+    "targetId": null,
+    "payloadHash": "4ea1c329",
+    "state": "VERIFIED",
+    "phase": "verify",
+    "entityId": "QVm2n0ud0e-qijtb1AvaY",
+    "snapshotKey": "tnr_forge_snap_v1:m-mxgz6exe:quest",
+    "sentAt": "2026-12-10T03:10:03.943Z",
+    "createSentAt": "2026-12-10T03:09:44.695Z",
+    "confirmedAt": "2026-12-10T03:11:27.152Z",
+    "verifiedAt": "2026-12-10T03:12:09.492Z",
+    "error": null,
+    "attempt": 2,
+    "asserted": [
+     "name",
+     "description",
+     "successDescription",
+     "image",
+     "questType",
+     "questRank",
+     "hidden",
+     "consecutiveObjectives",
+     "requiredLevel",
+     "maxLevel",
+     "prerequisiteQuestId",
+     "tierLevel",
+     "requiredVillage",
+     "requiredBloodlineId",
+     "startsAt",
+     "endsAt",
+     "petTaskMinutes",
+     "requiredBloodlineMastery",
+     "requiredBukijutsuMastery",
+     "requiredGenjutsuMastery",
+     "requiredNinjutsuMastery",
+     "requiredSageMastery",
+     "requiredTaijutsuMastery",
+     "raidBossCurrentHealth",
+     "raidBossMaxHealth",
+     "retryDelay",
+     "attemptDelay",
+     "maxCompletes",
+     "maxAttempts",
+     "content"
+    ],
+    "diffs": [],
+    "verify": "match"
+   }
+  ]
+ }
+}

@@ -1,0 +1,682 @@
+{
+ "builder": "forge-mcp",
+ "at": "2026-12-10T04:09:24.765Z",
+ "cfg": "forge",
+ "checks": null,
+ "state": "DONE",
+ "outcome": "success",
+ "postflight": {
+  "match": 0,
+  "diff": 0,
+  "unverified": 0,
+  "failed": 0,
+  "skipped": 0,
+  "unresolved": 0
+ },
+ "entries": [],
+ "captures": [
+  {
+   "phase": "before",
+   "proc": "ai.getAiProfile",
+   "input": {
+    "id": "muR-teDw81mr-16Gr9TLn"
+   },
+   "ok": true,
+   "rows": 1,
+   "error": null,
+   "persist": "full",
+   "snapshotKey": "m-mxh1exel::before::0",
+   "persistOk": true,
+   "persistError": null,
+   "bytes": 1466,
+   "at": "2026-12-10T04:08:54.553Z",
+   "data": {
+    "id": "muR-teDw81mr-16Gr9TLn",
+    "userId": "9uDe65Qt90xnT-fM5vJZ7",
+    "jutsuLoadoutId": null,
+    "rules": [
+     {
+      "action": {
+       "type": "use_specific_jutsu",
+       "target": "RANDOM_OPPONENT",
+       "jutsuId": "FeYnH7BBw_usnc1K-TM-J",
+       "description": "Select specific jutsu"
+      },
+      "conditions": [
+       {
+        "type": "distance_lower_than",
+        "value": 4,
+        "target": "RANDOM_OPPONENT",
+        "description": "Distance lower than or equal given value"
+       }
+      ]
+     },
+     {
+      "action": {
+       "type": "use_combo_action",
+       "target": "RANDOM_OPPONENT",
+       "comboIds": [
+        "Nrxc8m9utE9qaD_gWpLgf",
+        "wYVY0O5dJ3wmlPzeiasef",
+        "Vo8N1luCT0p48y7JzKe84",
+        "o-4SCAhJ4LHdCwcBDgJrV"
+       ],
+       "description": "Cycly through a specific combo of jutsu & items"
+      },
+      "conditions": [
+       {
+        "type": "distance_lower_than",
+        "value": 6,
+        "target": "RANDOM_OPPONENT",
+        "description": "Distance lower than or equal given value"
+       }
+      ]
+     },
+     {
+      "action": {
+       "type": "use_specific_jutsu",
+       "target": "SELF",
+       "jutsuId": "taxbZNdm1Q7YL5AxaRssW",
+       "description": "Select specific jutsu"
+      },
+      "conditions": []
+     },
+     {
+      "action": {
+       "type": "move_towards_opponent",
+       "target": "RANDOM_OPPONENT",
+       "description": "Move towards opponent"
+      },
+      "conditions": [
+       {
+        "type": "distance_higher_than",
+        "value": 2,
+        "target": "RANDOM_OPPONENT",
+        "description": "Distance higher than or equal given value"
+       }
+      ]
+     },
+     {
+      "action": {
+       "type": "use_highest_power_action",
+       "effect": "damage",
+       "target": "RANDOM_OPPONENT",
+       "description": "Use highest power action of given effect"
+      },
+      "conditions": [
+       {
+        "type": "distance_lower_than",
+        "value": 2,
+        "target": "RANDOM_OPPONENT",
+        "description": "Distance lower than or equal given value"
+       }
+      ]
+     }
+    ],
+    "includeDefaultRules": true
+   }
+  },
+  {
+   "phase": "before",
+   "proc": "ai.getAiProfile",
+   "input": {
+    "id": "NyfJUsMqCBImEqMwl_Cfd"
+   },
+   "ok": true,
+   "rows": 1,
+   "error": null,
+   "persist": "full",
+   "snapshotKey": "m-mxh1exel::before::1",
+   "persistOk": true,
+   "persistError": null,
+   "bytes": 1162,
+   "at": "2026-12-10T04:09:00.432Z",
+   "data": {
+    "id": "NyfJUsMqCBImEqMwl_Cfd",
+    "userId": "IG5Mbfi_2lpUTnUU4_XhZ",
+    "jutsuLoadoutId": null,
+    "rules": [
+     {
+      "action": {
+       "type": "use_combo_action",
+       "target": "RANDOM_OPPONENT",
+       "comboIds": [
+        "LiVOnYq6qHzjB0XkIIA2e",
+        "Vo8N1luCT0p48y7JzKe84",
+        "o-4SCAhJ4LHdCwcBDgJrV"
+       ],
+       "description": "Cycly through a specific combo of jutsu & items"
+      },
+      "conditions": [
+       {
+        "type": "distance_lower_than",
+        "value": 6,
+        "target": "RANDOM_OPPONENT",
+        "description": "Distance lower than or equal given value"
+       }
+      ]
+     },
+     {
+      "action": {
+       "type": "use_specific_jutsu",
+       "target": "SELF",
+       "jutsuId": "taxbZNdm1Q7YL5AxaRssW",
+       "description": "Select specific jutsu"
+      },
+      "conditions": []
+     },
+     {
+      "action": {
+       "type": "move_towards_opponent",
+       "target": "RANDOM_OPPONENT",
+       "description": "Move towards opponent"
+      },
+      "conditions": [
+       {
+        "type": "distance_higher_than",
+        "value": 2,
+        "target": "RANDOM_OPPONENT",
+        "description": "Distance higher than or equal given value"
+       }
+      ]
+     },
+     {
+      "action": {
+       "type": "use_highest_power_action",
+       "effect": "damage",
+       "target": "RANDOM_OPPONENT",
+       "description": "Use highest power action of given effect"
+      },
+      "conditions": [
+       {
+        "type": "distance_lower_than",
+        "value": 2,
+        "target": "RANDOM_OPPONENT",
+        "description": "Distance lower than or equal given value"
+       }
+      ]
+     }
+    ],
+    "includeDefaultRules": true
+   }
+  },
+  {
+   "phase": "before",
+   "proc": "ai.getAiProfile",
+   "input": {
+    "id": "I6YfpRU-Rid8EBkFwBXra"
+   },
+   "ok": true,
+   "rows": 1,
+   "error": null,
+   "persist": "full",
+   "snapshotKey": "m-mxh1exel::before::2",
+   "persistOk": true,
+   "persistError": null,
+   "bytes": 1418,
+   "at": "2026-12-10T04:09:06.942Z",
+   "data": {
+    "id": "I6YfpRU-Rid8EBkFwBXra",
+    "userId": "qQ6jMh8w6aiyr4pevwDh-",
+    "jutsuLoadoutId": null,
+    "rules": [
+     {
+      "action": {
+       "type": "use_specific_jutsu",
+       "target": "RANDOM_OPPONENT",
+       "jutsuId": "Cw51Wm_Uy0GiIkiEjlQtn",
+       "description": "Select specific jutsu"
+      },
+      "conditions": [
+       {
+        "type": "distance_lower_than",
+        "value": 5,
+        "target": "RANDOM_OPPONENT",
+        "description": "Distance lower than or equal given value"
+       }
+      ]
+     },
+     {
+      "action": {
+       "type": "use_combo_action",
+       "target": "RANDOM_OPPONENT",
+       "comboIds": [
+        "Vo8N1luCT0p48y7JzKe84",
+        "o-4SCAhJ4LHdCwcBDgJrV"
+       ],
+       "description": "Cycly through a specific combo of jutsu & items"
+      },
+      "conditions": [
+       {
+        "type": "distance_lower_than",
+        "value": 6,
+        "target": "RANDOM_OPPONENT",
+        "description": "Distance lower than or equal given value"
+       }
+      ]
+     },
+     {
+      "action": {
+       "type": "use_specific_jutsu",
+       "target": "SELF",
+       "jutsuId": "6UE5jC71Y6nRjobkJ-UTV",
+       "description": "Select specific jutsu"
+      },
+      "conditions": []
+     },
+     {
+      "action": {
+       "type": "move_towards_opponent",
+       "target": "RANDOM_OPPONENT",
+       "description": "Move towards opponent"
+      },
+      "conditions": [
+       {
+        "type": "distance_higher_than",
+        "value": 2,
+        "target": "RANDOM_OPPONENT",
+        "description": "Distance higher than or equal given value"
+       }
+      ]
+     },
+     {
+      "action": {
+       "type": "use_highest_power_action",
+       "effect": "damage",
+       "target": "RANDOM_OPPONENT",
+       "description": "Use highest power action of given effect"
+      },
+      "conditions": [
+       {
+        "type": "distance_lower_than",
+        "value": 2,
+        "target": "RANDOM_OPPONENT",
+        "description": "Distance lower than or equal given value"
+       }
+      ]
+     }
+    ],
+    "includeDefaultRules": true
+   }
+  },
+  {
+   "phase": "before",
+   "proc": "ai.getAiProfile",
+   "input": {
+    "id": "AzVC76q7s98Ip9D_KZrQA"
+   },
+   "ok": true,
+   "rows": 1,
+   "error": null,
+   "persist": "full",
+   "snapshotKey": "m-mxh1exel::before::3",
+   "persistOk": true,
+   "persistError": null,
+   "bytes": 1418,
+   "at": "2026-12-10T04:09:13.211Z",
+   "data": {
+    "id": "AzVC76q7s98Ip9D_KZrQA",
+    "userId": "YvinZCoMWiz0RY8ZBP5EW",
+    "jutsuLoadoutId": null,
+    "rules": [
+     {
+      "action": {
+       "type": "use_specific_jutsu",
+       "target": "RANDOM_OPPONENT",
+       "jutsuId": "Cw51Wm_Uy0GiIkiEjlQtn",
+       "description": "Select specific jutsu"
+      },
+      "conditions": [
+       {
+        "type": "distance_lower_than",
+        "value": 5,
+        "target": "RANDOM_OPPONENT",
+        "description": "Distance lower than or equal given value"
+       }
+      ]
+     },
+     {
+      "action": {
+       "type": "use_combo_action",
+       "target": "RANDOM_OPPONENT",
+       "comboIds": [
+        "Vo8N1luCT0p48y7JzKe84",
+        "o-4SCAhJ4LHdCwcBDgJrV"
+       ],
+       "description": "Cycly through a specific combo of jutsu & items"
+      },
+      "conditions": [
+       {
+        "type": "distance_lower_than",
+        "value": 6,
+        "target": "RANDOM_OPPONENT",
+        "description": "Distance lower than or equal given value"
+       }
+      ]
+     },
+     {
+      "action": {
+       "type": "use_specific_jutsu",
+       "target": "SELF",
+       "jutsuId": "6UE5jC71Y6nRjobkJ-UTV",
+       "description": "Select specific jutsu"
+      },
+      "conditions": []
+     },
+     {
+      "action": {
+       "type": "move_towards_opponent",
+       "target": "RANDOM_OPPONENT",
+       "description": "Move towards opponent"
+      },
+      "conditions": [
+       {
+        "type": "distance_higher_than",
+        "value": 2,
+        "target": "RANDOM_OPPONENT",
+        "description": "Distance higher than or equal given value"
+       }
+      ]
+     },
+     {
+      "action": {
+       "type": "use_highest_power_action",
+       "effect": "damage",
+       "target": "RANDOM_OPPONENT",
+       "description": "Use highest power action of given effect"
+      },
+      "conditions": [
+       {
+        "type": "distance_lower_than",
+        "value": 2,
+        "target": "RANDOM_OPPONENT",
+        "description": "Distance lower than or equal given value"
+       }
+      ]
+     }
+    ],
+    "includeDefaultRules": true
+   }
+  },
+  {
+   "phase": "before",
+   "proc": "ai.getAiProfile",
+   "input": {
+    "id": "1Aw1W61zQKukzGs8KLZig"
+   },
+   "ok": true,
+   "rows": 1,
+   "error": null,
+   "persist": "full",
+   "snapshotKey": "m-mxh1exel::before::4",
+   "persistOk": true,
+   "persistError": null,
+   "bytes": 1162,
+   "at": "2026-12-10T04:09:18.948Z",
+   "data": {
+    "id": "1Aw1W61zQKukzGs8KLZig",
+    "userId": "s6LjnqhSW85pIxYRM76Fw",
+    "jutsuLoadoutId": null,
+    "rules": [
+     {
+      "action": {
+       "type": "use_combo_action",
+       "target": "RANDOM_OPPONENT",
+       "comboIds": [
+        "YiRdVytsdxFzZtqkEDs5Q",
+        "3v9c1SHlD2GLPF2HW1_Sc",
+        "o-4SCAhJ4LHdCwcBDgJrV"
+       ],
+       "description": "Cycly through a specific combo of jutsu & items"
+      },
+      "conditions": [
+       {
+        "type": "distance_lower_than",
+        "value": 6,
+        "target": "RANDOM_OPPONENT",
+        "description": "Distance lower than or equal given value"
+       }
+      ]
+     },
+     {
+      "action": {
+       "type": "use_specific_jutsu",
+       "target": "SELF",
+       "jutsuId": "cZrZDI-A4fL324nX1CGss",
+       "description": "Select specific jutsu"
+      },
+      "conditions": []
+     },
+     {
+      "action": {
+       "type": "move_towards_opponent",
+       "target": "RANDOM_OPPONENT",
+       "description": "Move towards opponent"
+      },
+      "conditions": [
+       {
+        "type": "distance_higher_than",
+        "value": 2,
+        "target": "RANDOM_OPPONENT",
+        "description": "Distance higher than or equal given value"
+       }
+      ]
+     },
+     {
+      "action": {
+       "type": "use_highest_power_action",
+       "effect": "damage",
+       "target": "RANDOM_OPPONENT",
+       "description": "Use highest power action of given effect"
+      },
+      "conditions": [
+       {
+        "type": "distance_lower_than",
+        "value": 2,
+        "target": "RANDOM_OPPONENT",
+        "description": "Distance lower than or equal given value"
+       }
+      ]
+     }
+    ],
+    "includeDefaultRules": true
+   }
+  },
+  {
+   "phase": "before",
+   "proc": "ai.getAiProfile",
+   "input": {
+    "id": "qwvUPKMr1n98leSKHs3i1"
+   },
+   "ok": true,
+   "rows": 1,
+   "error": null,
+   "persist": "full",
+   "snapshotKey": "m-mxh1exel::before::5",
+   "persistOk": true,
+   "persistError": null,
+   "bytes": 1162,
+   "at": "2026-12-10T04:09:24.756Z",
+   "data": {
+    "id": "qwvUPKMr1n98leSKHs3i1",
+    "userId": "pln436P8g2ocUBCHavcdb",
+    "jutsuLoadoutId": null,
+    "rules": [
+     {
+      "action": {
+       "type": "use_combo_action",
+       "target": "RANDOM_OPPONENT",
+       "comboIds": [
+        "LiVOnYq6qHzjB0XkIIA2e",
+        "3v9c1SHlD2GLPF2HW1_Sc",
+        "o-4SCAhJ4LHdCwcBDgJrV"
+       ],
+       "description": "Cycly through a specific combo of jutsu & items"
+      },
+      "conditions": [
+       {
+        "type": "distance_lower_than",
+        "value": 6,
+        "target": "RANDOM_OPPONENT",
+        "description": "Distance lower than or equal given value"
+       }
+      ]
+     },
+     {
+      "action": {
+       "type": "use_specific_jutsu",
+       "target": "SELF",
+       "jutsuId": "cZrZDI-A4fL324nX1CGss",
+       "description": "Select specific jutsu"
+      },
+      "conditions": []
+     },
+     {
+      "action": {
+       "type": "move_towards_opponent",
+       "target": "RANDOM_OPPONENT",
+       "description": "Move towards opponent"
+      },
+      "conditions": [
+       {
+        "type": "distance_higher_than",
+        "value": 2,
+        "target": "RANDOM_OPPONENT",
+        "description": "Distance higher than or equal given value"
+       }
+      ]
+     },
+     {
+      "action": {
+       "type": "use_highest_power_action",
+       "effect": "damage",
+       "target": "RANDOM_OPPONENT",
+       "description": "Use highest power action of given effect"
+      },
+      "conditions": [
+       {
+        "type": "distance_lower_than",
+        "value": 2,
+        "target": "RANDOM_OPPONENT",
+        "description": "Distance lower than or equal given value"
+       }
+      ]
+     }
+    ],
+    "includeDefaultRules": true
+   }
+  }
+ ],
+ "idmap": {},
+ "journal": {
+  "v": 1,
+  "jobId": "m-mxh1exel",
+  "manifestPath": "/mnt/project-files/tnr/pyramids/build/j3/j3_02b_read_profile.json",
+  "manifestNumber": null,
+  "manifestHash": "422cbe97",
+  "startedAt": "2026-12-10T04:08:48.286Z",
+  "updatedAt": "2026-12-10T04:09:24.765Z",
+  "state": "DONE",
+  "pause": null,
+  "items": [],
+  "capturesBeforePartial": null,
+  "capturesBefore": [
+   {
+    "phase": "before",
+    "proc": "ai.getAiProfile",
+    "input": {
+     "id": "muR-teDw81mr-16Gr9TLn"
+    },
+    "ok": true,
+    "rows": 1,
+    "error": null,
+    "persist": "full",
+    "snapshotKey": "m-mxh1exel::before::0",
+    "persistOk": true,
+    "persistError": null,
+    "bytes": 1466,
+    "at": "2026-12-10T04:08:54.553Z"
+   },
+   {
+    "phase": "before",
+    "proc": "ai.getAiProfile",
+    "input": {
+     "id": "NyfJUsMqCBImEqMwl_Cfd"
+    },
+    "ok": true,
+    "rows": 1,
+    "error": null,
+    "persist": "full",
+    "snapshotKey": "m-mxh1exel::before::1",
+    "persistOk": true,
+    "persistError": null,
+    "bytes": 1162,
+    "at": "2026-12-10T04:09:00.432Z"
+   },
+   {
+    "phase": "before",
+    "proc": "ai.getAiProfile",
+    "input": {
+     "id": "I6YfpRU-Rid8EBkFwBXra"
+    },
+    "ok": true,
+    "rows": 1,
+    "error": null,
+    "persist": "full",
+    "snapshotKey": "m-mxh1exel::before::2",
+    "persistOk": true,
+    "persistError": null,
+    "bytes": 1418,
+    "at": "2026-12-10T04:09:06.942Z"
+   },
+   {
+    "phase": "before",
+    "proc": "ai.getAiProfile",
+    "input": {
+     "id": "AzVC76q7s98Ip9D_KZrQA"
+    },
+    "ok": true,
+    "rows": 1,
+    "error": null,
+    "persist": "full",
+    "snapshotKey": "m-mxh1exel::before::3",
+    "persistOk": true,
+    "persistError": null,
+    "bytes": 1418,
+    "at": "2026-12-10T04:09:13.211Z"
+   },
+   {
+    "phase": "before",
+    "proc": "ai.getAiProfile",
+    "input": {
+     "id": "1Aw1W61zQKukzGs8KLZig"
+    },
+    "ok": true,
+    "rows": 1,
+    "error": null,
+    "persist": "full",
+    "snapshotKey": "m-mxh1exel::before::4",
+    "persistOk": true,
+    "persistError": null,
+    "bytes": 1162,
+    "at": "2026-12-10T04:09:18.948Z"
+   },
+   {
+    "phase": "before",
+    "proc": "ai.getAiProfile",
+    "input": {
+     "id": "qwvUPKMr1n98leSKHs3i1"
+    },
+    "ok": true,
+    "rows": 1,
+    "error": null,
+    "persist": "full",
+    "snapshotKey": "m-mxh1exel::before::5",
+    "persistOk": true,
+    "persistError": null,
+    "bytes": 1162,
+    "at": "2026-12-10T04:09:24.756Z"
+   }
+  ]
+ }
+}

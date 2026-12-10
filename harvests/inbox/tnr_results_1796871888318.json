@@ -1,0 +1,113 @@
+{
+ "builder": "forge-mcp",
+ "at": "2026-12-10T03:04:48.318Z",
+ "cfg": "forge",
+ "checks": null,
+ "state": "DONE",
+ "outcome": "success",
+ "postflight": {
+  "match": 1,
+  "diff": 0,
+  "unverified": 0,
+  "failed": 0,
+  "skipped": 0,
+  "unresolved": 0
+ },
+ "entries": [
+  {
+   "name": "Houndmaster Tetsuo",
+   "srcId": "g1_tetsuo",
+   "entity": "ai",
+   "slot": "create",
+   "op": "create",
+   "state": "ok",
+   "forgeState": "VERIFIED",
+   "phase": "verify",
+   "detail": "",
+   "verdict": "match",
+   "asserted": {
+    "ok": 31,
+    "fail": []
+   },
+   "diffs": [],
+   "id": "pAaX2OHLq10nv3Stm3UZl"
+  }
+ ],
+ "captures": [],
+ "idmap": {
+  "g1_j_Pa6b2faac4e3c6d843717": "zDj-wfQNpd4SOH_qJ4TLu",
+  "g1_j_Pb7c595c5211774a70152": "So7m9Bnkee4klKreSop2f",
+  "g1_sash": "Rj9kQ4rq-xU9ezJfQkIMe",
+  "g1_kagori": "kfhs1HheAyXIpCTCh264B",
+  "g1_tetsuo": "pAaX2OHLq10nv3Stm3UZl"
+ },
+ "journal": {
+  "v": 1,
+  "jobId": "m-mxgz1dhy",
+  "manifestPath": "/mnt/project-files/tnr/pyramids/build/g1/g1_03_ai.json",
+  "manifestNumber": null,
+  "manifestHash": "1ead4a03",
+  "startedAt": "2026-12-10T03:02:16.737Z",
+  "updatedAt": "2026-12-10T03:04:48.311Z",
+  "state": "DONE",
+  "pause": null,
+  "items": [
+   {
+    "idx": 0,
+    "entity": "ai",
+    "op": "create",
+    "name": "Houndmaster Tetsuo",
+    "srcId": "g1_tetsuo",
+    "targetId": null,
+    "payloadHash": "36145c0e",
+    "state": "VERIFIED",
+    "phase": "verify",
+    "entityId": "pAaX2OHLq10nv3Stm3UZl",
+    "snapshotKey": "tnr_forge_snap_v1:m-mxgz1dhy:ai",
+    "sentAt": "2026-12-10T03:04:03.727Z",
+    "createSentAt": "2026-12-10T03:02:27.330Z",
+    "confirmedAt": "2026-12-10T03:04:10.586Z",
+    "verifiedAt": "2026-12-10T03:04:48.309Z",
+    "error": null,
+    "attempt": 4,
+    "asserted": [
+     "username",
+     "avatar",
+     "avatarFacing",
+     "gender",
+     "level",
+     "rank",
+     "regeneration",
+     "isSummon",
+     "hidden",
+     "inArena",
+     "includeDefaultRules",
+     "poolsMultiplier",
+     "statsMultiplier",
+     "preferredGeneral1",
+     "preferredGeneral2",
+     "bloodlineMastery",
+     "sageMastery",
+     "effects",
+     "jutsus",
+     "items",
+     "strength",
+     "speed",
+     "intelligence",
+     "willpower",
+     "offence",
+     "defence",
+     "ninjutsuMastery",
+     "genjutsuMastery",
+     "taijutsuMastery",
+     "bukijutsuMastery",
+     "rules"
+    ],
+    "aiProfileId": "ffoqb_xNC2LxC3zA8uJTX",
+    "assertedRules": true,
+    "diffs": [],
+    "verify": "match"
+   }
+  ]
+ }
+}
