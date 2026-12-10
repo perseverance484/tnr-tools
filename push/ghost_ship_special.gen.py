@@ -23,15 +23,10 @@ What it writes (in place, no new records):
            item stays (Spoiled Hold's 2 Core Rot, the Mother's other three shards).
   phase 3  both old steep quests hidden, full content resent as live has it (their charts no longer start them).
 
-Core Rot (draft of option A, pending the director's pick): the Last Heading and the Reliquary Seal can carry only one
-quest effect (routers/item.ts: "questEffects.length > 1" is refused), and today that effect starts steeping. So steeping
-moves inside the run. Using the chart charges 3 Core Rot (an entry item, all-or-nothing); the run opens on a choice:
-  Run the chart   -> a dialog pays the 3 Core Rot back, then the run's own first step
-  Steep it        -> the steep quest's own fight; win: the tainted chart; lose: the chart back, the Rot spent
-  Take it back    -> the chart and the 3 Core Rot back
-The steep endings are dialogs that pay, then the steep quest's own fail_quest node, because any win_quest would also pay
-the run's quest-level haul (a free Skyglass Coffer on every take-back). The paying-dialog-then-fail pattern is the one
-the live steep loss path (f_spat -> f_lost) already uses.
+Core Rot (option C, the director's pick 2026-12-10 02:49Z: "Drop steeping. Proceed"): the Last Heading and the
+Reliquary Seal can carry only one quest effect (routers/item.ts: "questEffects.length > 1" is refused), and today that
+effect starts steeping. It now starts the run instead, like every other chart, and both steep quests are hidden. The
+tainted charts (The Rotted Heading, the Rotted Reliquary Seal) then come only from drops.
 Do not hand-edit the output.
 """
 import argparse
@@ -43,7 +38,6 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_OUT = os.path.join(ROOT, "push", "731_ghost_ship_special_quests.json")
 ROT = "KuqLeFB12BdB-0s5O1udk"  # Core Rot
-ROT_COST = 3
 
 # quest id: (run name, trigger item id, trigger item name). Live list read 2026-12-10 ~02:40Z (quests.getAll, 25 visible
 # battlepyramids; each entry item checked by item.get). Hidden test copies (The Whole Wreck, The Mother of Echoes
@@ -85,7 +79,6 @@ STEEP = {
 ENTRY_NAMES = {ROT: "Core Rot", "uKnlqlfyE_k1QjLuaVml_": "Shard of the Keel", "KHGZAfQFosLQJ29AN2ymC": "Shard of the Tide",
                "cGrmhfe88ACBvFk2XqvSu": "Shard of the Ledger", "4UNvgWIDGD9QpNVtLr1aM": "Shard of the Crown"}
 OLD_STEEP_LINE = "<br><b>Steep it:</b> use it from your inventory: 3 Core Rot → a Legendary chart."
-STEEP_IDS = {"d_steep", "b_horror", "w_taken", "f_spat", "f_lost", "w_back"}
 
 
 def load(d, kind, rid):
@@ -131,57 +124,6 @@ def take_trigger(entry, trigger, where):
     return out
 
 
-def dialog_from(template, oid, desc, nxt, items=(), bg=None):
-    d = copy.deepcopy(template)
-    d.update({"id": oid, "description": desc, "nextObjectiveId": [{"text": t, "nextObjectiveId": n} for t, n in nxt],
-              "reward_items": [dict(i) for i in items]})
-    if bg is not None:
-        d["sceneBackground"] = bg
-    return d
-
-
-def merged_steep(run, steep, chart, tainted, chart_name):
-    """Steeping inside the run (option A draft). Returns the new objectives list."""
-    sobj = {o["id"]: o for o in steep["content"]["objectives"]}
-    if set(sobj) != STEEP_IDS:
-        sys.exit(f"{steep['name']}: objective ids {sorted(sobj)} are not the steep shape {sorted(STEEP_IDS)}")
-    d_steep = sobj["d_steep"]
-    if [x["nextObjectiveId"] for x in d_steep["nextObjectiveId"]] != ["b_horror", "w_back"]:
-        sys.exit(f"{steep['name']}: d_steep does not fork to b_horror / w_back")
-    taken = [i for i in sobj["w_taken"]["reward_items"]]
-    if [i["ids"] for i in taken] != [[tainted]]:
-        sys.exit(f"{steep['name']}: w_taken pays {taken}, expected the tainted chart {tainted}")
-    run_objs = copy.deepcopy(run["content"]["objectives"])
-    clash = {o["id"] for o in run_objs} & {"d_choice", "d_sail", "s_horror", "s_taken", "s_spat", "s_end", "s_back"}
-    if clash:
-        sys.exit(f"{run['name']}: objective ids {sorted(clash)} already exist")
-    first = run_objs[0]
-    bg = d_steep.get("sceneBackground", "")
-    rot = [{"ids": [ROT], "number": 100, "quantity": ROT_COST}]
-    choice = dialog_from(
-        d_steep, "d_choice",
-        f"You hold {chart_name} over a pool of the Core's rot. Something under the surface turns toward it.<br><br>"
-        f"<b>Run the chart</b> and your {ROT_COST} Core Rot come back to you. <b>Steep it</b> and the rot drinks "
-        f"them for a Legendary chart; lose, and the chart comes back but the Rot is gone. "
-        f"<b>Take it back</b> and you keep both.",
-        [("Run the chart", "d_sail"), ("Steep it", "s_horror"), ("Take it back", "s_back")], bg=bg)
-    sail = dialog_from(d_steep, "d_sail", f"You leave the rot where it is. Your {ROT_COST} Core Rot stay with you.",
-                       [("Go on", first["id"])], rot, bg=first.get("sceneBackground", bg))
-    horror = copy.deepcopy(sobj["b_horror"])
-    horror.update({"id": "s_horror", "failObjectiveId": "s_spat", "nextObjectiveId": "s_taken"})
-    s_taken = dialog_from(d_steep, "s_taken", sobj["w_taken"]["description"], [("Draw it out", "s_end")], taken, bg=bg)
-    spat = copy.deepcopy(sobj["f_spat"])
-    spat.update({"id": "s_spat", "nextObjectiveId": [{**x, "nextObjectiveId": "s_end"} for x in spat["nextObjectiveId"]]})
-    s_end = copy.deepcopy(sobj["f_lost"])
-    s_end["id"] = "s_end"
-    back = dialog_from(d_steep, "s_back", sobj["w_back"]["description"], [("Step back", "s_end")],
-                       sobj["w_back"]["reward_items"], bg=bg)
-    paid = sorted((g["ids"][0], g["quantity"]) for g in back["reward_items"])
-    if paid != sorted([(chart, 1), (ROT, ROT_COST)]):
-        sys.exit(f"{steep['name']}: take-back pays {paid}, expected the chart and {ROT_COST} Core Rot")
-    return [choice, sail, horror, s_taken, spat, s_end, back] + run_objs
-
-
 def build(live, only):
     items_q, items_i, items_h = [], [], []
     for qid, (qname, trig, _tname) in RUNS.items():
@@ -201,19 +143,14 @@ def build(live, only):
         content["entryItems"] = take_trigger(content.get("entryItems") or [], trig, where)
         steep = None
         if qid in STEEP:
-            sq_id, tainted = STEEP[qid]
-            steep = load(live, "quest", sq_id)
+            steep = load(live, "quest", STEEP[qid][0])
             if steep.get("questType") != "special":
                 sys.exit(f"{steep.get('name')}: steep quest is {steep.get('questType')!r}, not special")
             if content["entryItems"]:
                 sys.exit(f"{where}: unexpected other entry items {content['entryItems']}")
-            content["entryItems"] = [{"ids": [ROT], "number": ROT_COST}]
-            content["objectives"] = merged_steep(q, steep, trig, tainted, it.get("name"))
-        notes = []
-        notes.append("isolation off")
-        notes.append(f"{it.get('name')} out of entry")
+        notes = ["isolation off", f"{it.get('name')} out of entry"]
         if steep:
-            notes.append(f"steeping inside the run ({ROT_COST} Core Rot at start, back if you run it)")
+            notes.append("its chart no longer steeps")
         items_q.append({"entity": "quest", "slot": "edit", "targetId": qid, "phase": 2,
                         "name": f"{qname}: battlepyramid -> special; " + "; ".join(notes),
                         "data": {"questType": "special", "content": content}})
@@ -233,23 +170,22 @@ def build(live, only):
                 sys.exit(f"{iwhere}: {k} is {it.get(k)!r}; a quest item needs {want!r}")
         desc = it.get("description") or ""
         rest = [ENTRY_NAMES.get(g["ids"][0], g["ids"][0]) + (f" ×{g['number']}" if g["number"] > 1 else "")
-                for g in content["entryItems"]] if not steep else []
+                for g in content["entryItems"]]
+        line = "<br><b>Use it</b> from your inventory to start the run" + (
+            f"; it also takes {', '.join(rest)}." if rest else ".")
         if steep:
             if OLD_STEEP_LINE not in desc:
                 sys.exit(f"{iwhere}: the old steep line is not in the description; rewrite it by hand")
-            desc = desc.replace(OLD_STEEP_LINE, f"<br><b>Use it</b> from your inventory with {ROT_COST} Core Rot: "
-                                f"run the chart and the Rot comes back, or steep it for a Legendary chart.")
-        elif rest:
-            desc += f"<br><b>Use it</b> from your inventory to start the run; it also takes {', '.join(rest)}."
+            desc = desc.replace(OLD_STEEP_LINE, line)
         else:
-            desc += "<br><b>Use it</b> from your inventory to start the run."
+            desc += line
         items_i.append({"entity": "item", "slot": "edit", "targetId": trig, "phase": 1,
                         "name": f"{it.get('name')}: use starts {qname}",
                         "data": {"itemType": "CONSUMABLE", "destroyOnUse": True,
                                  "effects": [quest_effect(EFFECT_TEMPLATE, qid, qname)], "description": desc}})
         if steep:
             items_h.append({"entity": "quest", "slot": "edit", "targetId": STEEP[qid][0], "phase": 3,
-                            "name": f"{steep.get('name')}: hide (steeping now runs inside {qname})",
+                            "name": f"{steep.get('name')}: hide (its chart now starts {qname}; steeping dropped)",
                             "data": {"hidden": True, "content": copy.deepcopy(steep["content"])}})
     return items_i + items_q + items_h
 
@@ -263,8 +199,8 @@ def main():
     only = set(a.only) if a.only else None
     items = build(a.live, only)
     note = ("push/731, LIVE when run (in-place edits, nothing created): Ghost Ship pyramids become special quests "
-            "started by using their chart; steeping moves inside The Fall and The Sealed Reliquary (Core Rot option A "
-            "draft). Run only on the director's go card. Built from live reads in " + os.path.basename(
+            "started by using their chart; steeping dropped, both steep quests hidden (Core Rot option C, "
+            "the director's pick). Run only on the director's go card. Built from live reads in " + os.path.basename(
                 os.path.normpath(a.live)) + ". Generated by push/ghost_ship_special.gen.py; do not hand-edit.")
     if only:
         note = "TEST BUILD (--only), NOT FOR RUNNING. " + note
