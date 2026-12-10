@@ -1453,11 +1453,20 @@
       "manifest": "push/699_ten_anchors_art.json",
       "what": "The Ten Anchors art: 98 hidden gameAssets (96 uploads from art/ten_anchors at 157bd27f, 2 scene characters on live battle sprites)",
       "runner": "browser",
-      "status": "waiting",
+      "status": "done-by-699-ut",
       "waitsFor": [
         "director go"
       ],
-      "note": "Built offline 2026-12-10 by build/art/art_job.gen.py in the pyramids workspace. Creates hidden assets only; no quest, AI or item changes. Its results bundle feeds art_job.gen.py --ids, then the pyramid record jobs wire the art."
+      "note": "Built offline 2026-12-10 by build/art/art_job.gen.py in the pyramids workspace. Creates hidden assets only; no quest, AI or item changes. Its results bundle feeds art_job.gen.py --ids, then the pyramid record jobs wire the art. Superseded by 699-ut (director 2026-12-10 00:58Z: do it yourself; cloud browser cannot load Forge, so the UploadThing route)."
+    },
+    {
+      "id": "699-ut",
+      "manifest": "push/699_ten_anchors_art_ut.json",
+      "what": "The Ten Anchors art: 98 hidden asset creates, 96 images on the director's UploadThing (state/ten_anchors_upload/uploaded.json)",
+      "runner": "connector",
+      "status": "ready",
+      "waitsFor": [],
+      "note": "Director's go 2026-12-10 00:58Z (\"You can do it yourself using a browser as we've done in the past. Proceed\"). Built by push/699_ten_anchors_art_ut.gen.py. Same srcIds as push/699."
     }
   ]
 }
