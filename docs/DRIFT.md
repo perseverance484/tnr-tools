@@ -1,6 +1,6 @@
-# DRIFT.md - upstream contract drift (2026-12-09)
+# DRIFT.md - upstream contract drift (2026-12-10)
 
-Upstream: studie-tech/TheNinjaRPG@efecdde62df7a1c9982ec85e263b84e8e5b5c9f0
+Upstream: studie-tech/TheNinjaRPG@4c4d92340a2eca7c43f8ea704782abd43c5fedf2
 
 Signal only. Nothing below is adopted until the structural diff gate passes.
 
