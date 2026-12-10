@@ -1,11 +1,10 @@
 {
- "holder": "claude",
- "job": "699-ut Ten Anchors art (resume 2)",
- "token": "5d4e8c1e23024e96807a793ae5d39061",
- "instance": "/mnt/project-files/tnr/pyramids/run_state/699ut",
- "ttlMinutes": 90,
- "claimedAt": "2026-12-10T01:19:16.791Z",
- "heartbeatAt": "2026-12-10T01:19:16.791Z",
- "expiresAt": "2026-12-10T02:49:16.791Z",
- "note": "One game writer per account at a time (RUL-2026-11-07-133). Written only by forge/tools/run_lock.mjs or Forge; do not hand-edit."
+ "holder": null,
+ "token": null,
+ "job": null,
+ "releasedBy": "claude",
+ "releasedInstance": "/mnt/project-files/tnr/pyramids/run_state/699ut",
+ "releasedJob": "699-ut Ten Anchors art (resume 2)",
+ "releasedAt": "2026-12-10T01:20:48.166Z",
+ "note": "Free. Claim with node forge/tools/run_lock.mjs claim --holder NAME --job TEXT (RUL-2026-11-07-133)."
 }
