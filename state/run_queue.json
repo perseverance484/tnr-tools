@@ -1464,9 +1464,18 @@
       "manifest": "push/699_ten_anchors_art_ut.json",
       "what": "The Ten Anchors art: 98 hidden asset creates, 96 images on the director's UploadThing (state/ten_anchors_upload/uploaded.json)",
       "runner": "connector",
-      "status": "ready",
+      "status": "done",
       "waitsFor": [],
-      "note": "Director's go 2026-12-10 00:58Z (\"You can do it yourself using a browser as we've done in the past. Proceed\"). Built by push/699_ten_anchors_art_ut.gen.py. Same srcIds as push/699."
+      "note": "Director's go 2026-12-10 00:58Z (\"You can do it yourself using a browser as we've done in the past. Proceed\"). Built by push/699_ten_anchors_art_ut.gen.py. Same srcIds as push/699. Ran 2026-12-10 01:04-01:59Z over the connector (job 699-mxguttze): 97 created hidden and read back (harvests/inbox/tnr_results_1796867997392.json); the Cave Goblin avatar create hit a Bad Gateway, the name diff showed no new row, so it was skipped and re-sent alone as 699-ut-cg."
+    },
+    {
+      "id": "699-ut-cg",
+      "manifest": "push/699_ten_anchors_cave_goblin.json",
+      "what": "push/699-ut's Cave Goblin avatar, re-sent alone",
+      "runner": "connector",
+      "status": "done",
+      "waitsFor": [],
+      "note": "Same go as 699-ut. Ran 2026-12-10 02:01Z (job 699-mxgwumeg): created hidden _9nksr2vArsKevlm4ckzo and read back (harvests/inbox/tnr_results_1796868115490.json)."
     }
   ]
 }
