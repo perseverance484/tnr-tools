@@ -1447,6 +1447,21 @@
       "status": "done",
       "result": "harvests/inbox/2026-11-17_push627_skyglass_charts_event_items.json: 14/14 VERIFIED (2026-11-17)",
       "note": " [Harvested 2026-11-28 from ccr-8d5810e2-036hwx, repo review W1.] Id 627 collides with main 627 (White Tiger); suffixed."
+    },
+    {
+      "runner": "connector",
+      "status": "building",
+      "waitsFor": [
+        "director's Core Rot pick",
+        "fresh full reads under the run lock",
+        "go card"
+      ],
+      "thread": "Ghost Ship pyramids to special quests (cmsg_01HemWcQ2jhMimRupeBNzcGR4HmzA5PYhYTiinCBi2GUKw)",
+      "id": "731",
+      "manifest": "push/731_ghost_ship_special_quests.json (cut at the sitting)",
+      "what": "26 Skyglass pyramids become special quests started by using their chart (in place); steeping moves inside The Fall and The Sealed Reliquary (Core Rot option A draft); old steep quests hidden",
+      "build": "python3 push/ghost_ship_special.gen.py --live DIR",
+      "note": "dauntless 2026-12-10 02:29Z asked for the change. Hidden build only: no live write until his pick and go. Open runs pause on edit and can only be abandoned (chart lost); run at a quiet hour."
     }
   ]
 }
