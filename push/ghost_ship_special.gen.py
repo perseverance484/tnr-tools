@@ -45,7 +45,7 @@ DEFAULT_OUT = os.path.join(ROOT, "push", "731_ghost_ship_special_quests.json")
 ROT = "KuqLeFB12BdB-0s5O1udk"  # Core Rot
 ROT_COST = 3
 
-# quest id: (run name, trigger item id, trigger item name). Live list read 2026-12-10 ~02:40Z (quests.getAll, 26 visible
+# quest id: (run name, trigger item id, trigger item name). Live list read 2026-12-10 ~02:40Z (quests.getAll, 25 visible
 # battlepyramids; each entry item checked by item.get). Hidden test copies (The Whole Wreck, The Mother of Echoes
 # (Practice), Okabe Hull Test) are left alone.
 RUNS = {
