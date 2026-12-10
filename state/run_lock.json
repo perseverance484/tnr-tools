@@ -1,11 +1,10 @@
 {
- "holder": "thread tenanchors",
- "token": "5f2c16c274b04901981b2a2baafcdf33",
- "job": "Ten Anchors pyramids: hidden quest edits and go-live (director go 2026-12-10)",
- "instance": null,
- "ttlMinutes": 240,
- "claimedAt": "2026-12-10T13:54:59.826Z",
- "heartbeatAt": "2026-12-10T19:32:24.449Z",
- "expiresAt": "2026-12-10T23:32:24.449Z",
- "note": "One game writer per account at a time (RUL-2026-11-07-133). Written only by forge/tools/run_lock.mjs or Forge; do not hand-edit."
+ "holder": null,
+ "token": null,
+ "job": null,
+ "releasedBy": "thread tenanchors",
+ "releasedInstance": null,
+ "releasedJob": "Ten Anchors pyramids: hidden quest edits and go-live (director go 2026-12-10)",
+ "releasedAt": "2026-12-10T19:59:40.799Z",
+ "note": "Free. Claim with node forge/tools/run_lock.mjs claim --holder NAME --job TEXT (RUL-2026-11-07-133)."
 }
