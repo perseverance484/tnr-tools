@@ -1,11 +1,10 @@
 {
- "holder": "claude",
- "token": "8b7c1782d77e486cb65f1e7a4b0e32ac",
- "job": "ten anchors: fix pyramid enemy setups",
- "instance": null,
- "ttlMinutes": 240,
- "claimedAt": "2026-12-14T23:24:18.916Z",
- "heartbeatAt": "2026-12-15T00:41:22.601Z",
- "expiresAt": "2026-12-15T04:41:22.601Z",
- "note": "One game writer per account at a time (RUL-2026-11-07-133). Written only by forge/tools/run_lock.mjs or Forge; do not hand-edit."
+ "holder": null,
+ "token": null,
+ "job": null,
+ "releasedBy": "claude",
+ "releasedInstance": null,
+ "releasedJob": "ten anchors: fix pyramid enemy setups",
+ "releasedAt": "2026-12-15T00:53:40.437Z",
+ "note": "Free. Claim with node forge/tools/run_lock.mjs claim --holder NAME --job TEXT (RUL-2026-11-07-133)."
 }
