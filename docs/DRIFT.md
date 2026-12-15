@@ -1,6 +1,6 @@
-# DRIFT.md - upstream contract drift (2026-12-12)
+# DRIFT.md - upstream contract drift (2026-12-15)
 
-Upstream: studie-tech/TheNinjaRPG@5d6cbe1eed26ec68c81dc42ea38a848a83a992ab
+Upstream: studie-tech/TheNinjaRPG@3722565b17b77bf3eb623bb4fcf58951717375b8
 
 Signal only. Nothing below is adopted until the structural diff gate passes.
 
@@ -304,7 +304,7 @@ ADDITIONS
   const-member  BossFightBattleTypes  ARENA
   const-member  BossFightBattleTypes  HUNTING
   const-member  BossFightBattleTypes  OVERWORLD
-  ... 422 more
+  ... 425 more
 
 BREAKING: 258 change(s) - DO NOT ADOPT (exit 1)
 ~~~
