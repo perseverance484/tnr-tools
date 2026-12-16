@@ -66,7 +66,7 @@ T on 10 seeds. Otherwise it is "found", with the gap stated.
 - Afterburn from the next round; recoil = active rate x hit; lifesteal 5% from gear, Ink of the Void 20%.
 - Potency only boosts the engine's potency tag types; wound is not boosted.
 - Static hits: sim/model ratio fitted per boss (`static_f`).
-- He walks in during R1 when any R1 action aims an effect at him, even with no damage (a debuff counts). Close start means Swipe lands R3.
+- The sim spends spare R1 AP walking toward him (10 AP a hex). R1 with a move, or 80 AP or less, means he attacks in R1 and Swipes in R3; a full 100 AP R1 with no move means he walks in and Swipes in R4 (82 of 82 cached runs). What R1 aims at him does not matter.
 - Compare model and sim at the sim's own heal round (`heal_at`). A bound model that heals a round early shows false misses; fix the round, not the factor.
 
 ## Test cases (before any write-up)

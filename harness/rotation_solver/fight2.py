@@ -38,10 +38,8 @@ class Fight2(fight.Fight):
         st = self.start0
         if st == 'auto':
             r1 = line[0] if line else []
-            # measured: the player is close after R1 if R1 has a move, or anything aimed at him (the sim walks in to cast it; Dec 16: Mighty Gust, Chakra Edge)
-            mv = any(n == 'move' or any(e.get('type') == 'move' for e in (kit.JUTSU.get(n) or {}).get('effects', []))
-                     or (n in self.A and any(t.who == 'C' for t in self.A[n].tags))
-                     for n in r1)
+            import model   # measured closeness rule lives in model.r1_close
+            mv = model.r1_close(self.A, r1)
             st = 'close' if mv else 'far'
         self.start = st
         self.swipe_round = (4 if st == 'far' else 3) if self.swipe0 == 'auto' else self.swipe0

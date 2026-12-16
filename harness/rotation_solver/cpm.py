@@ -9,6 +9,7 @@ Within a round it assumes the best order (potency, seals and afterburn
 sources first), so the model is never worse than the evaluator; every line
 it returns is re-scored by fight.Fight.run, which picks real orders.
 """
+R1_WALK_AP = 80   # see the closeness note in the Model
 import math
 from ortools.sat.python import cp_model
 from kit import HIT_TYPES
@@ -195,16 +196,16 @@ class Model:
         # guard=(formula factor, static factor, rounds); swipe2=(formula factor, close round, far round)
         far = None
         if guard or swipe2:
+            # measured (Dec 16, sim cache): close after R1 if R1 has a move or spends 80 AP or less (model.r1_close)
             mv = [x[n, 1] for n in movers if (n, 1) in x]
+            ap1 = sum(a.ap * x[a.name, 1] for a in A if (a.name, 1) in x and a.name not in ('basicAttack', 'move'))
+            low = m.NewBoolVar('r1_low_ap')
+            m.Add(ap1 <= R1_WALK_AP).OnlyEnforceIf(low)
+            m.Add(ap1 >= R1_WALK_AP + 1).OnlyEnforceIf(low.Not())
+            close = m.NewBoolVar('close')
+            m.AddMaxEquality(close, mv + [low])
             far = m.NewBoolVar('far')
-            if mv:
-                m.Add(far == 1 - sum(mv)) if len(mv) == 1 else None
-                if len(mv) > 1:
-                    anym = m.NewBoolVar('')
-                    m.AddMaxEquality(anym, mv)
-                    m.Add(far == 1 - anym)
-            else:
-                m.Add(far == 1)
+            m.Add(far == 1 - close)
         swv = {}
         if swipe2:
             sf, rc, rf = swipe2

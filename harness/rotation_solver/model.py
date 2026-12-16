@@ -85,10 +85,7 @@ class Fight3(fight2.Fight2):
 
     def _close(self, line):
         r1 = line[0] if line else []
-        return self.start0 == 'close' or (self.start0 == 'auto' and any(
-            n == 'move' or any(e.get('type') == 'move' for e in (kit.JUTSU.get(n) or {}).get('effects', []))
-            or (n in self.A and any(t.who == 'C' for t in self.A[n].tags))
-            for n in r1))
+        return self.start0 == 'close' or (self.start0 == 'auto' and r1_close(self.A, r1))
 
     def run(self, line, verbose=False, order='best', heal_at=None):
         line = self.complete(line)
@@ -196,10 +193,26 @@ def make(boss, mode='realistic', corr=None, basic_p=None, extra=None):
     return G
 
 
+def _is_move(n):
+    return n == 'move' or any(e.get('type') == 'move' for e in (kit.JUTSU.get(n) or {}).get('effects', []))
+
+
+R1_WALK_AP = 80
+
+
+def r1_close(A, r1):
+    """measured (Dec 16, sim cache, 82 runs over Kings and SY): the player is close after R1 (he attacks in R1 and
+    Swipes in R3) if R1 has a move, or if R1 spends 80 AP or less, because the sim walks the spare AP toward him (10 AP
+    a hex) and he closes the rest. Only a full 100 AP R1 with no move leaves him walking in and Swiping in R4. An
+    effect aimed at him does not by itself matter (R1 Limit Breaker + Prismatic Infusion + Saki stays far)."""
+    if any(_is_move(n) for n in r1):
+        return True
+    return sum((A[n].ap or 0) for n in r1 if n in A and n not in ('basicAttack', 'move')) <= R1_WALK_AP
+
+
 def movers(G):
-    """actions that leave the player close after R1: a move, or an attack (the sim walks in to cast it)"""
-    return [n for n in G.A if n == 'move' or any(e.get('type') == 'move' for e in (kit.JUTSU.get(n) or {}).get('effects', []))
-            or (n != 'basicAttack' and any(t.who == 'C' for t in G.A[n].tags))]
+    """actions that leave the player close after R1 by themselves: a move"""
+    return [n for n in G.A if _is_move(n)]
 
 
 def cp_kwargs(boss, corr=None, G=None):
