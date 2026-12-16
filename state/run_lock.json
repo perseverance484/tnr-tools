@@ -1,11 +1,10 @@
 {
- "holder": "claude (badge scan thread)",
- "token": "b1ab0b9ec8cc4b139d43a7bb72f1a5ab",
- "job": "read-only scan: Gust quest fails for Echoes in the Dust",
- "instance": null,
- "ttlMinutes": 240,
- "claimedAt": "2026-12-16T10:30:26.188Z",
- "heartbeatAt": "2026-12-16T13:09:47.786Z",
- "expiresAt": "2026-12-16T17:09:47.786Z",
- "note": "One game writer per account at a time (RUL-2026-11-07-133). Written only by forge/tools/run_lock.mjs or Forge; do not hand-edit."
+ "holder": null,
+ "token": null,
+ "job": null,
+ "releasedBy": "claude (badge scan thread)",
+ "releasedInstance": null,
+ "releasedJob": "read-only scan: Gust quest fails for Echoes in the Dust",
+ "releasedAt": "2026-12-16T13:26:26.925Z",
+ "note": "Free. Claim with node forge/tools/run_lock.mjs claim --holder NAME --job TEXT (RUL-2026-11-07-133)."
 }
