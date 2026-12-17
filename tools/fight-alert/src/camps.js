@@ -214,5 +214,6 @@ export async function campTick({ env, storage, game, roster, now = Date.now(), f
   const ids = Object.keys(state.live);
   if (ids.length > 60) for (const id of ids.slice(0, ids.length - 60)) delete state.live[id];
   await storage.put("camps", state);
-  return state;
+  // This minute's open camps go to the camp reports (not stored).
+  return { ...state, liveCamps: readOk ? liveCamps : [] };
 }

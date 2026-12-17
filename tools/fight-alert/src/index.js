@@ -10,6 +10,7 @@
 
 import { GameSession } from "./swap.js";
 import { campTick, headsUpMessage, liveMessage, campTimes } from "./camps.js";
+import { statsTick } from "./camp_stats.js";
 import roster from "./camp_roster.json" with { type: "json" };
 
 const DEFAULTS = {
@@ -104,6 +105,10 @@ export class FightWatcher4 {
     this.game = new GameSession(state.storage, env);
   }
 
+  statsOn() {
+    return this.env.CAMP_STATS_ENABLED === "true";
+  }
+
   campsOn() {
     return this.env.CAMPS_ENABLED === "true";
   }
@@ -122,6 +127,11 @@ export class FightWatcher4 {
         .filter(([n, g]) => !g.length && !(roster.uncontested || []).map(Number).includes(Number(n)))
         .map(([n]) => Number(n)),
       uncontested: roster.uncontested || [],
+      reports: this.statsOn(),
+      reported: Object.values(((await this.state.storage.get("campStats")) || {}).camps || {})
+        .filter((x) => x.reported)
+        .map((x) => ({ n: x.n, ...x.summary })),
+      reportError: ((await this.state.storage.get("campStats")) || {}).lastError || null,
       headsUpSent: c?.headsUp || [],
       liveSeen: c ? Object.values(c.live) : [],
       last: c?.last || null,
@@ -268,7 +278,17 @@ export class FightWatcher4 {
     }
     if (this.campsOn()) {
       try {
-        await campTick({ env: this.env, storage: this.state.storage, game: this.game, roster });
+        const camps = await campTick({ env: this.env, storage: this.state.storage, game: this.game, roster });
+        if (this.statsOn() && (await this.game.signedIn())) {
+          await statsTick({
+            env: this.env,
+            storage: this.state.storage,
+            game: this.game,
+            roster,
+            liveCamps: camps.liveCamps,
+            sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
+          });
+        }
       } catch (err) {
         m.lastError = `camps: ${err.message}`;
         await this.saveMeta();

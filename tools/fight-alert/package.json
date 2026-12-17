@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test test/unit.test.js test/camps.test.js",
+    "test": "node --test test/unit.test.js test/camps.test.js test/camp_stats.test.js",
     "deploy": "wrangler deploy"
   },
   "devDependencies": {
