@@ -1,0 +1,122 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { campTimes, campNumber, pingIds, plan, campTick, headsUpMessage, liveMessage } from "../src/camps.js";
+import realRoster from "../src/camp_roster.json" with { type: "json" };
+
+const MIN = 60000;
+const HINO = "111111111111111111";
+const A = "222222222222222222";
+const B = "333333333333333333";
+const roster = {
+  firstAt: 1797511446,
+  intervalMinutes: 300,
+  durationMinutes: 60,
+  count: 34,
+  clearer: { name: "Hinotsu", discordId: HINO },
+  guards: { 3: [A, B, "not-an-id"], 4: [] },
+};
+const t = campTimes(roster);
+const fresh = () => ({ headsUp: [], live: {}, observed: {} });
+
+test("the real roster matches the war room post's 34 camps", () => {
+  const times = campTimes(realRoster);
+  assert.equal(times.length, 34);
+  assert.equal(times[0] / 1000, 1797511446); // Thu Dec 17 6:44 AM CT
+  assert.equal(times[1] / 1000, 1797529446); // 11:44 AM
+  assert.equal(times[33] / 1000, 1798105446); // Thu Dec 24 3:44 AM
+});
+
+test("a live camp gets the number of the slot it starts in", () => {
+  assert.equal(campNumber(roster, t[2]), 3);
+  assert.equal(campNumber(roster, t[2] + 5 * MIN), 3);
+  assert.equal(campNumber(roster, t[2] + 90 * MIN), null);
+});
+
+test("pings go to the clearer and that camp's guards, valid ids only, no duplicates", () => {
+  assert.deepEqual(pingIds(roster, 3), [HINO, A, B]);
+  assert.deepEqual(pingIds(roster, 4), [HINO]);
+  assert.deepEqual(pingIds({ ...roster, guards: { 3: [HINO, A] } }, 3), [HINO, A]);
+});
+
+test("messages ping only the listed users, never roles or everyone", () => {
+  const h = headsUpMessage(roster, 3, t[2]);
+  assert.deepEqual(h.allowed_mentions, { parse: [], users: [HINO, A, B] });
+  assert.match(h.content, /Camp 3 opens/);
+  const l = liveMessage(roster, 3, 512, t[2] + 60 * MIN);
+  assert.match(l.content, /Camp 3 is live in Sector 512/);
+  assert.match(l.content, new RegExp(`<@${A}> <@${B}>`));
+  const nobody = headsUpMessage(roster, 4, t[3]);
+  assert.match(nobody.content, /Nobody has signed up/);
+});
+
+test("heads-up for camp 1 goes out 10 minutes early, once", () => {
+  assert.equal(plan(roster, fresh(), [], t[0] - 11 * MIN).length, 0);
+  const p = plan(roster, fresh(), [], t[0] - 9 * MIN);
+  assert.deepEqual(p.map((x) => [x.kind, x.n]), [["headsUp", 1]]);
+  assert.equal(plan(roster, { ...fresh(), headsUp: [1] }, [], t[0] - 9 * MIN).length, 0);
+});
+
+test("later heads-ups wait until the previous camp opened on schedule", () => {
+  assert.equal(plan(roster, fresh(), [], t[1] - 5 * MIN).length, 0);
+  const held = { ...fresh(), observed: { 1: t[0] } };
+  assert.deepEqual(plan(roster, held, [], t[1] - 5 * MIN).map((x) => x.n), [2]);
+  const drifted = { ...fresh(), observed: { 1: t[0] + 40 * MIN } };
+  assert.equal(plan(roster, drifted, [], t[1] - 5 * MIN).length, 0);
+});
+
+test("a new live camp is announced once, with its sector", () => {
+  const camp = { id: "c1", sector: 512, endsAt: new Date(t[2] + 60 * MIN).toISOString() };
+  const p = plan(roster, fresh(), [camp], t[2] + MIN);
+  assert.equal(p.length, 1);
+  assert.equal(p[0].n, 3);
+  assert.equal(plan(roster, { ...fresh(), live: { c1: 3 } }, [camp], t[2] + 2 * MIN).length, 0);
+});
+
+const memStorage = () => {
+  const m = new Map();
+  return { get: async (k) => m.get(k), put: async (k, v) => m.set(k, v) };
+};
+
+test("campTick reads camps, posts to the webhook and records the camp", async () => {
+  const posts = [];
+  const env = { CAMP_WEBHOOK: "https://discord.com/api/webhooks/123/abc" };
+  const camp = { id: "c1", sector: 512, endsAt: new Date(t[0] + 60 * MIN).toISOString() };
+  const game = { signedIn: async () => true, call: async (name) => (assert.equal(name, "war.getWarCampNotices"), [camp]) };
+  const fetchImpl = async (url, init) => {
+    posts.push({ url, body: JSON.parse(init.body) });
+    return new Response("{}", { status: 200 });
+  };
+  const storage = memStorage();
+  const s = await campTick({ env, storage, game, roster, now: t[0] + MIN, fetchImpl });
+  assert.equal(posts.length, 1);
+  assert.match(posts[0].url, /^https:\/\/discord\.com\/api\/webhooks\/123\/abc\?wait=true$/);
+  assert.match(posts[0].body.content, /Camp 1 is live in Sector 512/);
+  assert.equal(s.observed["1"], t[0]);
+  assert.equal(s.live.c1, 1);
+  await campTick({ env, storage, game, roster, now: t[0] + 2 * MIN, fetchImpl });
+  assert.equal(posts.length, 1);
+});
+
+test("campTick retries a live ping next minute when Discord is busy", async () => {
+  let calls = 0;
+  const env = { CAMP_WEBHOOK: "https://discord.com/api/webhooks/123/abc" };
+  const camp = { id: "c1", sector: 9, endsAt: new Date(t[0] + 60 * MIN).toISOString() };
+  const game = { signedIn: async () => true, call: async () => [camp] };
+  const fetchImpl = async () => (calls++, new Response("busy", { status: calls <= 2 ? 503 : 200 }));
+  const storage = memStorage();
+  let s = await campTick({ env, storage, game, roster, now: t[0] + MIN, fetchImpl });
+  assert.equal(s.live.c1, undefined);
+  s = await campTick({ env, storage, game, roster, now: t[0] + 2 * MIN, fetchImpl });
+  assert.equal(s.live.c1, 1);
+});
+
+test("campTick without a game sign-in still sends the heads-up and reads nothing", async () => {
+  const posts = [];
+  const env = { CAMP_WEBHOOK: "https://discord.com/api/webhooks/123/abc" };
+  const game = { signedIn: async () => false, call: async () => assert.fail("no game call without sign-in") };
+  const fetchImpl = async (url, init) => (posts.push(JSON.parse(init.body)), new Response("{}"));
+  const s = await campTick({ env, storage: memStorage(), game, roster, now: t[0] - 5 * MIN, fetchImpl });
+  assert.equal(posts.length, 1);
+  assert.match(posts[0].content, /Camp 1 opens/);
+  assert.match(s.lastError, /not signed in/);
+});
