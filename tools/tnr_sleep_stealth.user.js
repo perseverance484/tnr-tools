@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TNR sleep + stealth buttons
 // @namespace    tnr-tools-quick
-// @version      1.1.0
+// @version      1.2.0
 // @description  Adds small buttons to the TNR page: Sleep (go to sleep now) and Escape (when armed, the moment a fight you survive ends it puts you to sleep if you're in your village, otherwise starts travel to a sector you chose, and can sleep you on arrival). Every request is one the game's own Sleep and Travel buttons make, with your signed-in session.
 // @match        *://www.theninja-rpg.com/*
 // @match        *://theninja-rpg.com/*
@@ -25,7 +25,6 @@
 (() => {
   "use strict";
   if (window.top !== window.self) return;
-  const ROOT_ID = "tnr-quick-status";
   const STORE = "tnrQuickEscape";
   const RELOAD_MS = 1500;
   const realFetch = window.fetch.bind(window);
@@ -98,11 +97,17 @@
   }
 
   // ---------- UI ----------
-  let root = null;
+  // Mounted the way the Forge launcher is (proven on this page): a custom element, its look in a
+  // shadow root, appended to <body> only after React has taken ownership of <body>, so hydration
+  // can never claim it; a watchdog puts it back if the page ever drops it.
+  const TAG = "tnr-quick-status";
+  let host = null;
+  let root = null; // shadow root holding the panel
   function toast(text, ok) {
     if (!root) return;
-    let t = root.querySelector(".tqs-toast");
-    if (!t) { t = document.createElement("div"); t.className = "tqs-toast"; root.prepend(t); }
+    const panel = root.querySelector(".panel");
+    let t = root.querySelector(".toast");
+    if (!t) { t = document.createElement("div"); t.className = "toast"; panel.prepend(t); }
     t.textContent = text;
     t.style.borderColor = ok ? "#4caf50" : "#e57373";
     clearTimeout(t._timer);
@@ -123,57 +128,10 @@
   }
 
   function paintEscape() {
-    const b = root && root.querySelector(".tqs-escape");
+    const b = root && root.querySelector(".escape");
     if (!b) return;
     b.textContent = cfg.armed ? `Escape: ON → ${cfg.sector}` : "Escape: off";
-    b.style.background = cfg.armed ? "rgba(46,125,50,.92)" : "rgba(20,24,34,.88)";
-  }
-
-  function build() {
-    const r = document.createElement("div");
-    r.id = ROOT_ID;
-    r.setAttribute("style", "all:initial;position:fixed;right:10px;bottom:62px;z-index:2147481000;" +
-      "display:flex;flex-direction:column;align-items:flex-end;gap:6px;font:600 13px/1.2 system-ui,-apple-system,Roboto,sans-serif;");
-    const style = document.createElement("style");
-    style.textContent =
-      `#${ROOT_ID} button{all:unset;box-sizing:border-box;min-width:76px;padding:9px 12px;border-radius:18px;` +
-      `text-align:center;color:#fff;background:rgba(20,24,34,.88);border:1px solid rgba(255,255,255,.35);` +
-      `box-shadow:0 2px 6px rgba(0,0,0,.4);cursor:pointer;-webkit-tap-highlight-color:transparent;}` +
-      `#${ROOT_ID} button:active{transform:scale(.96);}` +
-      `#${ROOT_ID} button[disabled]{opacity:.55;}` +
-      `#${ROOT_ID} .tqs-row{display:flex;gap:6px;}` +
-      `#${ROOT_ID} .tqs-gear{min-width:0;padding:9px 11px;}` +
-      `#${ROOT_ID} .tqs-toast{max-width:250px;padding:8px 10px;border-radius:8px;color:#fff;` +
-      `background:rgba(20,24,34,.95);border:2px solid #888;font-weight:500;}`;
-    r.append(style);
-
-    const row = document.createElement("div");
-    row.className = "tqs-row";
-    const gear = document.createElement("button");
-    gear.type = "button"; gear.className = "tqs-gear"; gear.textContent = "⚙"; gear.title = "Escape settings";
-    gear.addEventListener("click", () => { if (askSettings()) { paintEscape(); toast(`Escape sector set to ${cfg.sector}.`, true); } });
-    const esc = document.createElement("button");
-    esc.type = "button"; esc.className = "tqs-escape";
-    esc.addEventListener("click", () => {
-      if (!cfg.armed && cfg.sector == null && !askSettings()) return;
-      cfg.armed = !cfg.armed; saveCfg(cfg); paintEscape();
-      toast(cfg.armed ? `Armed. When a fight you survive ends: sleep here if you can, else travel to ${cfg.sector}${cfg.sleepOnArrival ? " and sleep there" : ""}.` : "Escape is off.", true);
-    });
-    row.append(gear, esc);
-
-    const sleepBtn = document.createElement("button");
-    sleepBtn.type = "button"; sleepBtn.textContent = "Sleep";
-    sleepBtn.addEventListener("click", async () => {
-      if (busy) return;
-      setBusy(true); sleepBtn.textContent = "…";
-      const out = await send(sleepCall());
-      toast(out.ok ? out.message : explainSleep(out.message), out.ok);
-      if (out.ok) { setTimeout(() => location.reload(), RELOAD_MS); return; }
-      setBusy(false); sleepBtn.textContent = "Sleep";
-    });
-
-    r.append(row, sleepBtn);
-    return r;
+    b.style.background = cfg.armed ? "rgba(46,125,50,.95)" : "rgba(20,24,34,.9)";
   }
 
   const explainSleep = (m) => {
@@ -182,12 +140,70 @@
     return m;
   };
 
-  const ensure = () => {
-    if (!document.documentElement) return;
-    if (!document.getElementById(ROOT_ID)) { root = build(); document.documentElement.appendChild(root); paintEscape(); }
-  };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ensure); else ensure();
-  setInterval(ensure, 2000);
+  function button(label, cls, onClick) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = label; if (cls) b.className = cls;
+    for (const ev of ["pointerdown", "mousedown", "touchstart"]) b.addEventListener(ev, (e) => e.stopPropagation());
+    b.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); onClick(b); });
+    return b;
+  }
+
+  function mount() {
+    if (!document.body || document.querySelector(TAG)) return false;
+    host = document.createElement(TAG);
+    host.setAttribute("style", "all:initial;position:fixed;right:12px;bottom:62px;z-index:2147482000;");
+    root = typeof host.attachShadow === "function" ? host.attachShadow({ mode: "open" }) : host;
+    const style = document.createElement("style");
+    style.textContent =
+      ".panel{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font:600 14px/1.2 system-ui,-apple-system,Roboto,sans-serif;}" +
+      "button{all:initial;box-sizing:border-box;cursor:pointer;min-width:78px;padding:11px 14px;border-radius:10px;text-align:center;" +
+      "font:600 14px system-ui,sans-serif;color:#fff;background:rgba(20,24,34,.9);box-shadow:0 4px 16px #0008;-webkit-tap-highlight-color:transparent;}" +
+      "button[disabled]{opacity:.55;}" +
+      ".row{display:flex;gap:6px;}" +
+      ".gear{min-width:0;padding:11px 12px;}" +
+      ".toast{max-width:250px;padding:8px 10px;border-radius:8px;color:#fff;background:rgba(20,24,34,.95);border:2px solid #888;font:500 13px/1.3 system-ui,sans-serif;}";
+    const panel = document.createElement("div");
+    panel.className = "panel";
+    const row = document.createElement("div");
+    row.className = "row";
+    row.append(
+      button("⚙", "gear", () => { if (askSettings()) { paintEscape(); toast(`Escape sector set to ${cfg.sector}.`, true); } }),
+      button("Escape: off", "escape", () => {
+        if (!cfg.armed && cfg.sector == null && !askSettings()) return;
+        cfg.armed = !cfg.armed; saveCfg(cfg); paintEscape();
+        toast(cfg.armed ? `Armed. When a fight you survive ends: sleep here if you can, else travel to ${cfg.sector}${cfg.sleepOnArrival ? " and sleep there" : ""}.` : "Escape is off.", true);
+      }),
+    );
+    panel.append(row, button("Sleep", "", async (b) => {
+      if (busy) return;
+      setBusy(true); b.textContent = "…";
+      const out = await send(sleepCall());
+      toast(out.ok ? out.message : explainSleep(out.message), out.ok);
+      if (out.ok) { setTimeout(() => location.reload(), RELOAD_MS); return; }
+      setBusy(false); b.textContent = "Sleep";
+    }));
+    root.append(style, panel);
+    document.body.appendChild(host);
+    paintEscape();
+    if (busy) setBusy(true);
+    return true;
+  }
+
+  // React stamps <body> with __reactFiber$/__reactProps$ once it owns it; after that a node
+  // appended to <body> is outside anything React reconciles. Fallback: page fully loaded and
+  // the game's sign-in runtime started, or 4 s after load, whichever comes first.
+  const hydrated = () => { try { return Object.keys(document.body || {}).some((k) => k.startsWith("__reactFiber$") || k.startsWith("__reactProps$")); } catch (_) { return false; } };
+  let loadedAt = document.readyState === "complete" ? Date.now() : 0;
+  window.addEventListener("load", () => { loadedAt = Date.now(); });
+  const ready = () => !!document.body && (hydrated() ||
+    (document.readyState === "complete" && ((window.Clerk && window.Clerk.loaded === true) || (loadedAt && Date.now() - loadedAt > 4000))));
+  let announced = false;
+  setInterval(() => {
+    try {
+      if (!ready()) return;
+      if (mount() && !announced) { announced = true; console.info("[tnr-quick-status] buttons mounted"); }
+    } catch (e) { console.error("[tnr-quick-status]", e); }
+  }, 500);
 
   // ---------- Escape ----------
   const handled = new Set();
