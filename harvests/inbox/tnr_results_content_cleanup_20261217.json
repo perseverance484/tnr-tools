@@ -1,0 +1,666 @@
+{
+ "job": "content_cleanup_20261217",
+ "date": "2026-12-17",
+ "account": "dauntless",
+ "approval": "director: verify all are unused and delete, leave Pouch 1-5 (2026-12-17 09:56Z)",
+ "summary": {
+  "deleted": 90,
+  "ai": 4,
+  "jutsu": 69,
+  "item": 14,
+  "quest": 3
+ },
+ "kept": [
+  {
+   "name": "Pouch 1-5",
+   "why": "director kept"
+  },
+  {
+   "id": "eL5qY9k21c7nfvgQiBaZp",
+   "name": "Ash Test Key",
+   "why": "held by a player account"
+  },
+  {
+   "id": "p2UOHMCoZUJKgxxXegWQ4",
+   "name": "Mission Files",
+   "why": "held by a player account"
+  },
+  {
+   "id": "YMzUkPsD7q968PzLhg1uf",
+   "name": "Scoring Markers",
+   "why": "held by a player account"
+  }
+ ],
+ "records": [
+  {
+   "type": "ai",
+   "id": "KM9dGvBKaV-4jQ-nBZXGR",
+   "name": "Okabe Test",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "ai",
+   "id": "FotHaXVoYS4In_wM-qczO",
+   "name": "Stillness Scale Test",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "ai",
+   "id": "rSKiAHdA6JYDzYjhsthAW",
+   "name": "Probe Dummy",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "ai",
+   "id": "4BtEg_Y_S6feRX2t0Hk5p",
+   "name": "New AI - 4BtEg_Y_S6feRX2t0Hk5p",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "UrQra0Xfn18ZFEgL38yl1",
+   "name": "Ghostly Tidal Grave",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "n08U6tdAPwYPMqcRQmmgb",
+   "name": "Ghostly White-Fire Broadside",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "lvzBDmZ1gwOKLPCV0h0cs",
+   "name": "Ghostly Debt Collection",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "Jz4Lb55NcpwZn3nUK5PrJ",
+   "name": "Ghostly Strangling Weed",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "bt-LJ22cM2gs_-iVtPsbW",
+   "name": "Ghostly Coin-Weight Maul",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "lDRZckm05jQEUTyZ0qmGU",
+   "name": "Ghostly Cutlass Slash",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "1ymzIUup_ErD_ruUkOmJV",
+   "name": "Ghostly Grasp of the Buried",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "PqKTMl9XyNXLoJHIsQEas",
+   "name": "Ghostly Dead Reckoning",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "eMNSr1NWubD_IwVYppbkZ",
+   "name": "Ghostly Chart-Pin Barrage",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "VTw2FVjsJXOZNr1NyPkoh",
+   "name": "Ghostly Gale Cleaver",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "LIGN4c83NNmv4ea655HGx",
+   "name": "Ghostly Measured Verdict",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "cRs0e3bzbw1zAQ8Z0ZPgA",
+   "name": "Ghostly Burial Tide",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "JtMuRYsk965ZZD1sSQlrL",
+   "name": "Ghostly Shore-Break",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "wZ20uyFl9jXs31Yrp9t7T",
+   "name": "Ghostly Chain Shot",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "YCDM4ZWOWY1d4nqwXpX0j",
+   "name": "Ghostly Thunderhead Brand",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "84Ew66RUgE_yzTeb2X4d4",
+   "name": "Ghostly Sand-Choke",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "69KaUuqwYMxBtP8cnpSyt",
+   "name": "Ghostly Powder Flash",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "yjsfRGaY1rUwG3FUWeHUW",
+   "name": "Ghostly Redrawn Course",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "5c9EgF3dOsx9kelnQMfw5",
+   "name": "Ghostly Knotted Lash",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "mL39bQRcyFtdPUlsJRNsA",
+   "name": "Ghostly Tarred Harpoon",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "ZZk2cSkwhzUSdtq6XB72_",
+   "name": "Ghostly White-Fire Riposte",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "kb6zaZKbkv3U3Lgl0p1Dr",
+   "name": "Ghostly Boarding Hook",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "M17d487aZDuWfS5C_hgeN",
+   "name": "Ghostly Hull-Crush Coil",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "HsHQylAuohwyOcMcCOtPA",
+   "name": "Ghostly Undertow Chain",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "jbdOPmLPLvGZjltPvFiAu",
+   "name": "Ghostly Vault-Breaker",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "65D6rTaW7ZlUmZIL4ZMZ_",
+   "name": "Ghostly Grapeshot Volley",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "4_dlB0conB-C6sfYqiU6Q",
+   "name": "The Names Flood In: art",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "pp40FDDTbGMdwrDFTNyiF",
+   "name": "Glassfall: Opening Pane: art",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "6IMcG7R_uhfROlANlYmDB",
+   "name": "Glassfall: Second Pane: art",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "BA9V_vlnJZhA0V2tY4Ov_",
+   "name": "No One Is Mended: art",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "H0MMi_Stpzk8zm4HqDEbF",
+   "name": "Glassfall: Last Pane: art",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "_fySET4ZR8wBUtYSEHgwn",
+   "name": "The Silence Turns",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "kzxTPUJ8TYJFTggSKw3zr",
+   "name": "Glassfall: First Pane: art",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "AMNfIbTUiKsnvNfZGpAf1",
+   "name": "Hush Where They Refused: art",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "83mLMXND-9sAyN5WfmzQo",
+   "name": "Breathless Pull: art",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "2erO3JCcfpXixrGz0NmhH",
+   "name": "The Long Hush: art",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "Em_Lq-BIdCZeSFkySLIfT",
+   "name": "The Glass Turns",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "VqSpJhDUvjxLP5OtjI1mc",
+   "name": "The Hush, Unbridled: art",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "w6eHg1zFOrP1AhlwtyfZV",
+   "name": "The Quiet: art",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "RcMx3MCHD7dyJw_12mr_7",
+   "name": "Shatterfall: art",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "LhyIGAqoerbh3tFbcPrdx",
+   "name": "Every Name in the Glass: art",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "3ytuMbHhF4bcE2zrePnlR",
+   "name": "Glassfall: Heart Recast: art",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "3ShDcIL5dzj_8w60Qoo9h",
+   "name": "The Held Breath: art",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "kfzxZHje97anmOwwph84l",
+   "name": "The Hush: art",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "cxqu1ljkSisTgPBLgYtJa",
+   "name": "Shatterfall Gives Way: art",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "VCaNcj9kGc8kaFk6rQdpR",
+   "name": "Isonade Black Water",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "9QsiAey2OR8hB3UTNhRGh",
+   "name": "Bite of the Ship",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "EMD7BPKzoOhGB-aOb_Rf2",
+   "name": "Isonade Omen: Black Water II",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "XY3PFkXuY_bHQGmg33hz1",
+   "name": "Isonade Slam III",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "8cKI86O81cXAMaFS9qqOo",
+   "name": "Isonade Slam II",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "5tqEkTPERX3lkyon_LOKp",
+   "name": "Isonade Slam I",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "gUO8uQLCC5AjvfOuETYlN",
+   "name": "Isonade Slam III, Bitten",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "5HnvskWG20YUlJciX8gvA",
+   "name": "Isonade Slam I, Bitten",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "hcqL90RPenl24EY73YJr4",
+   "name": "Isonade Undertow",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "nngO-MnDwNRUEDdrPw6sI",
+   "name": "Isonade Omen: Black Water III",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "Okp32QuoVFnYKlC9KIrLt",
+   "name": "Isonade Drowned Anchor",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "xfSK_Tu8o4POZeBk2lo4Z",
+   "name": "Isonade Shed",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "Qo04-DUTH_cSbnLmPhLEy",
+   "name": "Isonade Omen: Slam III",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "yFClnbV7Yr4WpvmcrDEMi",
+   "name": "Isonade Omen: Black Water I",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "SbfiGJPGdjVmLZcAWQrKl",
+   "name": "Isonade Omen: Slam I",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "7wxzJedprikQuUr7nSDrS",
+   "name": "Isonade Slam II, Bitten",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "SWTtkWhjBsHKAu-OI-CQj",
+   "name": "Isonade Omen: Slam II",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "X5rZVSd4HkGJl4OUh7kk_",
+   "name": "Raiveth's Static Veil",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "vIgA8lgTmDXogj7y8Hosa",
+   "name": "Raiveth's Stormfall",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "9LcN6zEN4KVodDd34hFBt",
+   "name": "Raiveth's Omen",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "_EgvnWoT6JZv2VSCcZauI",
+   "name": "Snaring Field",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "0QixZN9jD_bqAKTimDafB",
+   "name": "SMOKE Readback Probe v428",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "CB7SMA6tu35Splm7esP6K",
+   "name": "Okabe Test - Hull",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "jutsu",
+   "id": "3sGasvklexKDPbJbzRRSr",
+   "name": "Okabe Test - Mallet",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "item",
+   "id": "zQDvMQgfCH1I4I3PCrXwF",
+   "name": "New Item - zQDvMQgfCH1I4I3PCrXwF",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "item",
+   "id": "bMQs8yRazQsNhN1RjWiSD",
+   "name": "Clown Outfit",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "item",
+   "id": "giLeP3h85cqZbbynQRfKB",
+   "name": "Cursed Mirror",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "item",
+   "id": "MZZP7jWhRQHhxIT1XTr6A",
+   "name": "Gilded Treasure Map",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "item",
+   "id": "vr5N4kyyIc2G-gfhYelD2",
+   "name": "Orb of Life",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "item",
+   "id": "t4KVOCRXnC89DLC8Ywnlq",
+   "name": "Crescent Pendant",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "item",
+   "id": "gSADjk5kPcQaTZYdVWtd_",
+   "name": "Emblem of Unbroken Flow",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "item",
+   "id": "KieS0hgBAWS_Ek_-7GtHK",
+   "name": "Wyrmslayer Keepsake",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "item",
+   "id": "LnRVMzyVmVwgaKvTH52Zy",
+   "name": "Ghostly Sovereign's Diadem",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "item",
+   "id": "z0IbJr87p1KCQphKQ5ABY",
+   "name": "The First Edge",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "item",
+   "id": "lw1O1EkySOBl6NyZlOeJw",
+   "name": "Raiveth's Storm Armor",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "item",
+   "id": "tiIJX1-_kneoWrLJMhL9_",
+   "name": "Godstorm Seal",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "item",
+   "id": "6PguSHDJikU8y35qGcBWa",
+   "name": "Shinobi Tool Pouch",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "item",
+   "id": "Fz1MU04kLIIM0EMXgouo6",
+   "name": "Armory Requisition",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "quest",
+   "id": "x5-kg5W6sHoyXM8yJk-M4",
+   "name": "Salvage Swap Test: Grant",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "quest",
+   "id": "cRbdFOUqJLQIgBV0EKTx7",
+   "name": "Salvage Swap Test: Tide Chart",
+   "action": "deleted",
+   "readback_gone": true
+  },
+  {
+   "type": "quest",
+   "id": "JTdR6SSYLs62S-3l6O26J",
+   "name": "Driftline Hand Test (staff)",
+   "action": "deleted",
+   "readback_gone": true
+  }
+ ]
+}
