@@ -88,6 +88,11 @@ export function pingIds(roster, n) {
 
 const unix = (ms) => Math.floor(ms / 1000);
 
+/** Camps we don't plan to contest (roster.uncontested): no heads-up, no pings, a plain live post. */
+export function uncontested(roster, n) {
+  return !!n && (roster.uncontested || []).map(Number).includes(Number(n));
+}
+
 /** The heads-up message for camp n. */
 export function headsUpMessage(roster, n, startMs) {
   const c = clearerFor(roster, n);
@@ -104,6 +109,12 @@ export function headsUpMessage(roster, n, startMs) {
 
 /** The live message for a camp. n may be null when the camp fits no scheduled slot. */
 export function liveMessage(roster, n, sector, endsMs) {
+  if (uncontested(roster, n)) {
+    return {
+      content: `🏕️ **Camp ${n} is live in Sector ${sector}**, closes <t:${unix(endsMs)}:R>.\nWe aren't contesting this one. Anyone awake is welcome to try it.`,
+      allowed_mentions: { parse: [], users: [] },
+    };
+  }
   const c = clearerFor(roster, n);
   const guards = n ? guardsFor(roster, n) : [];
   const title = n ? `Camp ${n} is live in Sector ${sector}` : `A war camp is live in Sector ${sector}`;
@@ -132,7 +143,7 @@ export function plan(roster, state, liveCamps, now) {
   }
   times.forEach((t, i) => {
     const n = i + 1;
-    if (state.headsUp.includes(n)) return;
+    if (state.headsUp.includes(n) || uncontested(roster, n)) return;
     if (now < t - HEADS_UP_MIN * MIN || now >= t) return;
     // Only while the schedule has held: camp 1, or the camp before was seen at its time.
     if (n > 1) {

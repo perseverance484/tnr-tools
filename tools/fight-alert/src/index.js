@@ -119,8 +119,9 @@ export class FightWatcher4 {
         .filter(([, p]) => !/^\d{15,21}$/.test(String(p.discordId || "")))
         .map(([name]) => name),
       campsWithoutGuards: Object.entries(roster.guards || {})
-        .filter(([, g]) => !g.length)
+        .filter(([n, g]) => !g.length && !(roster.uncontested || []).map(Number).includes(Number(n)))
         .map(([n]) => Number(n)),
+      uncontested: roster.uncontested || [],
       headsUpSent: c?.headsUp || [],
       liveSeen: c ? Object.values(c.live) : [],
       last: c?.last || null,
