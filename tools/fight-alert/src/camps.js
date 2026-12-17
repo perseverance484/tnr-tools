@@ -49,27 +49,54 @@ export function campNumber(roster, startsAtMs) {
 
 const isId = (s) => /^\d{15,21}$/.test(String(s));
 
+/**
+ * One person as the message shows them: a ping when their Discord id is known, their name in
+ * bold otherwise. Roster entries are names from roster.people or bare Discord ids.
+ */
+export function who(roster, entry) {
+  const key = String(entry);
+  if (isId(key)) return { id: key, text: `<@${key}>` };
+  const id = roster.people?.[key]?.discordId;
+  return isId(id) ? { id: String(id), text: `<@${id}>` } : { id: null, text: `**${key}**` };
+}
+
+/** The clearer for camp n, or null when they sat this camp out (roster.clearer.skip). */
+export function clearerFor(roster, n) {
+  const c = roster.clearer;
+  if (!c?.person) return null;
+  if (n && (c.skip || []).map(Number).includes(Number(n))) return null;
+  return who(roster, c.person);
+}
+
+/** The guards for camp n, without the clearer and without duplicates. */
+export function guardsFor(roster, n) {
+  const clearer = clearerFor(roster, n);
+  const out = [];
+  for (const entry of roster.guards?.[String(n)] || []) {
+    const g = who(roster, entry);
+    if (clearer && g.text === clearer.text) continue;
+    if (!out.some((x) => x.text === g.text)) out.push(g);
+  }
+  return out;
+}
+
 /** Discord user ids to ping for camp n: the clearer, then that camp's guards. */
 export function pingIds(roster, n) {
-  const ids = [];
-  if (isId(roster.clearer?.discordId)) ids.push(String(roster.clearer.discordId));
-  for (const id of roster.guards?.[String(n)] || []) {
-    if (isId(id) && !ids.includes(String(id))) ids.push(String(id));
-  }
-  return ids;
+  const c = clearerFor(roster, n);
+  return [c, ...guardsFor(roster, n)].filter((x) => x?.id).map((x) => x.id);
 }
 
 const unix = (ms) => Math.floor(ms / 1000);
 
 /** The heads-up message for camp n. */
 export function headsUpMessage(roster, n, startMs) {
-  const guards = pingIds(roster, n).filter((id) => id !== String(roster.clearer?.discordId));
-  const clearer = isId(roster.clearer?.discordId) ? `<@${roster.clearer.discordId}>` : `**${roster.clearer?.name || "Our clearer"}**`;
+  const c = clearerFor(roster, n);
+  const guards = guardsFor(roster, n);
   const lines = [
     `⏰ **Camp ${n} opens <t:${unix(startMs)}:R>** (<t:${unix(startMs)}:t>). The sector shows when it opens.`,
-    `🦥 ${clearer} clears.`,
+    c ? `🦥 ${c.text} clears.` : "🦥 No clearer signed up for this one. Anyone who can clear it, please take it.",
     guards.length
-      ? `🛡️ Guards: ${guards.map((id) => `<@${id}>`).join(" ")}`
+      ? `🛡️ Guards: ${guards.map((g) => g.text).join(" ")}`
       : "🛡️ Nobody has signed up to guard this one yet. Anyone who can make it, please come.",
   ];
   return { content: lines.join("\n"), allowed_mentions: { parse: [], users: pingIds(roster, n) } };
@@ -77,17 +104,17 @@ export function headsUpMessage(roster, n, startMs) {
 
 /** The live message for a camp. n may be null when the camp fits no scheduled slot. */
 export function liveMessage(roster, n, sector, endsMs) {
-  const clearer = isId(roster.clearer?.discordId) ? `<@${roster.clearer.discordId}>` : `**${roster.clearer?.name || "Our clearer"}**`;
-  const guards = n ? pingIds(roster, n).filter((id) => id !== String(roster.clearer?.discordId)) : [];
+  const c = clearerFor(roster, n);
+  const guards = n ? guardsFor(roster, n) : [];
   const title = n ? `Camp ${n} is live in Sector ${sector}` : `A war camp is live in Sector ${sector}`;
   const lines = [
     `🏕️ **${title}**, closes <t:${unix(endsMs)}:R>.`,
-    `🦥 ${clearer}, it's yours to clear.`,
+    c ? `🦥 ${c.text}, it's yours to clear.` : "🦥 No clearer signed up for this one. Anyone who can clear it, please take it.",
     guards.length
-      ? `🛡️ Guards, get to Sector ${sector}: ${guards.map((id) => `<@${id}>`).join(" ")}`
+      ? `🛡️ Guards, get to Sector ${sector}: ${guards.map((g) => g.text).join(" ")}`
       : `🛡️ Anyone who can, get to Sector ${sector} and guard.`,
   ];
-  const users = n ? pingIds(roster, n) : isId(roster.clearer?.discordId) ? [String(roster.clearer.discordId)] : [];
+  const users = n ? pingIds(roster, n) : c?.id ? [c.id] : [];
   return { content: lines.join("\n"), allowed_mentions: { parse: [], users } };
 }
 

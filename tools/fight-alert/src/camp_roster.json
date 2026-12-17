@@ -1,48 +1,119 @@
 {
-  "_about": "Akikaze war camp roster. Camp numbers match the war room post. Put Discord user ids (17-20 digits, Developer Mode > Copy User ID) in clearer.discordId and under each camp in guards. Changing this file needs a redeploy.",
+  "_about": "Akikaze war camp roster. Camp numbers match the war room post. Names under guards are keys of people; put each person's Discord user id (17-20 digits, Developer Mode > Copy User ID) in people. A name with no id shows in bold and is not pinged. Changing this file needs a redeploy.",
   "war": "Hyorin vs Akikaze",
   "firstAt": 1797511446,
   "intervalMinutes": 300,
   "durationMinutes": 60,
   "count": 34,
+  "people": {
+    "Sloth": {
+      "discordId": "",
+      "note": "Hinotsu, the camp clearer"
+    },
+    "dauntless": {
+      "discordId": ""
+    },
+    "ShisuiUchiha": {
+      "discordId": ""
+    },
+    "Branks": {
+      "discordId": ""
+    }
+  },
   "clearer": {
-    "name": "Hinotsu",
-    "discordId": ""
+    "person": "Sloth",
+    "skip": [
+      10,
+      15,
+      34
+    ],
+    "_skip": "Sloth: all but the 3 and 4 AM camps; read as Central time (camps 10, 15, 34)"
   },
   "guards": {
-    "1": [],
-    "2": [],
-    "3": [],
-    "4": [],
+    "1": [
+      "dauntless",
+      "ShisuiUchiha"
+    ],
+    "2": [
+      "dauntless",
+      "ShisuiUchiha"
+    ],
+    "3": [
+      "dauntless",
+      "Branks"
+    ],
+    "4": [
+      "dauntless",
+      "ShisuiUchiha",
+      "Branks"
+    ],
     "5": [],
-    "6": [],
-    "7": [],
-    "8": [],
-    "9": [],
+    "6": [
+      "dauntless",
+      "ShisuiUchiha",
+      "Branks"
+    ],
+    "7": [
+      "dauntless"
+    ],
+    "8": [
+      "ShisuiUchiha"
+    ],
+    "9": [
+      "ShisuiUchiha"
+    ],
     "10": [],
-    "11": [],
-    "12": [],
-    "13": [],
-    "14": [],
+    "11": [
+      "ShisuiUchiha",
+      "Branks"
+    ],
+    "12": [
+      "Branks"
+    ],
+    "13": [
+      "Branks"
+    ],
+    "14": [
+      "ShisuiUchiha",
+      "Branks"
+    ],
     "15": [],
-    "16": [],
+    "16": [
+      "Branks"
+    ],
     "17": [],
     "18": [],
     "19": [],
-    "20": [],
-    "21": [],
-    "22": [],
-    "23": [],
+    "20": [
+      "Branks"
+    ],
+    "21": [
+      "Branks"
+    ],
+    "22": [
+      "Branks"
+    ],
+    "23": [
+      "Branks"
+    ],
     "24": [],
     "25": [],
     "26": [],
-    "27": [],
-    "28": [],
+    "27": [
+      "Branks"
+    ],
+    "28": [
+      "Branks"
+    ],
     "29": [],
     "30": [],
     "31": [],
-    "32": [],
-    "33": [],
+    "32": [
+      "Branks"
+    ],
+    "33": [
+      "Branks"
+    ],
     "34": []
   }
 }

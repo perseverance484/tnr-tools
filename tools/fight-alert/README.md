@@ -81,9 +81,10 @@ Posts to the war channel when a war camp is about to open and when it goes live,
 camp's clearer and the guards who signed up for that camp (`src/camps.js`).
 
 - Roster: `src/camp_roster.json`. Camp numbers match the war room post (camp 1 at the start of
-  fighting, then one every 5 hours, 34 in all). `clearer.discordId` is pinged for every camp;
-  `guards["3"]` lists the Discord user ids for camp 3. Ids only (Discord Developer Mode >
-  right-click a member > Copy User ID). A roster change needs a redeploy.
+  fighting, then one every 5 hours, 34 in all). `people` maps each name to a Discord user id
+  (Developer Mode > Copy User ID); `guards["3"]` lists the names guarding camp 3; `clearer.person`
+  clears every camp except those in `clearer.skip`. A name with no id shows in bold and is not
+  pinged. A roster change needs a redeploy.
 - Heads-up 10 minutes before a scheduled camp. Camp 1's always goes out; later ones go out only
   while the schedule has held (the camp before opened within 15 minutes of its slot), so a
   wrong schedule cannot send pings at the wrong times.

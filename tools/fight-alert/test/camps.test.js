@@ -12,8 +12,9 @@ const roster = {
   intervalMinutes: 300,
   durationMinutes: 60,
   count: 34,
-  clearer: { name: "Hinotsu", discordId: HINO },
-  guards: { 3: [A, B, "not-an-id"], 4: [] },
+  people: { Sloth: { discordId: HINO }, Ann: { discordId: A }, Bo: { discordId: B }, Cy: { discordId: "" } },
+  clearer: { person: "Sloth", skip: [10] },
+  guards: { 3: ["Ann", "Bo", "Cy"], 4: [], 10: ["Ann"] },
 };
 const t = campTimes(roster);
 const fresh = () => ({ headsUp: [], live: {}, observed: {} });
@@ -35,7 +36,26 @@ test("a live camp gets the number of the slot it starts in", () => {
 test("pings go to the clearer and that camp's guards, valid ids only, no duplicates", () => {
   assert.deepEqual(pingIds(roster, 3), [HINO, A, B]);
   assert.deepEqual(pingIds(roster, 4), [HINO]);
-  assert.deepEqual(pingIds({ ...roster, guards: { 3: [HINO, A] } }, 3), [HINO, A]);
+  assert.deepEqual(pingIds({ ...roster, guards: { 3: ["Sloth", "Ann", "Ann"] } }, 3), [HINO, A]);
+});
+
+test("a name with no id is shown in bold, not pinged", () => {
+  const h = headsUpMessage(roster, 3, t[2]);
+  assert.match(h.content, /\*\*Cy\*\*/);
+  assert.ok(!h.allowed_mentions.users.includes(""));
+});
+
+test("a camp the clearer skips asks for anyone to clear and does not ping them", () => {
+  const h = headsUpMessage(roster, 10, t[9]);
+  assert.match(h.content, /No clearer signed up/);
+  assert.deepEqual(h.allowed_mentions.users, [A]);
+});
+
+test("the real roster names a clearer and has no stray names", () => {
+  for (const g of Object.values(realRoster.guards)) {
+    for (const name of g) assert.ok(realRoster.people[name], `unknown name ${name}`);
+  }
+  assert.ok(realRoster.people[realRoster.clearer.person]);
 });
 
 test("messages ping only the listed users, never roles or everyone", () => {

@@ -114,8 +114,13 @@ export class FightWatcher4 {
       enabled: this.campsOn(),
       webhookSet: !!this.env.CAMP_WEBHOOK,
       signedIn: await this.game.signedIn(),
-      clearerSet: !!roster.clearer?.discordId,
-      guardsSignedUp: Object.values(roster.guards || {}).reduce((a, g) => a + g.length, 0),
+      clearer: roster.clearer?.person || null,
+      idsMissing: Object.entries(roster.people || {})
+        .filter(([, p]) => !/^\d{15,21}$/.test(String(p.discordId || "")))
+        .map(([name]) => name),
+      campsWithoutGuards: Object.entries(roster.guards || {})
+        .filter(([, g]) => !g.length)
+        .map(([n]) => Number(n)),
       headsUpSent: c?.headsUp || [],
       liveSeen: c ? Object.values(c.live) : [],
       last: c?.last || null,
