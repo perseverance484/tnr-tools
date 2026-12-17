@@ -11,6 +11,7 @@
 import { GameSession } from "./swap.js";
 import { campTick, headsUpMessage, liveMessage, campTimes } from "./camps.js";
 import { statsTick } from "./camp_stats.js";
+import { dailyTick } from "./daily.js";
 import roster from "./camp_roster.json" with { type: "json" };
 
 const DEFAULTS = {
@@ -109,6 +110,10 @@ export class FightWatcher4 {
     return this.env.CAMP_STATS_ENABLED === "true";
   }
 
+  dailyOn() {
+    return this.env.DAILY_ENABLED === "true";
+  }
+
   campsOn() {
     return this.env.CAMPS_ENABLED === "true";
   }
@@ -132,6 +137,7 @@ export class FightWatcher4 {
         .filter((x) => x.reported)
         .map((x) => ({ n: x.n, ...x.summary })),
       reportError: ((await this.state.storage.get("campStats")) || {}).lastError || null,
+      daily: { enabled: this.dailyOn(), ...((await this.state.storage.get("daily")) || {}) },
       headsUpSent: c?.headsUp || [],
       liveSeen: c ? Object.values(c.live) : [],
       last: c?.last || null,
@@ -291,6 +297,14 @@ export class FightWatcher4 {
         }
       } catch (err) {
         m.lastError = `camps: ${err.message}`;
+        await this.saveMeta();
+      }
+    }
+    if (this.dailyOn()) {
+      try {
+        await dailyTick({ env: this.env, storage: this.state.storage, roster });
+      } catch (err) {
+        m.lastError = `daily: ${err.message}`;
         await this.saveMeta();
       }
     }

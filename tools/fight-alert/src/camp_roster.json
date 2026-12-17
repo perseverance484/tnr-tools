@@ -159,5 +159,13 @@
     "ourName": "Hyorin",
     "theirName": "Akikaze",
     "campDamage": 300
+  },
+  "daily": {
+    "source": "https://raw.githubusercontent.com/perseverance484/tnr-tools/claude/project-thread-z9bcgb/tnr/war/akikaze_dec17/daily",
+    "postAt": "20:41",
+    "graceMinutes": 120,
+    "firstDate": "2026-12-17",
+    "lastDate": "2026-12-23",
+    "_daily": "A scheduled task pushes <Central date>/post.json plus images (and final/ when the war ends); the bot posts each at 8:41 PM Central, no pings. See src/daily.js."
   }
 }
