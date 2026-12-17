@@ -107,8 +107,12 @@ export function headsUpMessage(roster, n, startMs) {
   return { content: lines.join("\n"), allowed_mentions: { parse: [], users: pingIds(roster, n) } };
 }
 
-/** The live message for a camp. n may be null when the camp fits no scheduled slot. */
-export function liveMessage(roster, n, sector, endsMs) {
+/**
+ * The live message for a camp. n may be null when the camp fits no scheduled slot. One ping per
+ * camp: when the heads-up already pinged everyone (pinged = true), the live post still shows
+ * their names but notifies nobody.
+ */
+export function liveMessage(roster, n, sector, endsMs, pinged = false) {
   if (uncontested(roster, n)) {
     return {
       content: `🏕️ **Camp ${n} is live in Sector ${sector}**, closes <t:${unix(endsMs)}:R>.\nWe aren't contesting this one. Anyone awake is welcome to try it.`,
@@ -125,7 +129,7 @@ export function liveMessage(roster, n, sector, endsMs) {
       ? `🛡️ Guards, get to Sector ${sector}: ${guards.map((g) => g.text).join(" ")}`
       : `🛡️ Anyone who can, get to Sector ${sector} and guard.`,
   ];
-  const users = n ? pingIds(roster, n) : c?.id ? [c.id] : [];
+  const users = pinged ? [] : n ? pingIds(roster, n) : c?.id ? [c.id] : [];
   return { content: lines.join("\n"), allowed_mentions: { parse: [], users } };
 }
 
@@ -139,7 +143,7 @@ export function plan(roster, state, liveCamps, now) {
     if (!Number.isFinite(endsMs) || endsMs <= now) continue;
     const startMs = endsMs - Number(roster.durationMinutes || 60) * MIN;
     const n = campNumber(roster, startMs);
-    out.push({ kind: "live", campId: camp.id, n, startMs, message: liveMessage(roster, n, camp.sector, endsMs) });
+    out.push({ kind: "live", campId: camp.id, n, startMs, message: liveMessage(roster, n, camp.sector, endsMs, !!n && state.headsUp.includes(n)) });
   }
   times.forEach((t, i) => {
     const n = i + 1;

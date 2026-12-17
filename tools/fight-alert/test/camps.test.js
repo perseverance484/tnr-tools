@@ -155,3 +155,15 @@ test("an uncontested camp gets no heads-up and a plain live post with no pings",
 test("the real roster leaves the 2 to 6 AM Central camps uncontested", () => {
   assert.deepEqual(realRoster.uncontested, [5, 10, 15, 20, 29, 34]);
 });
+
+test("one ping per camp: after the heads-up pinged, the live post names people but pings nobody", () => {
+  const camp = { id: "c3", sector: 512, endsAt: new Date(t[2] + 60 * MIN).toISOString() };
+  const observed = { 2: t[1] };
+  const withHeadsUp = plan(roster, { ...fresh(), headsUp: [3], observed }, [camp], t[2] + MIN);
+  const live = withHeadsUp.find((x) => x.kind === "live").message;
+  assert.match(live.content, new RegExp(`<@${A}> <@${B}>`));
+  assert.deepEqual(live.allowed_mentions, { parse: [], users: [] });
+  // No heads-up went out for this camp, so the live post pings.
+  const noHeadsUp = plan(roster, { ...fresh(), observed }, [camp], t[2] + MIN).find((x) => x.kind === "live").message;
+  assert.deepEqual(noHeadsUp.allowed_mentions.users, [HINO, A, B]);
+});
