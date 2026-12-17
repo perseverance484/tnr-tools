@@ -152,6 +152,6 @@ test("an uncontested camp gets no heads-up and a plain live post with no pings",
   assert.deepEqual(l.allowed_mentions, { parse: [], users: [] });
 });
 
-test("the real roster leaves camps 10, 15 and 34 uncontested", () => {
-  assert.deepEqual(realRoster.uncontested, [10, 15, 34]);
+test("the real roster leaves the 2 to 6 AM Central camps uncontested", () => {
+  assert.deepEqual(realRoster.uncontested, [5, 10, 15, 20, 29, 34]);
 });
