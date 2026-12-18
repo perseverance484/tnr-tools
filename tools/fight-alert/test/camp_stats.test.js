@@ -116,3 +116,91 @@ test("the real roster names the Akikaze war and our side", () => {
   assert.equal(realRoster.stats.ourSide, "attacker");
   assert.equal(realRoster.stats.ourVillageId, "9FZf8b9E7tZJZTaChmhHB");
 });
+
+// Camp 3 of the Akikaze war (Dec 17, 22:44-23:44Z): the kills as war.getWarKills listed them,
+// read live Dec 18 01:15Z. Town hall numbers here are made up to match the +220 worked out by hand.
+const HYO = "9FZf8b9E7tZJZTaChmhHB";
+const AKI = "_J6H3PpJrQQB8NnpbYUlW";
+const camp3Kills = [
+  ["2026-12-17T23:49:12Z", HYO, AKI], // after close: not counted
+  ["2026-12-17T23:38:32Z", AKI, HYO],
+  ["2026-12-17T23:33:30Z", AKI, HYO],
+  ["2026-12-17T23:32:28Z", HYO, AKI],
+  ["2026-12-17T23:28:01Z", AKI, HYO],
+  ["2026-12-17T23:22:10Z", AKI, HYO],
+  ["2026-12-17T23:20:04Z", HYO, AKI],
+  ["2026-12-17T23:19:27Z", HYO, AKI],
+  ["2026-12-17T23:16:30Z", HYO, AKI],
+  ["2026-12-17T23:15:37Z", AKI, HYO],
+  ["2026-12-17T23:09:48Z", AKI, HYO],
+  ["2026-12-17T22:59:56Z", AKI, HYO],
+  ["2026-12-17T22:30:35Z", HYO, AKI], // before open: not counted
+].map(([killedAt, killerVillageId, victimVillageId]) => ({ killedAt, killerVillageId, victimVillageId, sector: 279 }));
+
+test("camp 3: the report shows camp, fights and net for the camp hour", () => {
+  const real = { ...cfg, ourVillageId: HYO };
+  const stats = freshStats();
+  const startsAt = Date.parse("2026-12-17T22:44:00Z");
+  const camp = {
+    n: 3, sector: 279, startsAt, endsAt: startsAt + 60 * MIN,
+    samples: [[startsAt + 59 * MIN, 230, 0]],
+    hp0: { our: 6400, their: 7600 },
+  };
+  const s = settle(real, stats, camp, guardRecord(real, camp, camp3Kills), { our: 6300, ourMax: 10000, their: 7280, theirMax: 10000 }, camp3Kills);
+  assert.deepEqual(s.swing, { camp: 300, fights: -80, net: 220, kills: 4, deaths: 7 });
+  const d = reportMessage(real, roster, stats, s, null).embeds[0].description;
+  assert.match(d, /Camp \+300 · Fights −80 \(4 kills, 7 deaths\) · \*\*Net \+220\*\*/);
+});
+
+test("a lost camp and good fights still add up", () => {
+  const stats = freshStats();
+  const camp = { n: 5, sector: 1, startsAt: t[4], endsAt: t[4] + 60 * MIN, samples: [[t[4] + 59 * MIN, 10, 60]], hp0: { our: 5000, their: 5000 } };
+  const s = settle(cfg, stats, camp, { kills: 0, losses: 0, top: {} }, { our: 4700, ourMax: 10000, their: 4600, theirMax: 10000 }, []);
+  assert.deepEqual(s.swing, { camp: -300, fights: 400, net: 100, kills: 0, deaths: 0 });
+  assert.match(reportMessage(cfg, roster, stats, s, null).embeds[0].description, /Camp −300 · Fights \+400 \(0 kills, 0 deaths\) · \*\*Net \+100\*\*/);
+});
+
+test("a camp first seen before this change has no swing line", () => {
+  const stats = freshStats();
+  const camp = { n: 2, sector: 1, startsAt: t[1], endsAt: t[1] + 60 * MIN, samples: [[t[1] + 59 * MIN, 50, 0]] };
+  const s = settle(cfg, stats, camp, { kills: 0, losses: 0, top: {} }, { our: 1, ourMax: 1, their: 1, theirMax: 1 }, []);
+  assert.equal(s.swing, null);
+  assert.doesNotMatch(reportMessage(cfg, roster, stats, s, null).embeds[0].description, /Net/);
+});
+
+test("statsTick keeps the town halls from the camp's first read for the swing", async () => {
+  const storage = memStorage();
+  const posts = [];
+  const env = { CAMP_WEBHOOK: "https://discord.com/api/webhooks/1/x" };
+  const fetchImpl = async (url, init) => (posts.push(JSON.parse(init.body)), new Response("{}", { status: 200 }));
+  const row = { id: "c9", sector: 512, startsAt: new Date(t[0]).toISOString(), endsAt: new Date(t[0] + 60 * MIN).toISOString(), attackerScore: 50, defenderScore: 0 };
+  let open = true;
+  let hp = [9000, 8000];
+  const at = (m) => new Date(t[0] + m * MIN).toISOString();
+  const game = {
+    call: async (name) => {
+      if (name === "war.getWarKills")
+        return [
+          { killedAt: at(20), killerVillageId: US, victimVillageId: "AKI", sector: 7 },
+          { killedAt: at(30), killerVillageId: "AKI", victimVillageId: US, sector: 7 },
+        ];
+      return {
+        camps: open ? [row] : [],
+        "war.attackerWarHealth": hp[0],
+        "war.attackerWarHealthMax": 10000,
+        "war.defenderWarHealth": hp[1],
+        "war.defenderWarHealthMax": 10000,
+        "war.rules.campDamage": 300,
+      };
+    },
+  };
+  const live = [{ id: "c9", sector: 512, endsAt: row.endsAt }];
+  await statsTick({ env, storage, game, roster, liveCamps: live, now: t[0] + 1 * MIN, fetchImpl });
+  hp = [8990, 7990];
+  await statsTick({ env, storage, game, roster, liveCamps: live, now: t[0] + 30 * MIN, fetchImpl });
+  open = false;
+  hp = [8980, 7650]; // camp win 300 + fights
+  await statsTick({ env, storage, game, roster, liveCamps: [], now: t[0] + 61 * MIN, fetchImpl });
+  assert.equal(posts.length, 1);
+  assert.match(posts[0].embeds[0].description, /Camp \+300 · Fights \+30 \(1 kill, 1 death\) · \*\*Net \+330\*\*/);
+});

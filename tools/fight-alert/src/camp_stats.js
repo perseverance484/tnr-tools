@@ -60,11 +60,33 @@ export function guardRecord(cfg, camp, kills) {
   return out;
 }
 
+/**
+ * The camp hour's town hall swing for our side: the camp result plus everything the fights did
+ * to both town halls while the camp was open. hp0 is both town halls at the camp's first read,
+ * health is both after the camp resolved. Net is their loss minus ours, so the daily decay,
+ * which hits both halls alike, cancels out. Fights is whatever of the net the camp didn't do.
+ */
+export function campSwing(cfg, camp, kills, health, result, dmg) {
+  if (!camp.hp0 || !health) return null;
+  const net = (Number(camp.hp0.their) - Number(health.their)) - (Number(camp.hp0.our) - Number(health.our));
+  const campPart = result === "win" ? dmg : result === "loss" ? -dmg : 0;
+  const out = { camp: campPart, fights: net - campPart, net, kills: 0, deaths: 0 };
+  for (const k of kills || []) {
+    const at = new Date(k.killedAt).getTime();
+    if (!(at >= camp.startsAt && at <= camp.endsAt)) continue;
+    if (k.killerVillageId === cfg.ourVillageId) out.kills += 1;
+    else if (k.victimVillageId === cfg.ourVillageId) out.deaths += 1;
+  }
+  return out;
+}
+
+const signed = (n) => (n > 0 ? `+${fmt(n)}` : n < 0 ? `−${fmt(-n)}` : "0");
+
 const topOf = (counts) =>
   Object.entries(counts || {}).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0] || null;
 
 /** Fold one closed camp into the war totals and records; returns the camp's summary. */
-export function settle(cfg, stats, camp, guards, health) {
+export function settle(cfg, stats, camp, guards, health, kills = []) {
   const last = camp.samples[camp.samples.length - 1] || [camp.endsAt, 0, 0];
   const [our, their] = [last[1], last[2]];
   const result = our > their ? "win" : our < their ? "loss" : "tie";
@@ -93,6 +115,7 @@ export function settle(cfg, stats, camp, guards, health) {
     minute,
     guards,
     health,
+    swing: campSwing(cfg, camp, kills, health, result, result === "tie" ? 0 : dmg),
     lateRead: camp.endsAt - last[0] > 3 * MIN,
   };
 }
@@ -111,6 +134,12 @@ export function reportMessage(cfg, roster, stats, s, nextStartMs) {
         ? `Our town hall takes ${fmt(s.damage)}.`
         : "Nobody's town hall takes damage.";
   const desc = [`**${us} ${fmt(s.our)} · ${them} ${fmt(s.their)}** camp points`, outcome];
+  if (s.swing) {
+    const w = s.swing;
+    desc.push(
+      `Camp ${signed(w.camp)} · Fights ${signed(w.fights)} (${w.kills} kill${w.kills === 1 ? "" : "s"}, ${w.deaths} death${w.deaths === 1 ? "" : "s"}) · **Net ${signed(w.net)}**`,
+    );
+  }
   if (s.lateRead) desc.push("Final score read a few minutes before close, so it may be a little short.");
   if (nextStartMs) desc.push(`Next camp opens <t:${unix(nextStartMs)}:R>.`);
   const topCamp = topOf(s.guards.top);
@@ -198,6 +227,7 @@ export async function statsTick({ env, storage, game, roster, liveCamps = [], no
     const endsAt = new Date(row.endsAt).getTime();
     const c = (stats.camps[row.id] ||= { n: campNumber(roster, startsAt), sector: row.sector, startsAt, endsAt, samples: [], reported: false });
     if (c.reported || at >= c.endsAt) continue;
+    if (!c.hp0 && health) c.hp0 = { our: health.our, their: health.their };
     const [our, their] = sideScores(cfg, row);
     c.samples.push([at, our, their]);
     if (c.samples.length > 90) c.samples.splice(0, c.samples.length - 90);
@@ -217,11 +247,11 @@ export async function statsTick({ env, storage, game, roster, liveCamps = [], no
     const times = campTimes(roster);
     for (const [, c] of done.sort((a, b) => a[1].endsAt - b[1].endsAt)) {
       const guards = guardRecord(cfg, c, kills);
-      const s = settle(campCfg, stats, c, guards, health);
+      const s = settle(campCfg, stats, c, guards, health, kills);
       const next = c.n && c.n < times.length ? times[c.n] : null;
       const result = await postCamp(env, reportMessage(cfg, roster, stats, s, next && !uncontested(roster, c.n + 1) ? next : null), fetchImpl);
       c.reported = true;
-      c.summary = { our: s.our, their: s.their, result: s.result, kills: guards.kills, losses: guards.losses, posted: result.ok };
+      c.summary = { our: s.our, their: s.their, result: s.result, kills: guards.kills, losses: guards.losses, swing: s.swing, posted: result.ok };
       c.samples = [];
       if (!result.ok) stats.lastError = `report post: ${result.status} ${result.error}`;
     }
