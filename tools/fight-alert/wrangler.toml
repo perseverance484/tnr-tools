@@ -17,14 +17,15 @@ ALERT_OWN_FIGHTS = "false"
 SWAP_ENABLED = "false"
 P1_LOADOUT_ID = "soXekhNjk7qihu-Rsok-6"
 P2_LOADOUT_ID = "ZVfObjuW5xO462WiR5UMQ"
+# OFF since Dec 20 (Akikaze war ended 3:34 PM CT; dauntless: "War room bot needs to be turned off").
 # War camp pings to the war channel (src/camps.js; roster in src/camp_roster.json). Needs the
 # CAMP_WEBHOOK secret (the war channel's Discord webhook URL). Live camp pings also need the
 # game sign-in (/auth/start); without it only the schedule heads-ups go out.
-CAMPS_ENABLED = "true"
+CAMPS_ENABLED = "false"
 # Camp reports after each camp closes (src/camp_stats.js). Read only.
-CAMP_STATS_ENABLED = "true"
+CAMP_STATS_ENABLED = "false"
 # Daily war room posts from the repo (src/daily.js), posted with CAMP_WEBHOOK, no pings.
-DAILY_ENABLED = "true"
+DAILY_ENABLED = "false"
 # NTFY_TOPIC is a secret, set with `wrangler secret put NTFY_TOPIC` (the deploy workflow does it).
 # Optional overrides: PUSHER_KEY, GAME_ORIGIN, SOKETI_URL, NTFY_URL, MCP_URL.
 
