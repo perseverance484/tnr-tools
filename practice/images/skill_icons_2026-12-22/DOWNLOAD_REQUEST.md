@@ -1,10 +1,10 @@
-# Download request: skill tree icons
+# Download request: skill tree and jutsu icons
 
 Paste everything below the line into Claude Code in the tnr-tools repo.
 
 ---
 
-Download these 42 public game images from their original addresses, exactly as listed, and save them under `practice/images/skill_icons_2026-12-22/` in this repo. Use a plain download (curl or similar) from each address. If an address fails, skip it and list it at the end; don't look for the file anywhere else.
+Download these 44 public game images from their original addresses, exactly as listed, and save them under `practice/images/skill_icons_2026-12-22/` in this repo. Use a plain download (curl or similar) from each address. If an address fails, skip it and list it at the end; don't look for the file anywhere else.
 
 | Save as | Address |
 |---|---|
@@ -50,9 +50,11 @@ Download these 42 public game images from their original addresses, exactly as l
 | `the_best_defense.png` | https://ui0arpl8sm.ufs.sh/f/uz3w6lUs0Eh0vRBC439hX.png |
 | `vampire_ii_electric_boogaloo.png` | https://ui0arpl8sm.ufs.sh/f/qxs_QMj_rAWJZ05ulIzC4.png |
 | `zephyrmaniac.png` | https://ui0arpl8sm.ufs.sh/f/qO6uhyWOmJaX0VP-eu4UL.png |
+| `gaze_into_yomi.webp` | https://ui0arpl8sm.ufs.sh/f/Hzww9EQvYURJbhfffpAtYUndMi56GkX19q0A4PzyeIloBrEa |
+| `abyssal_surge.webp` | https://ui0arpl8sm.ufs.sh/f/Hzww9EQvYURJF0etvyLG2iOewJtjGzvNcmEX3TBnoSfMDZPH |
 
 Check each file's real type with `file` and change only the extension if it isn't the one above.
 
 When done:
 1. Print each saved file with its size and type, plus any that failed.
-2. `git add practice/images/skill_icons_2026-12-22`, commit with the message `Add skill tree icons`, and push to the branch `claude/project-thread-g18t87` (create it from main if it doesn't exist). Don't push to main.
+2. `git add practice/images/skill_icons_2026-12-22`, commit with the message `Add skill tree and jutsu icons`, and push to the branch `claude/project-thread-g18t87` (create it from main if it doesn't exist). Don't push to main.
