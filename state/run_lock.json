@@ -1,11 +1,10 @@
 {
- "holder": "claude",
- "token": "fbab12e0c231454f867e385253116d7c",
- "job": "hidden content build, dungeon thread",
- "instance": null,
- "ttlMinutes": 180,
- "claimedAt": "2026-12-22T16:59:13.744Z",
- "heartbeatAt": "2026-12-22T17:56:19.379Z",
- "expiresAt": "2026-12-22T20:56:19.379Z",
- "note": "One game writer per account at a time (RUL-2026-11-07-133). Written only by forge/tools/run_lock.mjs or Forge; do not hand-edit."
+ "holder": null,
+ "token": null,
+ "job": null,
+ "releasedBy": "claude",
+ "releasedInstance": null,
+ "releasedJob": "hidden content build, dungeon thread",
+ "releasedAt": "2026-12-22T17:58:44.333Z",
+ "note": "Free. Claim with node forge/tools/run_lock.mjs claim --holder NAME --job TEXT (RUL-2026-11-07-133)."
 }
