@@ -4,7 +4,7 @@ Paste everything below the line into Claude Code in the tnr-tools repo.
 
 ---
 
-Download these 45 public game images from their original addresses, exactly as listed, and save them under `practice/images/skill_icons_2026-12-22/` in this repo. Use a plain download (curl or similar) from each address. If an address fails, skip it and list it at the end; don't look for the file anywhere else.
+Download these 44 public game images from their original addresses, exactly as listed, and save them under `practice/images/skill_icons_2026-12-22/` in this repo. Use a plain download (curl or similar) from each address. If an address fails, skip it and list it at the end; don't look for the file anywhere else.
 
 | Save as | Address |
 |---|---|
@@ -52,7 +52,6 @@ Download these 45 public game images from their original addresses, exactly as l
 | `zephyrmaniac.png` | https://ui0arpl8sm.ufs.sh/f/qO6uhyWOmJaX0VP-eu4UL.png |
 | `gaze_into_yomi.webp` | https://ui0arpl8sm.ufs.sh/f/Hzww9EQvYURJbhfffpAtYUndMi56GkX19q0A4PzyeIloBrEa |
 | `abyssal_surge.webp` | https://ui0arpl8sm.ufs.sh/f/Hzww9EQvYURJF0etvyLG2iOewJtjGzvNcmEX3TBnoSfMDZPH |
-| `quintessential_flake.jpg` | https://ui0arpl8sm.ufs.sh/f/0qTvniIzxdrBKC3yEYCft.jpg |
 
 Check each file's real type with `file` and change only the extension if it isn't the one above.
 
