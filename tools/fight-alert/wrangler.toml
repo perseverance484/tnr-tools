@@ -1,0 +1,66 @@
+name = "tnr-fight-alert"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# Wake the watcher every minute so it reconnects after a deploy or an eviction.
+[triggers]
+crons = ["* * * * *"]
+
+[vars]
+# The watched account's public user id (its live channel name) and display name.
+WATCH_USER_ID = "user_37qazcrgUPldBPI65bb25DQiCjz"
+WATCH_NAME = "dauntless"
+ALERT_OWN_FIGHTS = "false"
+# Lobby jutsu swap for fights someone else starts: P1 set when dauntless moves first, P2 when
+# second. Runs only after the owner signs the Worker in to the game at /auth/start.
+SWAP_ENABLED = "false"
+P1_LOADOUT_ID = "soXekhNjk7qihu-Rsok-6"
+P2_LOADOUT_ID = "ZVfObjuW5xO462WiR5UMQ"
+# OFF since Dec 20 (Akikaze war ended 3:34 PM CT; dauntless: "War room bot needs to be turned off").
+# War camp pings to the war channel (src/camps.js; roster in src/camp_roster.json). Needs the
+# CAMP_WEBHOOK secret (the war channel's Discord webhook URL). Live camp pings also need the
+# game sign-in (/auth/start); without it only the schedule heads-ups go out.
+CAMPS_ENABLED = "false"
+# Camp reports after each camp closes (src/camp_stats.js). Read only.
+CAMP_STATS_ENABLED = "false"
+# Daily war room posts from the repo (src/daily.js), posted with CAMP_WEBHOOK, no pings.
+DAILY_ENABLED = "false"
+# Territory War posts to the war channel (src/territory.js), with CAMP_WEBHOOK and the game
+# sign-in. Read only in the game, and never pings anyone. A change here needs a deploy.
+# dauntless turned them on Dec 21, with no pings. "false" turns them off.
+TERRITORY_ENABLED = "true"
+# NTFY_TOPIC is a secret, set with `wrangler secret put NTFY_TOPIC` (the deploy workflow does it).
+# Optional overrides: PUSHER_KEY, GAME_ORIGIN, SOKETI_URL, NTFY_URL, MCP_URL.
+
+[[durable_objects.bindings]]
+name = "WATCHER"
+class_name = "FightWatcher4"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["FightWatcher"]
+
+# v2 replaces the class so a deploy restarts the watcher on the new code (an open outbound
+# socket kept the old instance running after the first redeploy).
+[[migrations]]
+tag = "v2"
+renamed_classes = [{ from = "FightWatcher", to = "FightWatcher2" }]
+
+# v3: one more replacement to retire the instance still running the pre-swap code. From
+# here on a deploy resets the watcher itself (DEPLOY_ID, see src/index.js).
+[[migrations]]
+tag = "v3"
+renamed_classes = [{ from = "FightWatcher2", to = "FightWatcher3" }]
+
+# v4: the rename in v3 kept the old instance (and its code) running, so start a new class.
+# FightWatcher3 is deleted in a later migration, once no binding points at it.
+[[migrations]]
+tag = "v4"
+new_sqlite_classes = ["FightWatcher4"]
+
+# v5: delete the old class, whose instance still ran the pre-swap code (and would send a
+# second alert per fight).
+[[migrations]]
+tag = "v5"
+deleted_classes = ["FightWatcher3"]

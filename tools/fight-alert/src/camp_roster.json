@@ -1,0 +1,171 @@
+{
+  "_about": "Akikaze war camp roster. Camp numbers match the war room post. Names under guards are keys of people; put each person's Discord user id (17-20 digits, Developer Mode > Copy User ID) in people. A name with no id shows in bold and is not pinged. Changing this file needs a redeploy.",
+  "war": "Hyorin vs Akikaze",
+  "firstAt": 1797511446,
+  "intervalMinutes": 300,
+  "durationMinutes": 60,
+  "count": 34,
+  "people": {
+    "Hinotsu": {
+      "discordId": "76136200980664320",
+      "note": "Sloth on Discord, the camp clearer"
+    },
+    "dauntless": {
+      "discordId": "1459097661331210301"
+    },
+    "ShisuiUchiha": {
+      "discordId": "287415037620912129"
+    },
+    "Branks": {
+      "discordId": "369639853177962497"
+    },
+    "Winta": {
+      "discordId": "329650111347163138",
+      "note": "Guard and backup clearer, 6 PM to 12 AM Eastern"
+    },
+    "Silent": {
+      "discordId": "123065898599841792"
+    }
+  },
+  "clearer": {
+    "person": "Hinotsu",
+    "skip": [
+      10,
+      15,
+      34
+    ],
+    "_skip": "Hinotsu (Sloth): all but the 3 and 4 AM camps; read as Central time (camps 10, 15, 34)"
+  },
+  "uncontested": [
+    5,
+    10,
+    15,
+    20,
+    29,
+    34
+  ],
+  "_uncontested": "dauntless, Dec 17: leave any camps between 2 AM and 6 AM CT empty; anyone awake can try on their own. No heads-up, no pings, a plain live post.",
+  "guards": {
+    "1": [
+      "dauntless",
+      "ShisuiUchiha"
+    ],
+    "2": [
+      "dauntless",
+      "ShisuiUchiha"
+    ],
+    "3": [
+      "dauntless",
+      "Branks"
+    ],
+    "4": [
+      "dauntless",
+      "ShisuiUchiha",
+      "Branks",
+      "Winta"
+    ],
+    "5": [],
+    "6": [
+      "dauntless",
+      "ShisuiUchiha",
+      "Branks"
+    ],
+    "7": [
+      "dauntless"
+    ],
+    "8": [
+      "ShisuiUchiha",
+      "Winta"
+    ],
+    "9": [
+      "ShisuiUchiha",
+      "Winta"
+    ],
+    "10": [],
+    "11": [
+      "ShisuiUchiha",
+      "Branks"
+    ],
+    "12": [
+      "Branks"
+    ],
+    "13": [
+      "Branks",
+      "Winta"
+    ],
+    "14": [
+      "ShisuiUchiha",
+      "Branks"
+    ],
+    "15": [],
+    "16": [
+      "Branks"
+    ],
+    "17": [
+      "Silent"
+    ],
+    "18": [
+      "Winta"
+    ],
+    "19": [],
+    "20": [
+      "Branks"
+    ],
+    "21": [
+      "Branks"
+    ],
+    "22": [
+      "Branks"
+    ],
+    "23": [
+      "Branks",
+      "Winta"
+    ],
+    "24": [],
+    "25": [
+      "ShisuiUchiha"
+    ],
+    "26": [
+      "Silent"
+    ],
+    "27": [
+      "Branks"
+    ],
+    "28": [
+      "Branks",
+      "Winta"
+    ],
+    "29": [],
+    "30": [
+      "ShisuiUchiha"
+    ],
+    "31": [
+      "ShisuiUchiha"
+    ],
+    "32": [
+      "Branks",
+      "Winta"
+    ],
+    "33": [
+      "Branks",
+      "Winta"
+    ],
+    "34": []
+  },
+  "stats": {
+    "warId": "6H4uGmwnlKbfEHmeQp1Ox",
+    "ourSide": "attacker",
+    "ourVillageId": "9FZf8b9E7tZJZTaChmhHB",
+    "ourName": "Hyorin",
+    "theirName": "Akikaze",
+    "campDamage": 300
+  },
+  "daily": {
+    "source": "https://raw.githubusercontent.com/perseverance484/tnr-tools/claude/project-thread-z9bcgb/tnr/war/akikaze_dec17/daily",
+    "postAt": "20:41",
+    "graceMinutes": 120,
+    "firstDate": "2026-12-17",
+    "lastDate": "2026-12-23",
+    "_daily": "A scheduled task pushes <Central date>/post.json plus images (and final/ when the war ends); the bot posts each at 8:41 PM Central, no pings. See src/daily.js."
+  }
+}
