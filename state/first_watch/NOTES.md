@@ -1,0 +1,14 @@
+# The First Watch, Ghost Ship weekend (Fri Jan 1 to Mon Jan 4 2027, 6 PM Central)
+
+Built hidden 2026-12-30, read back 4/4: pages SGKehM2akMHZfPC4hzylk (81 and up), e2qa66iwqaeL9ihbT-NfF (30 to 80);
+Wreck Sighted x_uZsbZyRIdddVkffo9MY (81 and up), 2O9klB34chulOGOthlO9N (30 to 80).
+
+Next, only on the director's go: push/708_first_watch_opening.json. Re-read each live record first, send it whole.
+Dates hold the quests shut until 2027-01-02 00:00 UTC. The Friday 6 PM check reopens both Wrecks to the page's endsAt.
+
+Open question: the Lantern trade. Live it sells one per player ever (retryDelay none, maxCompletes 1). Director Nov 13
+"1 lantern per" weekend, by a fresh copy each Friday; never re-issued since Nov 14. Fresh copy (add its id to fw_trade
+and fws_trade on the hidden pages) or weekly (two in one weekend, the game week turns Sunday 6 PM).
+
+Not asked for, reported: five level 30 chart runs are quest rank A, so a Chunin cannot start them (Flooded Stores,
+Quarantined Archive, Spoiled Hold, Captain's Watch, Drowned Foundry), against "No rank gates, just level gates" (Nov 13).
