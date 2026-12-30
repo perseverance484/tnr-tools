@@ -1447,6 +1447,27 @@
       "status": "done",
       "result": "harvests/inbox/2026-11-17_push627_skyglass_charts_event_items.json: 14/14 VERIFIED (2026-11-17)",
       "note": " [Harvested 2026-11-28 from ccr-8d5810e2-036hwx, repo review W1.] Id 627 collides with main 627 (White Tiger); suffixed."
+    },
+    {
+      "id": "706",
+      "manifest": "push/706_first_watch_hidden.json + push/707_first_watch_open_orders.json",
+      "what": "Ghost Ship weekend Jan 1 to 4 2027, The First Watch: two Watch Log pages and two Wreck Sighted copies, HIDDEN, dated 2027-01-02 to 2027-01-05 UTC",
+      "build": "python3 push/first_watch_pages.gen.py --live DIR build --pages HI LO",
+      "runner": "connector (by hand)",
+      "status": "done",
+      "waitsFor": [],
+      "result": "harvests/inbox/2026-12-30_push706_first_watch_hidden.json"
+    },
+    {
+      "id": "708",
+      "manifest": "push/708_first_watch_opening.json",
+      "what": "Opening list for that weekend: unhide pages and Wreck Sighted, Wreck gates, hide the Captain's Watch copies, text fixes, Lantern re-issue",
+      "runner": "connector (by hand)",
+      "status": "waiting",
+      "waitsFor": [
+        "the director's go"
+      ],
+      "result": ""
     }
   ]
 }

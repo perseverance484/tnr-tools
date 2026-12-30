@@ -1,0 +1,42 @@
+{
+ "_note": "By hand over the game connection under the run lock, 2026-12-30 20:39 to 21:00Z. push/706 records created hidden and written in their final state (both pages with every order open at once, i.e. push/707), each read back in full with `first_watch_pages.gen.py readback`: 4/4 OK. Nothing visible to players changed.",
+ "manifest": "push/706_first_watch_hidden.json",
+ "entries": [
+  {
+   "entity": "quest",
+   "slot": "create",
+   "srcId": "fw706_page_high",
+   "name": "The Watch Log: The First Watch",
+   "id": "SGKehM2akMHZfPC4hzylk",
+   "state": "ok",
+   "hidden": true
+  },
+  {
+   "entity": "quest",
+   "slot": "create",
+   "srcId": "fw706_page_low",
+   "name": "The Watch Log: The First Watch (Shallows)",
+   "id": "e2qa66iwqaeL9ihbT-NfF",
+   "state": "ok",
+   "hidden": true
+  },
+  {
+   "entity": "quest",
+   "slot": "create",
+   "srcId": "fw706_ws_high",
+   "name": "Wreck Sighted: The First Watch (Level 81 and up)",
+   "id": "x_uZsbZyRIdddVkffo9MY",
+   "state": "ok",
+   "hidden": true
+  },
+  {
+   "entity": "quest",
+   "slot": "create",
+   "srcId": "fw706_ws_low",
+   "name": "Wreck Sighted: The First Watch (Levels 30 to 80)",
+   "id": "2O9klB34chulOGOthlO9N",
+   "state": "ok",
+   "hidden": true
+  }
+ ]
+}
