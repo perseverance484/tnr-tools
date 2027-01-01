@@ -15,3 +15,6 @@ Quarantined Archive, Spoiled Hold, Captain's Watch, Drowned Foundry), against "N
 
 Jan 1: approved, one Lantern each (settles the open question: fresh copy). Part 1 done 17:58Z: Wreck gates and text, both
 Captain's Watch copies hidden. Part 2 at 6 PM Central: OPENING_6PM.md.
+
+Dailies, Jan 1: director asked for unlimited, then "Leave at 20". Nothing was changed. The five are 20 a day each, and the
+game caps each player at 20 NPC quests a day in all (OVERWORLD_QUEST_ROLLS_PER_DAY), which no quest setting lifts.
