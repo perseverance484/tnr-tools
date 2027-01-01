@@ -1463,11 +1463,12 @@
       "manifest": "push/708_first_watch_opening.json",
       "what": "Opening list for that weekend: unhide pages and Wreck Sighted, Wreck gates, hide the Captain's Watch copies, text fixes, Lantern re-issue",
       "runner": "connector (by hand)",
-      "status": "waiting",
+      "status": "running",
       "waitsFor": [
-        "the director's go"
+        "2027-01-02T00:00Z, the opening hour"
       ],
-      "result": ""
+      "note": "Approved Jan 1, one Lantern each. Part 1 (nothing visible) done 17:58Z; part 2 is state/first_watch/OPENING_6PM.md.",
+      "result": "harvests/inbox/2027-01-01_push708_part1_first_watch.json"
     }
   ]
 }

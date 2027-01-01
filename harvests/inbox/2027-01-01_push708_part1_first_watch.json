@@ -1,0 +1,38 @@
+{
+ "_note": "Part 1 of push/708, by hand over the game connection under the run lock, 2027-01-01 17:54 to 17:58Z, on the director's approval of Jan 1 (one Lantern each). Every record on the list was re-read first: nothing differed from what was approved. Only the steps players cannot see ran. Part 2 runs at 2027-01-02T00:00Z: state/first_watch/OPENING_6PM.md.",
+ "manifest": "push/708_first_watch_opening.json (part 1)",
+ "entries": [
+  {
+   "entity": "dungeon",
+   "slot": "edit",
+   "id": "RHqzYdY4EAQA9HwsBKWDS",
+   "name": "Skyglass Wreck",
+   "state": "ok",
+   "changed": "prerequisite now x_uZsbZyRIdddVkffo9MY, description fixes; expiresAt still 2026-12-08, closed"
+  },
+  {
+   "entity": "dungeon",
+   "slot": "edit",
+   "id": "j4QEUtjbK_lbOYUPVoidk",
+   "name": "Faded Skyglass Wreck",
+   "state": "ok",
+   "changed": "prerequisite now 2O9klB34chulOGOthlO9N, description fix; expiresAt still 2026-12-08, closed"
+  },
+  {
+   "entity": "quest",
+   "slot": "edit",
+   "id": "Lvi-sLKkoHGG9TcWplAp7",
+   "name": "Wreck Sighted: The Captain's Watch (Level 81 and up)",
+   "state": "ok",
+   "changed": "hidden true, nothing else"
+  },
+  {
+   "entity": "quest",
+   "slot": "edit",
+   "id": "o6KnZ4dhJUCsuGQ-LX2qR",
+   "name": "Wreck Sighted: The Captain's Watch (Levels 30 to 80)",
+   "state": "ok",
+   "changed": "hidden true, nothing else"
+  }
+ ]
+}

@@ -12,3 +12,6 @@ and fws_trade on the hidden pages) or weekly (two in one weekend, the game week 
 
 Not asked for, reported: five level 30 chart runs are quest rank A, so a Chunin cannot start them (Flooded Stores,
 Quarantined Archive, Spoiled Hold, Captain's Watch, Drowned Foundry), against "No rank gates, just level gates" (Nov 13).
+
+Jan 1: approved, one Lantern each (settles the open question: fresh copy). Part 1 done 17:58Z: Wreck gates and text, both
+Captain's Watch copies hidden. Part 2 at 6 PM Central: OPENING_6PM.md.
