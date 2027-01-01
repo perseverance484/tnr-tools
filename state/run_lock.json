@@ -1,11 +1,10 @@
 {
- "holder": "claude",
- "job": "push/709 Salvager dailies unlimited (director 2027-01-01 21:52Z)",
- "token": "501b20330f7d4a819f07a8493d8fae85",
- "instance": null,
- "ttlMinutes": 60,
- "claimedAt": "2027-01-01T21:56:13.383Z",
- "heartbeatAt": "2027-01-01T21:56:13.383Z",
- "expiresAt": "2027-01-01T22:56:13.383Z",
- "note": "One game writer per account at a time (RUL-2026-11-07-133). Written only by forge/tools/run_lock.mjs or Forge; do not hand-edit."
+ "holder": null,
+ "token": null,
+ "job": null,
+ "releasedBy": "claude",
+ "releasedInstance": null,
+ "releasedJob": "push/709 Salvager dailies unlimited (director 2027-01-01 21:52Z)",
+ "releasedAt": "2027-01-01T21:57:19.150Z",
+ "note": "Free. Claim with node forge/tools/run_lock.mjs claim --holder NAME --job TEXT (RUL-2026-11-07-133)."
 }
