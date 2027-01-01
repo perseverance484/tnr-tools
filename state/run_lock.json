@@ -1,11 +1,10 @@
 {
- "holder": "thread-xmas-caches",
- "job": "hide 12 xmas items",
- "token": "b0ba4b21d7414442806101ee70ff196c",
- "instance": null,
- "ttlMinutes": 45,
- "claimedAt": "2027-01-01T06:40:59.918Z",
- "heartbeatAt": "2027-01-01T06:40:59.918Z",
- "expiresAt": "2027-01-01T07:25:59.918Z",
- "note": "One game writer per account at a time (RUL-2026-11-07-133). Written only by forge/tools/run_lock.mjs or Forge; do not hand-edit."
+ "holder": null,
+ "token": null,
+ "job": null,
+ "releasedBy": "thread-xmas-caches",
+ "releasedInstance": null,
+ "releasedJob": "hide 12 xmas items",
+ "releasedAt": "2027-01-01T06:48:21.906Z",
+ "note": "Free. Claim with node forge/tools/run_lock.mjs claim --holder NAME --job TEXT (RUL-2026-11-07-133)."
 }
