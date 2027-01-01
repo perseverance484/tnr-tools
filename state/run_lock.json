@@ -1,10 +1,11 @@
 {
- "holder": null,
- "token": null,
- "job": null,
- "releasedBy": "claude",
- "releasedInstance": null,
- "releasedJob": "push/709 Salvager dailies unlimited (director 2027-01-01 21:52Z)",
- "releasedAt": "2027-01-01T21:57:19.150Z",
- "note": "Free. Claim with node forge/tools/run_lock.mjs claim --holder NAME --job TEXT (RUL-2026-11-07-133)."
+ "holder": "claude",
+ "job": "push/706 re-cut: Wreck Sighted straight to the Wreck, hidden (director 2027-01-01 22:04Z)",
+ "token": "ea50a72c27c5403cb96610a9f2c88502",
+ "instance": null,
+ "ttlMinutes": 60,
+ "claimedAt": "2027-01-01T22:07:13.694Z",
+ "heartbeatAt": "2027-01-01T22:07:13.694Z",
+ "expiresAt": "2027-01-01T23:07:13.694Z",
+ "note": "One game writer per account at a time (RUL-2026-11-07-133). Written only by forge/tools/run_lock.mjs or Forge; do not hand-edit."
 }
