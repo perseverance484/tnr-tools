@@ -436,8 +436,8 @@
    "name": "Wreck Sighted: The First Watch (Level 81 and up)",
    "data": {
     "name": "Wreck Sighted: The First Watch (Level 81 and up)",
-    "description": "The Ghost Ship has come down off Wake Island. A salvager by the fire has watched everyone who went aboard. Hear her out to open the Skyglass Wreck and this weekend's watch log page for level 81 and up.",
-    "successDescription": "You have your first chart. Use it from your inventory to start its run. Salvage trades and this weekend's watch log page are on the Wake Island board. Her shore work is in sector 210, by the Wrecks.",
+    "description": "On the last night of the year the Ghost Ship's bell rang sixteen times, and nobody living was aboard. Go straight to the Skyglass Wreck in sector 210 (21/6) and hear out the Salvager on the beach below it. She gives you your first chart and this weekend's watch log page for level 81 and up, and the Wreck opens to you.",
+    "successDescription": "The Wreck is open to you, and you have your first chart. Use it from your inventory to start its run. This weekend's watch log page is in your Logbook. Salvage trades are on the Wake Island board, and her shore work is in sector 210, by the Wrecks.",
     "image": "https://ui0arpl8sm.ufs.sh/f/G7m7lRtuN6-aC2n2QyP3b.png",
     "questType": "event",
     "questRank": "D",
@@ -460,6 +460,21 @@
      "isolated": false,
      "entryItems": [],
      "objectives": [
+      {
+       "id": "m_wreck",
+       "task": "move_to_location",
+       "description": "<b>Go to the Skyglass Wreck</b> (sector 210, 21/6). The Salvager keeps a fire on the beach below it, and she heard the bell too.",
+       "successDescription": "The Salvager looks up from her fire. Open your Logbook to hear her out.",
+       "sectorType": "specific",
+       "locationType": "specific",
+       "sector": 210,
+       "longitude": 21,
+       "latitude": 6,
+       "hideLocation": false,
+       "nextObjectiveId": "d_open",
+       "sceneBackground": "rX78pJPETsUL2JrsSvGHn",
+       "sceneCharacters": []
+      },
       {
        "id": "d_open",
        "task": "dialog",
@@ -1177,7 +1192,7 @@
       {
        "id": "w_board",
        "task": "dialog",
-       "description": "\"I keep their <b>watch log</b>. It washes up a page at a time. I dry one each weekend and pin it up in the <b>Administration Building</b>.\"<br><br><i>Two pages go up each weekend: one for levels 30 to 80, one for 81 and up. Your band's Wreck Sighted hands you yours. Take it first: only what you do while you carry it counts.</i>",
+       "description": "\"I keep their <b>watch log</b>. It washes up a page at a time. I dry one each weekend and hand it to whoever comes down to look.\"<br><br><i>There are two pages each weekend: one for levels 30 to 80, one for 81 and up. Your band's Wreck Sighted puts yours in your Logbook. Take it first: only what you do while you carry it counts.</i>",
        "nextObjectiveId": [
         {
          "text": "What's on a page?",
@@ -1309,7 +1324,7 @@
       {
        "id": "z_chart",
        "task": "dialog",
-       "description": "She pulls a sheet from under a stone by the fire, dry when nothing else is. \"Came in on the bell. The Deck Warden's new roster. There's a name at the bottom I don't know.\"<br><br><i>The <b>Watch Roster</b> opens The Night Watch, from level 30. Use it from your inventory. Trades and the watch log page are on the Wake Island board. Her shore work is in sector 210. To hear all this again, take At the Salvager's Fire on the board.</i>",
+       "description": "She pulls a sheet from under a stone by the fire, dry when nothing else is. \"Came in on the bell. The Deck Warden's new roster. There's a name at the bottom I don't know.\"<br><br><i>The <b>Watch Roster</b> opens The Night Watch, from level 30. Use it from your inventory. Trades are on the Wake Island board. Her shore work is in sector 210. To hear all this again, take At the Salvager's Fire on the board.</i>",
        "nextObjectiveId": [
         {
          "text": "Take the chart",
@@ -1426,8 +1441,8 @@
    "name": "Wreck Sighted: The First Watch (Levels 30 to 80)",
    "data": {
     "name": "Wreck Sighted: The First Watch (Levels 30 to 80)",
-    "description": "The Ghost Ship has come down off Wake Island. A salvager by the fire has watched everyone who went aboard. Hear her out to open the Faded Skyglass Wreck and this weekend's watch log page for levels 30 to 80.",
-    "successDescription": "You have your first chart. Use it from your inventory to start its run. Salvage trades and this weekend's watch log page are on the Wake Island board. Her shore work is in sector 210, by the Wrecks.",
+    "description": "On the last night of the year the Ghost Ship's bell rang sixteen times, and nobody living was aboard. Go straight to the Faded Skyglass Wreck in sector 210 (7/1) and hear out the Salvager on the beach below it. She gives you your first chart and this weekend's watch log page for levels 30 to 80, and the Wreck opens to you.",
+    "successDescription": "The Wreck is open to you, and you have your first chart. Use it from your inventory to start its run. This weekend's watch log page is in your Logbook. Salvage trades are on the Wake Island board, and her shore work is in sector 210, by the Wrecks.",
     "image": "https://ui0arpl8sm.ufs.sh/f/G7m7lRtuN6-aC2n2QyP3b.png",
     "questType": "event",
     "questRank": "D",
@@ -1450,6 +1465,21 @@
      "isolated": false,
      "entryItems": [],
      "objectives": [
+      {
+       "id": "m_wreck",
+       "task": "move_to_location",
+       "description": "<b>Go to the Faded Skyglass Wreck</b> (sector 210, 7/1). The Salvager keeps a fire on the beach below it, and she heard the bell too.",
+       "successDescription": "The Salvager looks up from her fire. Open your Logbook to hear her out.",
+       "sectorType": "specific",
+       "locationType": "specific",
+       "sector": 210,
+       "longitude": 7,
+       "latitude": 1,
+       "hideLocation": false,
+       "nextObjectiveId": "d_open",
+       "sceneBackground": "rX78pJPETsUL2JrsSvGHn",
+       "sceneCharacters": []
+      },
       {
        "id": "d_open",
        "task": "dialog",
@@ -2167,7 +2197,7 @@
       {
        "id": "w_board",
        "task": "dialog",
-       "description": "\"I keep their <b>watch log</b>. It washes up a page at a time. I dry one each weekend and pin it up in the <b>Administration Building</b>.\"<br><br><i>Two pages go up each weekend: one for levels 30 to 80, one for 81 and up. Your band's Wreck Sighted hands you yours. Take it first: only what you do while you carry it counts.</i>",
+       "description": "\"I keep their <b>watch log</b>. It washes up a page at a time. I dry one each weekend and hand it to whoever comes down to look.\"<br><br><i>There are two pages each weekend: one for levels 30 to 80, one for 81 and up. Your band's Wreck Sighted puts yours in your Logbook. Take it first: only what you do while you carry it counts.</i>",
        "nextObjectiveId": [
         {
          "text": "What's on a page?",
@@ -2299,7 +2329,7 @@
       {
        "id": "z_chart",
        "task": "dialog",
-       "description": "She pulls a sheet from under a stone by the fire, dry when nothing else is. \"Came in on the bell. The Deck Warden's new roster. There's a name at the bottom I don't know.\"<br><br><i>The <b>Watch Roster</b> opens The Night Watch, from level 30. Use it from your inventory. Trades and the watch log page are on the Wake Island board. Her shore work is in sector 210. To hear all this again, take At the Salvager's Fire on the board.</i>",
+       "description": "She pulls a sheet from under a stone by the fire, dry when nothing else is. \"Came in on the bell. The Deck Warden's new roster. There's a name at the bottom I don't know.\"<br><br><i>The <b>Watch Roster</b> opens The Night Watch, from level 30. Use it from your inventory. Trades are on the Wake Island board. Her shore work is in sector 210. To hear all this again, take At the Salvager's Fire on the board.</i>",
        "nextObjectiveId": [
         {
          "text": "Take the chart",

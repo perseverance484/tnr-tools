@@ -199,6 +199,10 @@ SWAPS = [
      "Carry one of each shard and use the Shard of the Crown to open <b>The Mother of Echoes</b>, the last fight."),
 ]
 TEXTS = {
+    "w_board": ("\"I keep their <b>watch log</b>. It washes up a page at a time. I dry one each weekend and hand it to "
+                "whoever comes down to look.\"<br><br><i>There are two pages each weekend: one for levels 30 to 80, one for "
+                "81 and up. Your band's Wreck Sighted puts yours in your Logbook. Take it first: only what you do while you "
+                "carry it counts.</i>"),
     "p_rot": ("\"Some charts come up already soaked in <b>Core Rot</b>. The rot remembers the place worse.\"<br><br><i>"
               "A tainted chart opens a harder run of The Sealed Reliquary or The Fall, where you pick 2 rewards. They "
               "drop now and then from the Spoiled Hold and The Fall, and rarely from the Quarantined Archive and the "
@@ -225,8 +229,17 @@ CHART_NEW = ("She pulls a sheet from under a stone by the fire, dry when nothing
              "The Night Watch, from level 30. Use it from your inventory. ")
 WS = {"high": {"srcId": "fw706_ws_high", "name": "Wreck Sighted: The First Watch (Level 81 and up)"},
       "low": {"srcId": "fw706_ws_low", "name": "Wreck Sighted: The First Watch (Levels 30 to 80)"}}
-WS_DONE = ("You have your first chart. Use it from your inventory to start its run. Salvage trades and this weekend's "
-           "watch log page are on the Wake Island board. Her shore work is in sector 210, by the Wrecks.")
+# Director 2027-01-01: "lets put the first quest straight in players logbooks, not wake island. Send them to the wreck
+# right away". Publishing an event quest inserts it for every player active in the last 7 days whose rank is within the
+# quest's rank (S covers all five; eventAssignment.ts, quests.ts update), and each player only sees their own band's.
+WS_DONE = ("The Wreck is open to you, and you have your first chart. Use it from your inventory to start its run. This "
+           "weekend's watch log page is in your Logbook. Salvage trades are on the Wake Island board, and her shore work "
+           "is in sector 210, by the Wrecks.")
+WRECK_TILE = {"high": (21, 6), "low": (7, 1)}
+WS_DESC = {k: (f"On the last night of the year the Ghost Ship's bell rang sixteen times, and nobody living was aboard. Go "
+               f"straight to the {WRECK[k][1]} in sector 210 ({x}/{y}) and hear out the Salvager on the beach below it. She "
+               f"gives you your first chart and this weekend's watch log page for {band}, and the Wreck opens to you.")
+           for k, (x, y), band in (("high", WRECK_TILE["high"], "level 81 and up"), ("low", WRECK_TILE["low"], "levels 30 to 80"))}
 FIELDS = ["name", "description", "successDescription", "image", "questType", "questRank", "requiredLevel", "maxLevel",
           "tierLevel", "prerequisiteQuestId", "requiredVillage", "requiredBloodlineId", "consecutiveObjectives",
           "maxAttempts", "maxCompletes", "retryDelay", "attemptDelay", "startsAt", "endsAt", "hidden", "content"]
@@ -244,6 +257,16 @@ TEXT_FIXES = [
      "<b>The Flooded Stores</b> \u00b7 Level 30+"),
 ]
 LIVE = None
+
+
+def go_to_wreck(key):
+    x, y = WRECK_TILE[key]
+    return {"id": "m_wreck", "task": "move_to_location",
+            "description": f"<b>Go to the {WRECK[key][1]}</b> (sector 210, {x}/{y}). The Salvager keeps a fire on the beach "
+                           "below it, and she heard the bell too.",
+            "successDescription": "The Salvager looks up from her fire. Open your Logbook to hear her out.",
+            "sectorType": "specific", "locationType": "specific", "sector": 210, "longitude": x, "latitude": y,
+            "hideLocation": False, "nextObjectiveId": "d_open", "sceneBackground": BG, "sceneCharacters": []}
 
 
 def live(qid):
@@ -276,11 +299,12 @@ def topics(objs):
 def ws_data(key, page_id):
     base = live(OLD_WS[key])
     d = {k: copy.deepcopy(base[k]) for k in FIELDS}
-    d.update(name=WS[key]["name"], hidden=True, startsAt=START, successDescription=WS_DONE)
+    d.update(name=WS[key]["name"], hidden=True, startsAt=START, successDescription=WS_DONE, description=WS_DESC[key])
     objs = d["content"]["objectives"]
     topics(objs)
     swap(node(objs, "n_rations"), RATIONS_OLD, RATIONS_NEW)
     swap(node(objs, "z_chart"), CHART_OLD, CHART_NEW)
+    swap(node(objs, "z_chart"), "Trades and the watch log page are on the Wake Island board.", "Trades are on the Wake Island board.")
     g, w = node(objs, "k_grant"), node(objs, "w_done")
     assert g["newQuestIds"] == [OLD_PAGE[key]]
     g["newQuestIds"] = [page_id]
@@ -288,6 +312,7 @@ def ws_data(key, page_id):
     w["reward_items"] = [{"ids": [ROSTER], "number": 100, "quantity": 1}]
     touched = {s[0] for s in SWAPS} | set(TEXTS) | {l[0] for l in LABELS} | {"n_rations", "z_chart", "k_grant", "w_done"}
     lint(d, base, touched)
+    objs.insert(0, go_to_wreck(key))
     return d
 
 
