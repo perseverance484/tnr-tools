@@ -1,10 +1,11 @@
 {
- "holder": null,
- "token": null,
- "job": null,
- "releasedBy": "claude",
- "releasedInstance": null,
- "releasedJob": "hidden AI record edits",
- "releasedAt": "2027-01-02T09:24:55.224Z",
- "note": "Free. Claim with node forge/tools/run_lock.mjs claim --holder NAME --job TEXT (RUL-2026-11-07-133)."
+ "holder": "claude",
+ "job": "hidden AI record edits",
+ "token": "dc0702c919a04fc5ba546af4d81049ee",
+ "instance": null,
+ "ttlMinutes": 90,
+ "claimedAt": "2027-01-02T09:26:15.161Z",
+ "heartbeatAt": "2027-01-02T09:26:15.161Z",
+ "expiresAt": "2027-01-02T10:56:15.161Z",
+ "note": "One game writer per account at a time (RUL-2026-11-07-133). Written only by forge/tools/run_lock.mjs or Forge; do not hand-edit."
 }
