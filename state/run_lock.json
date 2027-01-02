@@ -1,11 +1,10 @@
 {
- "holder": "claude",
- "job": "push/708 Ghost Ship opening (director 2027-01-02 00:07Z)",
- "token": "84805f47e7af41a888a7585010fe2da0",
- "instance": null,
- "ttlMinutes": 60,
- "claimedAt": "2027-01-02T00:07:26.628Z",
- "heartbeatAt": "2027-01-02T00:07:26.628Z",
- "expiresAt": "2027-01-02T01:07:26.628Z",
- "note": "One game writer per account at a time (RUL-2026-11-07-133). Written only by forge/tools/run_lock.mjs or Forge; do not hand-edit."
+ "holder": null,
+ "token": null,
+ "job": null,
+ "releasedBy": "claude",
+ "releasedInstance": null,
+ "releasedJob": "push/708 Ghost Ship opening (director 2027-01-02 00:07Z)",
+ "releasedAt": "2027-01-02T00:19:15.187Z",
+ "note": "Free. Claim with node forge/tools/run_lock.mjs claim --holder NAME --job TEXT (RUL-2026-11-07-133)."
 }
