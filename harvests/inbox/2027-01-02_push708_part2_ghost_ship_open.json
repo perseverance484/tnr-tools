@@ -1,0 +1,98 @@
+{
+ "_note": "Ghost Ship opening, part 2 (push/708, 707, 706). Director go: 2027-01-02T00:07:08Z 'Yes, open it now' (and Jan 1 17:47Z, 22:04Z). Run 00:08-00:19Z over the connector, all read back.",
+ "manifest": "push/708_first_watch_opening.json",
+ "entries": [
+  {
+   "entity": "quest",
+   "slot": "create",
+   "id": "xJRn5QgtBZ4lJhaRF7nHm",
+   "name": "The Salvager's Trade: The Lantern",
+   "state": "done",
+   "changed": "clone of 26MTz1wdUuKbfm1nPQNGU, visible, rank D, one per player"
+  },
+  {
+   "entity": "quest",
+   "slot": "edit",
+   "id": "26MTz1wdUuKbfm1nPQNGU",
+   "name": "The Salvager's Trade: The Lantern (old)",
+   "state": "done",
+   "changed": "hidden true"
+  },
+  {
+   "entity": "quest",
+   "slot": "edit",
+   "id": "SGKehM2akMHZfPC4hzylk",
+   "name": "The Watch Log: The First Watch",
+   "state": "done",
+   "changed": "hidden false; fw_trade + new Lantern id"
+  },
+  {
+   "entity": "quest",
+   "slot": "edit",
+   "id": "e2qa66iwqaeL9ihbT-NfF",
+   "name": "The Watch Log: The First Watch (Shallows)",
+   "state": "done",
+   "changed": "hidden false; fws_trade + new Lantern id"
+  },
+  {
+   "entity": "dungeon",
+   "slot": "edit",
+   "id": "RHqzYdY4EAQA9HwsBKWDS",
+   "name": "Skyglass Wreck",
+   "state": "done",
+   "changed": "expiresAt 2027-01-05T00:00Z"
+  },
+  {
+   "entity": "dungeon",
+   "slot": "edit",
+   "id": "j4QEUtjbK_lbOYUPVoidk",
+   "name": "Faded Skyglass Wreck",
+   "state": "done",
+   "changed": "expiresAt 2027-01-05T00:00Z"
+  },
+  {
+   "entity": "quest",
+   "slot": "edit",
+   "id": "x_uZsbZyRIdddVkffo9MY",
+   "name": "Wreck Sighted: The First Watch (Level 81 and up)",
+   "state": "done",
+   "changed": "published at rank S (handout 00:11:12Z), then rank D"
+  },
+  {
+   "entity": "quest",
+   "slot": "edit",
+   "id": "2O9klB34chulOGOthlO9N",
+   "name": "Wreck Sighted: The First Watch (Levels 30 to 80)",
+   "state": "done",
+   "changed": "published at rank S, then rank D"
+  },
+  {
+   "entity": "quest",
+   "slot": "edit",
+   "id": "lEg5pVXqA8lzJpIPrykNi",
+   "name": "At the Salvager's Fire",
+   "state": "done",
+   "changed": "push/708 item 9 text, 13 fields; nothing else differs"
+  },
+  {
+   "entity": "item",
+   "slot": "edit",
+   "id": "KuqLeFB12BdB-0s5O1udk",
+   "name": "Core Rot",
+   "state": "not run",
+   "changed": "item.update now requires a public changeNote (10 to 2000 chars); its wording waits on the director"
+  },
+  {
+   "entity": "item",
+   "slot": "edit",
+   "id": "FuQzaFNlpyOUGlO5BtjyX",
+   "name": "Chart of the Flooded Stores",
+   "state": "not run",
+   "changed": "same"
+  }
+ ],
+ "checks": [
+  "Wreck Sighted read in the director's own two accounts' logbooks after publishing",
+  "readback ws_high OK, ws_low OK, fire matches payload"
+ ]
+}

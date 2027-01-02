@@ -18,3 +18,11 @@ Captain's Watch copies hidden. Part 2 at 6 PM Central: OPENING_6PM.md.
 
 Dailies, Jan 1: director asked for unlimited, then "Leave at 20". Nothing was changed. The five are 20 a day each, and the
 game caps each player at 20 NPC quests a day in all (OVERWORLD_QUEST_ROLLS_PER_DAY), which no quest setting lifts.
+
+## Opened 2027-01-02 00:08 to 00:19Z
+Go: "Yes, open it now" (00:07Z). Every step of OPENING_6PM.md is done and read back except step 6: both Wrecks open to
+2027-01-05T00:00Z, both pages live, Wreck Sighted handed out and back at rank D, new Lantern trade xJRn5QgtBZ4lJhaRF7nHm.
+Step 6 (Core Rot and Flooded Stores descriptions) is not run: `item.update` now requires `changeNote`, a public
+explanation, so its wording goes to the director first. Full item payloads: read the item, drop id/createdAt/updatedAt,
+change the description as in push/708.
+Left for later: the Wednesday hide routine hides the two pages, not the two Wreck Sighted quests (no end date).
