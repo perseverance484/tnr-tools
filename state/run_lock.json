@@ -1,10 +1,11 @@
 {
- "holder": null,
- "token": null,
- "job": null,
- "releasedBy": "claude",
- "releasedInstance": null,
- "releasedJob": "hidden quest records",
- "releasedAt": "2027-01-02T07:09:14.045Z",
- "note": "Free. Claim with node forge/tools/run_lock.mjs claim --holder NAME --job TEXT (RUL-2026-11-07-133)."
+ "holder": "claude",
+ "job": "hidden quest records",
+ "token": "97e0409b96ad4bc0ae86e7dfe8bcb312",
+ "instance": null,
+ "ttlMinutes": 40,
+ "claimedAt": "2027-01-02T07:10:24.218Z",
+ "heartbeatAt": "2027-01-02T07:10:24.218Z",
+ "expiresAt": "2027-01-02T07:50:24.218Z",
+ "note": "One game writer per account at a time (RUL-2026-11-07-133). Written only by forge/tools/run_lock.mjs or Forge; do not hand-edit."
 }
