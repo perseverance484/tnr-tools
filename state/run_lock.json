@@ -1,11 +1,10 @@
 {
- "holder": "player",
- "job": "quest play test",
- "token": "831278b7e9e240d8b0f2b47661d75d3a",
- "instance": null,
- "ttlMinutes": 60,
- "claimedAt": "2027-01-02T05:58:37.196Z",
- "heartbeatAt": "2027-01-02T05:58:37.196Z",
- "expiresAt": "2027-01-02T06:58:37.196Z",
- "note": "One game writer per account at a time (RUL-2026-11-07-133). Written only by forge/tools/run_lock.mjs or Forge; do not hand-edit."
+ "holder": null,
+ "token": null,
+ "job": null,
+ "releasedBy": "player",
+ "releasedInstance": null,
+ "releasedJob": "quest play test",
+ "releasedAt": "2027-01-02T06:00:25.519Z",
+ "note": "Free. Claim with node forge/tools/run_lock.mjs claim --holder NAME --job TEXT (RUL-2026-11-07-133)."
 }
