@@ -1,11 +1,10 @@
 {
- "holder": "claude",
- "job": "hidden scene pictures and one hidden daily (director go)",
- "token": "677913ff852841e9b188aec65193690b",
- "instance": null,
- "ttlMinutes": 60,
- "claimedAt": "2027-01-02T05:21:54.863Z",
- "heartbeatAt": "2027-01-02T05:21:54.863Z",
- "expiresAt": "2027-01-02T06:21:54.863Z",
- "note": "One game writer per account at a time (RUL-2026-11-07-133). Written only by forge/tools/run_lock.mjs or Forge; do not hand-edit."
+ "holder": null,
+ "token": null,
+ "job": null,
+ "releasedBy": "claude",
+ "releasedInstance": null,
+ "releasedJob": "hidden scene pictures and one hidden daily (director go)",
+ "releasedAt": "2027-01-02T05:29:47.482Z",
+ "note": "Free. Claim with node forge/tools/run_lock.mjs claim --holder NAME --job TEXT (RUL-2026-11-07-133)."
 }
