@@ -1,10 +1,11 @@
 {
- "holder": null,
- "token": null,
- "job": null,
- "releasedBy": "claude",
- "releasedInstance": null,
- "releasedJob": "Bounty Book page one: hidden rival AI records and AI-only jutsu (director go)",
- "releasedAt": "2027-01-02T05:45:49.333Z",
- "note": "Free. Claim with node forge/tools/run_lock.mjs claim --holder NAME --job TEXT (RUL-2026-11-07-133)."
+ "holder": "claude",
+ "job": "Bounty Book page one: hidden rival AI records and AI-only jutsu (director go)",
+ "token": "286200ef4cda4d2e949763d23f9d9552",
+ "instance": null,
+ "ttlMinutes": 40,
+ "claimedAt": "2027-01-02T05:47:03.001Z",
+ "heartbeatAt": "2027-01-02T05:47:03.001Z",
+ "expiresAt": "2027-01-02T06:27:03.001Z",
+ "note": "One game writer per account at a time (RUL-2026-11-07-133). Written only by forge/tools/run_lock.mjs or Forge; do not hand-edit."
 }
